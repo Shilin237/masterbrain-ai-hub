@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MasterBrain — Resource Library</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="resources.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-brand">
+    <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none">
+      <span class="brand-icon">⬡</span><span class="brand-text">MasterBrain</span>
+    </a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html#roadmap">Roadmap</a></li>
+    <li><a href="modules.html">Modules</a></li>
+    <li><a href="roadmap.html">Deep Dive</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="res-hero">
+  <div class="res-hero-content">
+    <div class="mod-badge">Handpicked &amp; Verified — 2026 Edition</div>
+    <h1>Resource <span class="gradient-text">Library</span></h1>
+    <p>Every YouTube video, article, doc, and Reddit thread worth reading — curated for .NET developers learning AI. Nothing generic. Everything proven.</p>
+    <div class="res-stats">
+      <div class="rs-item"><span class="rs-num" id="totalCount">60+</span><span class="rs-label">Resources</span></div>
+      <div class="rs-divider"></div>
+      <div class="rs-item"><span class="rs-num">12</span><span class="rs-label">Topics</span></div>
+      <div class="rs-divider"></div>
+      <div class="rs-item"><span class="rs-num">4</span><span class="rs-label">Types</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTROLS -->
+<div class="res-controls">
+  <div class="res-search-wrap">
+    <span class="rs-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Search resources, channels, topics..." class="res-search"/>
+    <kbd class="rs-shortcut">⌘K</kbd>
+  </div>
+  <div class="filter-row">
+    <div class="filter-group">
+      <span class="fg-label">TYPE</span>
+      <div class="filter-btns" id="typeFilters">
+        <button class="filter-btn active" data-type="all">All</button>
+        <button class="filter-btn" data-type="youtube">▶ YouTube</button>
+        <button class="filter-btn" data-type="article">📄 Articles</button>
+        <button class="filter-btn" data-type="official">📘 Official Docs</button>
+        <button class="filter-btn" data-type="reddit">🔴 Reddit/Community</button>
+      </div>
+    </div>
+    <div class="filter-group">
+      <span class="fg-label">TOPIC</span>
+      <div class="filter-btns" id="topicFilters">
+        <button class="filter-btn active" data-topic="all">All Topics</button>
+        <button class="filter-btn" data-topic="llm">🧠 LLM Basics</button>
+        <button class="filter-btn" data-topic="tokens">✂️ Tokens & Embeddings</button>
+        <button class="filter-btn" data-topic="sk">⚙️ Semantic Kernel</button>
+        <button class="filter-btn" data-topic="rag">📚 RAG</button>
+        <button class="filter-btn" data-topic="vectors">🗄️ Vector DBs</button>
+        <button class="filter-btn" data-topic="agents">🤖 AI Agents</button>
+        <button class="filter-btn" data-topic="prompts">✏️ Prompt Engineering</button>
+        <button class="filter-btn" data-topic="azure">☁️ Azure OpenAI</button>
+        <button class="filter-btn" data-topic="foundry">🏭 Azure AI Foundry</button>
+        <button class="filter-btn" data-topic="production">🚀 Production APIs</button>
+      </div>
+    </div>
+  </div>
+  <div class="res-result-count"><span id="resultCount">60</span> resources shown</div>
+</div>
+
+<!-- RESOURCE GRID -->
+<div class="res-grid" id="resGrid"></div>
+
+<footer class="footer" style="margin-top:60px">
+  <div class="footer-brand">⬡ MasterBrain</div>
+  <p>All resources verified and curated for .NET developers — 2026 Edition</p>
+</footer>
+
+<script>
+const RESOURCES = [
+  // ─── LLM FUNDAMENTALS ───────────────────────────────────────────
+  {
+    type:"youtube", topic:"llm",
+    title:"But what is a GPT? Visual intro to Transformers",
+    channel:"3Blue1Brown", channelIcon:"🔵",
+    url:"https://www.youtube.com/watch?v=wjZofJX0v4M",
+    desc:"Grant Sanderson's visually stunning explanation of how GPT models work. Covers tokens, embeddings, attention, and next-token prediction. One of the highest-rated AI explainer videos online.",
+    badge:"🔥 Must Watch", badgeColor:"red",
+    tags:["transformer","attention","GPT","visual"]
+  },
+  {
+    type:"youtube", topic:"llm",
+    title:"Attention in Transformers, Visually Explained",
+    channel:"3Blue1Brown", channelIcon:"🔵",
+    url:"https://www.youtube.com/watch?v=eMlx5fFNoYc",
+    desc:"Step-by-step visual walkthrough of the self-attention mechanism — queries, keys, and values. Direct sequel to the GPT video. Published April 2024.",
+    badge:"⭐ Top Rated", badgeColor:"gold",
+    tags:["attention","transformer","visual","deep learning"]
+  },
+  {
+    type:"youtube", topic:"llm",
+    title:"Let's build GPT: from scratch, in code, spelled out",
+    channel:"Andrej Karpathy", channelIcon:"🧠",
+    url:"https://www.youtube.com/watch?v=kCc8FmEb1nY",
+    desc:"1h56m by ex-OpenAI/Tesla AI director. Builds a working Transformer (nanoGPT) from scratch. Goes through tokenization, self-attention, feedforward layers, residual connections. Part of 'Neural Networks: Zero to Hero'.",
+    badge:"🏆 Legendary", badgeColor:"purple",
+    tags:["GPT","build from scratch","code","transformer","karpathy"]
+  },
+  {
+    type:"article", topic:"llm",
+    title:"The Illustrated Transformer",
+    channel:"Jay Alammar's Blog", channelIcon:"📝",
+    url:"https://jalammar.github.io/illustrated-transformer/",
+    desc:"The definitive visual walkthrough of the Transformer architecture: encoders, decoders, Q/K/V attention, multi-head attention, positional encoding. Used in university courses worldwide.",
+    badge:"📌 Classic", badgeColor:"blue",
+    tags:["transformer","visual","architecture","attention"]
+  },
+  {
+    type:"official", topic:"llm",
+    title:"Transformer Explainer — Interactive Visual (IEEE VIS 2024)",
+    channel:"Georgia Tech / Polo Club", channelIcon:"🎓",
+    url:"https://poloclub.github.io/transformer-explainer/",
+    desc:"Live interactive visualization of GPT-2 running in your browser. Type text and watch tokens flow through embeddings, attention heads, and MLP layers in real time.",
+    badge:"🎮 Interactive", badgeColor:"green",
+    tags:["interactive","transformer","visual","tool"]
+  },
+  {
+    type:"official", topic:"llm",
+    title:"How Generative AI and LLMs Work — Microsoft Learn (.NET)",
+    channel:"Microsoft Learn", channelIcon:"🪟",
+    url:"https://learn.microsoft.com/en-us/dotnet/ai/conceptual/how-genai-and-llms-work",
+    desc:"Microsoft's own conceptual overview written specifically for .NET developers explaining LLM fundamentals with context for building .NET AI apps.",
+    badge:"📘 Official", badgeColor:"blue",
+    tags:[".NET","LLM","conceptual","Microsoft"]
+  },
+  {
+    type:"article", topic:"llm",
+    title:"How LLMs Work? Explained in 9 Steps — Transformer Architecture",
+    channel:"Medium / Data At The Core", channelIcon:"📰",
+    url:"https://medium.com/data-at-the-core/how-llms-work-explained-in-9-steps-transformer-acrhitecture-f35d06d1ee72",
+    desc:"Step-by-step breakdown of the full LLM pipeline: tokenization, embedding, transformer blocks, attention, and output sampling. Excellent for developers new to AI.",
+    badge:"📰 Medium", badgeColor:"gray",
+    tags:["LLM","Medium","beginner","pipeline","step-by-step"]
+  },
+  {
+    type:"official", topic:"llm",
+    title:"How Transformer LLMs Work — Free Short Course",
+    channel:"DeepLearning.AI", channelIcon:"🤖",
+    url:"https://www.deeplearning.ai/short-courses/how-transformer-llms-work/",
+    desc:"Free short course by Jay Alammar and Maarten Grootendorst. Covers tokenization, embeddings, the transformer block stack, and the LM head. Includes code.",
+    badge:"🆓 Free Course", badgeColor:"green",
+    tags:["free","course","transformer","deeplearning.ai"]
+  },
+
+  // ─── TOKENS & EMBEDDINGS ─────────────────────────────────────────
+  {
+    type:"youtube", topic:"tokens",
+    title:"Let's build the GPT Tokenizer (tiktoken / BPE from scratch)",
+    channel:"Andrej Karpathy", channelIcon:"🧠",
+    url:"https://www.youtube.com/watch?v=zduSFxRajkE",
+    desc:"2+ hour video building a BPE tokenizer from scratch. Explains why tokenization is the 'weird' part of LLMs. Covers tiktoken, sentencepiece, and common tokenization bugs.",
+    badge:"🔥 Deep Dive", badgeColor:"red",
+    tags:["tokenizer","BPE","tiktoken","karpathy","build"]
+  },
+  {
+    type:"official", topic:"tokens",
+    title:"OpenAI Tokenizer — Interactive Tool",
+    channel:"OpenAI Official", channelIcon:"🤖",
+    url:"https://platform.openai.com/tokenizer",
+    desc:"Paste any text and see exactly how it splits into tokens with token IDs. Essential hands-on tool for understanding tokenization costs.",
+    badge:"🎮 Interactive", badgeColor:"green",
+    tags:["tool","interactive","tokens","OpenAI","cost"]
+  },
+  {
+    type:"article", topic:"tokens",
+    title:"The Illustrated Word2vec",
+    channel:"Jay Alammar's Blog", channelIcon:"📝",
+    url:"https://jalammar.github.io/illustrated-word2vec/",
+    desc:"Best visual explanation of word embeddings: vector spaces, similarity, word2vec training. Essential foundational reading before diving into LLMs.",
+    badge:"📌 Classic", badgeColor:"blue",
+    tags:["embeddings","word2vec","visual","vectors"]
+  },
+  {
+    type:"article", topic:"tokens",
+    title:"What are Tokens, Vectors, and Embeddings? — Medium",
+    channel:"Medium / Sascha Metzger", channelIcon:"📰",
+    url:"https://medium.com/@saschametzger/what-are-tokens-vectors-and-embeddings-how-do-you-create-them-e2a3e698e037",
+    desc:"Approachable explanation of how text converts to tokens then embeddings, with code examples. Covers OpenAI embeddings API usage.",
+    badge:"📰 Medium", badgeColor:"gray",
+    tags:["tokens","embeddings","vectors","beginner","Medium"]
+  },
+  {
+    type:"official", topic:"tokens",
+    title:"tiktoken — OpenAI's Fast BPE Tokenizer (GitHub)",
+    channel:"OpenAI Official", channelIcon:"🤖",
+    url:"https://github.com/openai/tiktoken",
+    desc:"Official tiktoken source. README explains the three encoding schemes (cl100k_base, o200k_base, p50k_base) used by different OpenAI models with usage examples.",
+    badge:"📘 Official", badgeColor:"blue",
+    tags:["tiktoken","tokenizer","BPE","GitHub","official"]
+  },
+
+  // ─── SEMANTIC KERNEL ─────────────────────────────────────────────
+  {
+    type:"official", topic:"sk",
+    title:"Semantic Kernel Official Documentation Hub",
+    channel:"Microsoft Learn", channelIcon:"🪟",
+    url:"https://learn.microsoft.com/en-us/semantic-kernel/",
+    desc:"Complete Microsoft Learn documentation: concepts, quickstarts, plugins, agents, memory/vector stores, process framework. The primary reference.",
+    badge:"📘 Official", badgeColor:"blue",
+    tags:["Semantic Kernel","docs","Microsoft","official",".NET"]
+  },
+  {
+    type:"youtube", topic:"sk",
+    title:"Let's Learn .NET — Semantic Kernel (Microsoft Live Series)",
+    channel:"Microsoft dotNET", channelIcon:"🪟",
+    url:"https://learn.microsoft.com/en-us/shows/lets-learn-dotnet/lets-learn-dotnet-semantic-kernel",
+    desc:"Official monthly series walking through SK fundamentals: plugins, semantic functions, and building intelligent .NET apps. With live Q&A.",
+    badge:"🪟 Microsoft Official", badgeColor:"blue",
+    tags:["Semantic Kernel",".NET","beginner","Microsoft","series"]
+  },
+  {
+    type:"youtube", topic:"sk",
+    title:"On .NET Live — OpenAI Assistants with Semantic Kernel Agents",
+    channel:"Microsoft dotNET", channelIcon:"🪟",
+    url:"https://learn.microsoft.com/en-us/shows/on-dotnet/on-dotnet-live-openai-assistants-orchestrated-with-microsoft-semantic-kernel-agents",
+    desc:"Live coding session showing SK Agent Framework with OpenAI Assistants API: plugin creation, agent orchestration, and multi-agent workflows in C#.",
+    badge:"💻 Live Coding", badgeColor:"purple",
+    tags:["Semantic Kernel","agents","OpenAI","live coding","C#"]
+  },
+  {
+    type:"article", topic:"sk",
+    title:"How to Get Started using Semantic Kernel .NET",
+    channel:"Microsoft Semantic Kernel Blog", channelIcon:"🪟",
+    url:"https://devblogs.microsoft.com/semantic-kernel/how-to-get-started-using-semantic-kernel-net/",
+    desc:"Official Microsoft DevBlogs getting-started guide. Covers installation, creating a kernel, adding AI services, and your first semantic function.",
+    badge:"📘 Official Blog", badgeColor:"blue",
+    tags:["Semantic Kernel","getting started",".NET","official","blog"]
+  },
+  {
+    type:"article", topic:"sk",
+    title:"Building AI-Powered .NET Apps with Semantic Kernel",
+    channel:"Medium", channelIcon:"📰",
+    url:"https://medium.com/@aschultzme/building-ai-powered-net-applications-with-semantic-kernel-0cacd0c43877",
+    desc:"Comprehensive tutorial covering plugins, memory, planners, and integrating SK into ASP.NET Core with dependency injection.",
+    badge:"📰 Medium", badgeColor:"gray",
+    tags:["Semantic Kernel","ASP.NET Core","DI","production","Medium"]
+  },
+  {
+    type:"official", topic:"sk",
+    title:"Semantic Kernel GitHub Repository (with C# Notebooks)",
+    channel:"Microsoft GitHub", channelIcon:"🪟",
+    url:"https://github.com/microsoft/semantic-kernel",
+    desc:"Official repo with C# notebooks, 100+ samples, and the full SDK source. The dotnet/ folder has C#-specific getting started instructions.",
+    badge:"💾 GitHub", badgeColor:"gray",
+    tags:["GitHub","Semantic Kernel","samples","notebooks",".NET"]
+  },
+  {
+    type:"reddit", topic:"sk",
+    title:"Semantic Kernel GitHub Discussions — Community Q&A",
+    channel:"GitHub Discussions", channelIcon:"💬",
+    url:"https://github.com/microsoft/semantic-kernel/discussions",
+    desc:"The most active community forum for SK. Developers post real implementation questions, report bugs, and discuss best practices. More active than Reddit for this library.",
+    badge:"💬 Community", badgeColor:"gray",
+    tags:["community","Q&A","Semantic Kernel","GitHub","help"]
+  },
+  {
+    type:"youtube", topic:"sk",
+    title:"Better Together: .NET Aspire and Semantic Kernel",
+    channel:"dotNET Conf: Focus on AI 2024", channelIcon:"🎤",
+    url:"https://learn.microsoft.com/en-us/shows/dotnet-conf-focus-on-ai-2024/better-together-dotnet-aspire-and-semantic-kernel",
+    desc:"Conference session combining .NET Aspire and Semantic Kernel for production AI apps — service orchestration meets AI orchestration.",
+    badge:"🎤 Conference", badgeColor:"purple",
+    tags:["Aspire","Semantic Kernel","conference","2024","production"]
+  },
+
+  // ─── RAG ────────────────────────────────────────────────────────
+  {
+    type:"article", topic:"rag",
+    title:"Demystifying Retrieval Augmented Generation with .NET",
+    channel:".NET Blog (Official Microsoft)", channelIcon:"🪟",
+    url:"https://devblogs.microsoft.com/dotnet/demystifying-retrieval-augmented-generation-with-dotnet/",
+    desc:"Official Microsoft .NET Blog walkthrough of RAG concepts in .NET using Semantic Kernel 1.x. Covers chunking, embedding, vector storage, and retrieval patterns.",
+    badge:"📘 Official", badgeColor:"blue",
+    tags:["RAG",".NET","Microsoft","chunking","official","blog"]
+  },
+  {
+    type:"youtube", topic:"rag",
+    title:"RAG on Your Data with .NET, AI and Azure SQL",
+    channel:"dotNET Conf: Focus on AI 2024", channelIcon:"🎤",
+    url:"https://learn.microsoft.com/en-us/shows/dotnet-conf-focus-on-ai-2024/rag-on-your-data-with-dotnet-ai-and-azure-sql",
+    desc:"End-to-end RAG with .NET using Azure SQL as vector store. Covers document ingestion, embeddings, retrieval, and chat completion integration.",
+    badge:"🎤 Conference", badgeColor:"purple",
+    tags:["RAG","Azure SQL","conference",".NET","end-to-end"]
+  },
+  {
+    type:"youtube", topic:"rag",
+    title:"Generative AI for .NET Beginners — Full Series (includes RAG)",
+    channel:"Microsoft dotNET", channelIcon:"🪟",
+    url:"https://learn.microsoft.com/en-us/shows/generative-ai-with-dotnet-for-beginners/",
+    desc:"11-part video series with dedicated lessons on RAG, embeddings, and vector stores using Semantic Kernel in C#. 5-10 minute videos with runnable code samples.",
+    badge:"🆓 Free Series", badgeColor:"green",
+    tags:["beginner","RAG",".NET","series","Microsoft","free"]
+  },
+  {
+    type:"official", topic:"rag",
+    title:"RAG Application with Azure OpenAI and Azure AI Search (.NET)",
+    channel:"Microsoft Learn", channelIcon:"🪟",
+    url:"https://learn.microsoft.com/en-us/azure/app-service/tutorial-ai-openai-search-dotnet",
+    desc:"End-to-end Microsoft tutorial building a production RAG app on Azure App Service using Azure OpenAI and Azure AI Search, with full .NET code.",
+    badge:"📘 Official Tutorial", badgeColor:"blue",
+    tags:["RAG","Azure","tutorial","production","Azure AI Search"]
+  },
+  {
+    type:"article", topic:"rag",
+    title:"How to Implement RAG in .NET Using OpenAI API",
+    channel:"Medium / ASP.NET", channelIcon:"📰",
+    url:"https://medium.com/asp-dotnet/how-to-implement-retrieval-augmented-generation-rag-in-net-using-openai-api-1f3f1f41e128",
+    desc:"Hands-on tutorial building a .NET Web API with RAG from scratch: embedding documents, storing in-memory vectors, retrieving chunks, and augmenting prompts. Full C# code.",
+    badge:"📰 Medium", badgeColor:"gray",
+    tags:["RAG","OpenAI","tutorial","C#","Medium",".NET"]
+  },
+  {
+    type:"reddit", topic:"rag",
+    title:"r/LearnRAG — Subreddit Dedicated to RAG",
+    channel:"Reddit r/LearnRAG", channelIcon:"🔴",
+    url:"https://www.reddit.com/r/LearnRAG/",
+    desc:"Community specifically for learning and implementing RAG systems. Shares tutorials, troubleshooting tips, and architecture patterns.",
+    badge:"🔴 Reddit", badgeColor:"red",
+    tags:["RAG","Reddit","community","tips","learning"]
+  },
+  {
+    type:"article", topic:"rag",
+    title:"Ingesting Documents with .NET for a Simple RAG System",
+    channel:"DEV Community", channelIcon:"👩‍💻",
+    url:"https://dev.to/syamaner/a-simple-approach-for-ingesting-documents-using-net-for-a-simple-retrieval-augmented-generation-47e1",
+    desc:"Step-by-step guide on the document ingestion pipeline in .NET: loading PDFs, chunking text, generating embeddings, and storing them. Real C# examples.",
+    badge:"👩‍💻 DEV.to", badgeColor:"gray",
+    tags:["RAG","ingestion","PDF",".NET","DEV.to","chunking"]
+  },
+  {
+    type:"youtube", topic:"rag",
+    title:"Building a RAG Chatbot in .NET with Pinecone",
+    channel:"Dometrain / James Charlesworth", channelIcon:"🎓",
+    url:"https://dometrain.com/course/lets-build-it-ai-chatbot-with-rag-in-dotnet-using-your-data/",
+    desc:"Production-focused course building a full RAG chatbot in .NET using OpenAI and Pinecone. Covers advanced techniques like HyDE for enhanced retrieval. Free preview available.",
+    badge:"🎓 Course", badgeColor:"purple",
+    tags:["RAG","Pinecone","chatbot",".NET","HyDE","Dometrain"]
+  },
+
+  // ─── VECTOR DATABASES ─────────────────────────────────────────────
+  {
+    type:"official", topic:"vectors",
+    title:"Semantic Kernel Qdrant Vector Store Connector — Official Docs",
+    channel:"Microsoft Learn", channelIcon:"🪟",
+    url:"https://learn.microsoft.com/en-us/semantic-kernel/concepts/vector-store-connectors/out-of-the-box-connectors/qdrant-connector",
+    desc:"Official docs for using Qdrant as a vector store with Semantic Kernel in .NET. Code examples for creating collections and querying.",
+    badge:"📘 Official", badgeColor:"blue",
+    tags:["Qdrant","Semantic Kernel","vector store","official",".NET"]
+  },
+  {
+    type:"article", topic:"vectors",
+    title:"Semantic Kernel Vector Store in C#: Azure AI Search, Qdrant, and Beyond",
+    channel:"Dev Leader", channelIcon:"💻",
+    url:"https://www.devleader.ca/2026/03/14/semantic-kernel-vector-store-in-c-azure-ai-search-qdrant-and-beyond",
+    desc:"Practical C# tutorial comparing Azure AI Search and Qdrant within Semantic Kernel: creating collections, upserting embeddings, and querying.",
+    badge:"💻 Tutorial", badgeColor:"cyan",
+    tags:["vector store","Qdrant","Azure AI Search","C#","comparison"]
+  },
+  {
+    type:"article", topic:"vectors",
+    title:"Comparing 7 Vector Databases: Pinecone, Chroma, Weaviate, Qdrant, Milvus, pgvector, Redis",
+    channel:"Medium / Mehmet Ozkaya", channelIcon:"📰",
+    url:"https://mehmetozkaya.medium.com/exploring-vector-databases-pinecone-chroma-weaviate-qdrant-milvus-pgvector-and-redis-f0618fe9e92d",
+    desc:"Comprehensive comparison of all major vector databases with pros/cons, use cases, and integration examples. Essential for choosing the right DB.",
+    badge:"📰 Medium", badgeColor:"gray",
+    tags:["comparison","Pinecone","Qdrant","Weaviate","Milvus","pgvector","Medium"]
+  },
+  {
+    type:"article", topic:"vectors",
+    title:"Using Qdrant for Embeddings Search with C#",
+    channel:"ForLoop Blog", channelIcon:"💻",
+    url:"https://forloop.co.uk/blog/using-qdrant-for-embeddings-search-with-csharp",
+    desc:"Practical C# tutorial using the Qdrant .NET SDK: Docker setup, creating collections, storing embeddings, and similarity search. Complete working code.",
+    badge:"💻 Tutorial", badgeColor:"cyan",
+    tags:["Qdrant","C#","Docker","embeddings","tutorial"]
+  },
+  {
+    type:"official", topic:"vectors",
+    title:"Azure AI Search Vector Search Overview",
+    channel:"Microsoft Learn", channelIcon:"🪟",
+    url:"https://learn.microsoft.com/en-us/azure/search/vector-search-overview",
+    desc:"Official Microsoft docs covering vector search concepts, HNSW algorithm, hybrid search, and semantic ranking in Azure AI Search.",
+    badge:"📘 Official", badgeColor:"blue",
+    tags:["Azure AI Search","vector search","HNSW","hybrid search","official"]
+  },
+  {
+    type:"official", topic:"vectors",
+    title:"Qdrant .NET SDK — GitHub",
+    channel:"Qdrant Official", channelIcon:"⚡",
+    url:"https://github.com/qdrant/qdrant-dotnet",
+    desc:"Official Qdrant .NET client library with usage examples for creating collections, upserting points, and performing similarity searches.",
+    badge:"💾 GitHub", badgeColor:"gray",
+    tags:["Qdrant","GitHub","SDK",".NET","official"]
+  },
+  {
+    type:"youtube", topic:"vectors",
+    title:"Vector Databases Explained — Pinecone Official 56-min Tutorial",
+    channel:"Pinecone", channelIcon:"🌲",
+    url:"https://www.youtube.com/watch?v=dN0lsF2cvm4",
+    desc:"56-minute Pinecone tutorial exploring vector database fundamentals: high-dimensional data, ANN search, and building AI-powered retrieval systems.",
+    badge:"📌 Comprehensive", badgeColor:"blue",
+    tags:["vector database","Pinecone","ANN","fundamentals","tutorial"]
+  },
+
+  // ─── AI AGENTS ───────────────────────────────────────────────────
+  {
+    type:"official", topic:"agents",
+    title:"AI Agents for Beginners — Microsoft GitHub (12 Lessons Free)",
+    channel:"Microsoft GitHub", channelIcon:"🪟",
+    url:"https://microsoft.github.io/ai-agents-for-beginners/",
+    desc:"Free 12-lesson curriculum by Microsoft: agentic frameworks, multi-agent design patterns, tool use, and responsible AI. With C# code examples.",
+    badge:"🆓 Free Course", badgeColor:"green",
+    tags:["agents","free","Microsoft","beginner","multi-agent","course"]
+  },
+  {
+    type:"youtube", topic:"agents",
+    title:"AI Agents Hack: C# Track — Microsoft Reactor (20+ Sessions)",
+    channel:"Microsoft Reactor", channelIcon:"🔴",
+    url:"https://developer.microsoft.com/en-us/reactor/series/s-1506/",
+    desc:"20+ expert-led live sessions: Semantic Kernel agents, AutoGen, Azure AI Agents SDK, and Microsoft 365 Agents SDK. All sessions recorded.",
+    badge:"🎤 Expert Sessions", badgeColor:"purple",
+    tags:["agents","Semantic Kernel","AutoGen","C#","Microsoft","live"]
+  },
+  {
+    type:"article", topic:"agents",
+    title:"Building AI Agents With .NET: A Practical Guide",
+    channel:"DZone", channelIcon:"💻",
+    url:"https://dzone.com/articles/agentic-ai-in-dotnet",
+    desc:"Comprehensive guide covering agentic AI in .NET: tool calling, planning, memory, and orchestration using SK Agent Framework with C# code examples.",
+    badge:"💻 DZone", badgeColor:"cyan",
+    tags:["agents",".NET","DZone","tool calling","planning","memory"]
+  },
+  {
+    type:"article", topic:"agents",
+    title:"Building Production-Ready AI Agents with Semantic Kernel",
+    channel:"DEV Community", channelIcon:"👩‍💻",
+    url:"https://dev.to/sebastiandevelops/building-production-ready-ai-agents-with-semantic-kernel-and-clean-net-architecture-4oeg",
+    desc:"Production-focused guide: Clean Architecture for AI agents, repository patterns, orchestration, error handling, and testing strategies.",
+    badge:"🚀 Production", badgeColor:"red",
+    tags:["agents","production","Clean Architecture","testing","DEV.to"]
+  },
+  {
+    type:"official", topic:"agents",
+    title:"Microsoft Agent Framework — Step 1: Your First Agent",
+    channel:"Microsoft Learn", channelIcon:"🪟",
+    url:"https://learn.microsoft.com/en-us/agent-framework/get-started/your-first-agent",
+    desc:"Official step-by-step quickstart for building your first AI agent with the Microsoft Agent Framework in C#.",
+    badge:"📘 Official", badgeColor:"blue",
+    tags:["agents","Microsoft","quickstart","C#","official"]
+  },
+  {
+    type:"youtube", topic:"agents",
+    title:"Generative AI for Beginners — AI Agents & Agentic Frameworks (18 lessons)",
+    channel:"Microsoft Learn", channelIcon:"🪟",
+    url:"https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/",
+    desc:"Microsoft's 18-lesson series including dedicated lessons on AI agents, tool use, multi-agent patterns, and responsible AI. YouTube via Microsoft Learn.",
+    badge:"🆓 Free Series", badgeColor:"green",
+    tags:["agents","beginners","Microsoft","series","multi-agent","free"]
+  },
+  {
+    type:"reddit", topic:"agents",
+    title:"r/artificial — AI Agents Discussions & News",
+    channel:"Reddit r/artificial", channelIcon:"🔴",
+    url:"https://www.reddit.com/r/artificial/",
+    desc:"1.5M+ member subreddit. Frequently features threads on agentic AI architectures, real-world agent deployments, and framework comparisons.",
+    badge:"🔴 Reddit", badgeColor:"red",
+    tags:["agents","Reddit","community","architectures","comparisons"]
+  },
+
+  // ─── PROMPT ENGINEERING ──────────────────────────────────────────
+  {
+    type:"article", topic:"prompts",
+    title:"Prompt Engineering Guide — DAIR.AI (promptingguide.ai)",
+    channel:"DAIR.AI", channelIcon:"🎓",
+    url:"https://www.promptingguide.ai/",
+    desc:"The most comprehensive open-source prompt engineering guide. Every technique from zero-shot to agents, with examples and research references. Available in multiple languages.",
+    badge:"🔥 Best Resource", badgeColor:"red",
+    tags:["prompt engineering","guide","zero-shot","few-shot","CoT","comprehensive"]
+  },
+  {
+    type:"official", topic:"prompts",
+    title:"OpenAI Official Prompt Engineering Guide",
+    channel:"OpenAI Official", channelIcon:"🤖",
+    url:"https://platform.openai.com/docs/guides/prompt-engineering",
+    desc:"OpenAI's official strategies: clear instructions, reference text, splitting complex tasks, chain-of-thought, and external tools. Essential reference.",
+    badge:"📘 Official", badgeColor:"blue",
+    tags:["prompt engineering","OpenAI","official","CoT","strategies"]
+  },
+  {
+    type:"official", topic:"prompts",
+    title:"Anthropic Claude Prompt Engineering Guide",
+    channel:"Anthropic Official", channelIcon:"⬡",
+    url:"https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+    desc:"Anthropic's official prompt engineering docs for Claude: clear instructions, XML tagging, chain-of-thought, and output formatting best practices.",
+    badge:"📘 Official", badgeColor:"blue",
+    tags:["Claude","Anthropic","prompt engineering","XML","official"]
+  },
+  {
+    type:"youtube", topic:"prompts",
+    title:"ChatGPT Prompt Engineering for Developers — DeepLearning.AI (Free)",
+    channel:"DeepLearning.AI / Andrew Ng", channelIcon:"🤖",
+    url:"https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/",
+    desc:"Free course by Andrew Ng and Isa Fulford (OpenAI). Teaches prompting best practices: clear instructions, iterative refinement, summarization, and transformation.",
+    badge:"🔥 Andrew Ng", badgeColor:"red",
+    tags:["prompt engineering","free","Andrew Ng","OpenAI","DeepLearning.AI"]
+  },
+  {
+    type:"official", topic:"prompts",
+    title:"GPT-4.1 Prompting Guide — OpenAI Cookbook",
+    channel:"OpenAI Cookbook", channelIcon:"🤖",
+    url:"https://cookbook.openai.com/examples/gpt4-1_prompting_guide",
+    desc:"Latest OpenAI prompting guide with tips from extensive internal testing. Covers agentic workflows, instruction following, and long-context usage.",
+    badge:"📘 Latest", badgeColor:"blue",
+    tags:["GPT-4.1","prompting","OpenAI","cookbook","agentic","latest"]
+  },
+  {
+    type:"official", topic:"prompts",
+    title:"Anthropic Interactive Prompt Engineering Tutorial (GitHub Notebooks)",
+    channel:"Anthropic GitHub", channelIcon:"⬡",
+    url:"https://github.com/anthropics/prompt-eng-interactive-tutorial",
+    desc:"Hands-on Jupyter notebook tutorial from Anthropic covering real-world prompt patterns at beginner, intermediate, and advanced levels.",
+    badge:"💾 Interactive", badgeColor:"green",
+    tags:["Claude","Anthropic","notebooks","interactive","tutorial"]
+  },
+  {
+    type:"reddit", topic:"prompts",
+    title:"r/PromptEngineering — Active Community of Prompt Practitioners",
+    channel:"Reddit r/PromptEngineering", channelIcon:"🔴",
+    url:"https://www.reddit.com/r/PromptEngineering/",
+    desc:"Active community sharing effective prompts, discussing new techniques, and comparing results across models. Find tested patterns for specific use cases.",
+    badge:"🔴 Reddit", badgeColor:"red",
+    tags:["prompt engineering","Reddit","community","patterns","techniques"]
+  },
+  {
+    type:"article", topic:"prompts",
+    title:"Advanced Prompt Engineering — Towards Data Science",
+    channel:"Towards Data Science / Medium", channelIcon:"📰",
+    url:"https://towardsdatascience.com/advanced-prompt-engineering-for-data-science-projects/",
+    desc:"Research-backed techniques: prompt chaining, structured output requests, and reducing hallucinations. From the premium Towards Data Science publication.",
+    badge:"📰 TDS", badgeColor:"gray",
+    tags:["advanced","prompt engineering","TDS","Medium","hallucination","chaining"]
+  },
+
+  // ─── AZURE OPENAI ────────────────────────────────────────────────
+  {
+    type:"official", topic:"azure",
+    title:"Azure OpenAI Documentation Hub — Microsoft Learn",
+    channel:"Microsoft Learn", channelIcon:"🪟",
+    url:"https://learn.microsoft.com/en-us/azure/ai-services/openai/",
+    desc:"Complete official Azure OpenAI documentation: quickstarts, how-to guides, models, deployments, quotas, API reference, and responsible AI.",
+    badge:"📘 Official", badgeColor:"blue",
+    tags:["Azure OpenAI","docs","official","Microsoft","complete"]
+  },
+  {
+    type:"official", topic:"azure",
+    title:"Build an AI Chat App with .NET — Official Quickstart",
+    channel:"Microsoft Learn", channelIcon:"🪟",
+    url:"https://learn.microsoft.com/en-us/dotnet/ai/quickstarts/get-started-openai",
+    desc:"Official Microsoft quickstart: create a .NET console chat app using Microsoft.Extensions.AI with Azure OpenAI in minutes.",
+    badge:"📘 Quickstart", badgeColor:"blue",
+    tags:["Azure OpenAI",".NET","quickstart","chat","Microsoft.Extensions.AI"]
+  },
+  {
+    type:"youtube", topic:"azure",
+    title:"Get Started with Azure OpenAI in .NET — Official Tutorial",
+    channel:"Microsoft dotNET Blog", channelIcon:"🪟",
+    url:"https://devblogs.microsoft.com/dotnet/getting-started-azure-openai-dotnet/",
+    desc:"Official getting-started tutorial: set up AzureOpenAIClient, make your first chat completion, embedding, and streaming call in C#.",
+    badge:"🪟 Official", badgeColor:"blue",
+    tags:["Azure OpenAI",".NET","C#","getting started","streaming"]
+  },
+  {
+    type:"article", topic:"azure",
+    title:"Azure OpenAI Chat Completions With .NET & C# — Microsoft MVP",
+    channel:"Aviron Software", channelIcon:"💻",
+    url:"https://www.avironsoftware.com/blog/azure-openai-chat-completions-csharp-dotnet",
+    desc:"Tutorial by Microsoft MVP Spencer Schneidenbach on setting up Azure OpenAI deployments and implementing streaming chat completions in C#.",
+    badge:"🏅 MVP Written", badgeColor:"purple",
+    tags:["Azure OpenAI","C#","streaming","MVP","tutorial"]
+  },
+  {
+    type:"article", topic:"azure",
+    title:"Using Microsoft.Extensions.AI with Azure OpenAI in .NET",
+    channel:"Mark Heath's Blog", channelIcon:"💻",
+    url:"https://markheath.net/post/getting-started-ai-extensions",
+    desc:"Shows how to use the Microsoft.Extensions.AI abstraction layer to call Azure OpenAI in .NET with clean dependency injection patterns.",
+    badge:"💻 Tutorial", badgeColor:"cyan",
+    tags:["Microsoft.Extensions.AI","Azure OpenAI","DI","abstraction",".NET"]
+  },
+  {
+    type:"official", topic:"azure",
+    title:"Azure OpenAI .NET Samples — GitHub (Official)",
+    channel:"Microsoft GitHub", channelIcon:"🪟",
+    url:"https://github.com/Azure-Samples/openai-dotnet-samples",
+    desc:"Official repo with production-quality .NET samples: chat, embeddings, DALL-E, function calling, assistants, and structured output.",
+    badge:"💾 GitHub", badgeColor:"gray",
+    tags:["Azure OpenAI","GitHub","samples","C#","official","production"]
+  },
+  {
+    type:"reddit", topic:"azure",
+    title:"r/dotnet — AI Integration Discussions",
+    channel:"Reddit r/dotnet", channelIcon:"🔴",
+    url:"https://www.reddit.com/r/dotnet/",
+    desc:"Search 'Azure OpenAI' or 'Microsoft.Extensions.AI' for community discussions on best practices, gotchas, and architectural patterns.",
+    badge:"🔴 Reddit", badgeColor:"red",
+    tags:[".NET","Reddit","Azure OpenAI","community","patterns"]
+  },
+
+  // ─── AZURE AI FOUNDRY ────────────────────────────────────────────
+  {
+    type:"official", topic:"foundry",
+    title:"Azure AI Foundry Documentation Hub",
+    channel:"Microsoft Learn", channelIcon:"🪟",
+    url:"https://learn.microsoft.com/en-us/azure/ai-foundry/",
+    desc:"Complete official documentation: project creation, model catalog, fine-tuning, evaluation, prompt flow, and Azure AI Agent service.",
+    badge:"📘 Official", badgeColor:"blue",
+    tags:["Azure AI Foundry","docs","official","Microsoft","complete"]
+  },
+  {
+    type:"official", topic:"foundry",
+    title:"Azure AI Foundry Portal (ai.azure.com)",
+    channel:"Microsoft Azure", channelIcon:"☁️",
+    url:"https://ai.azure.com/",
+    desc:"The official Azure AI Foundry web portal. Create projects, browse model catalog, use playground, configure connections, manage deployments.",
+    badge:"🌐 Portal", badgeColor:"blue",
+    tags:["Azure AI Foundry","portal","playground","model catalog"]
+  },
+  {
+    type:"youtube", topic:"foundry",
+    title:"Introduction to Azure AI Foundry — Microsoft Learn Training",
+    channel:"Microsoft Learn", channelIcon:"🪟",
+    url:"https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-ai-studio/",
+    desc:"Official training module: project setup, model catalog, playground, prompt flow, and deployment options for Azure AI Foundry.",
+    badge:"🎓 Training", badgeColor:"purple",
+    tags:["Azure AI Foundry","introduction","training","Microsoft","beginner"]
+  },
+  {
+    type:"official", topic:"foundry",
+    title:"Build Your First Agent with Azure AI Foundry — Workshop",
+    channel:"Microsoft GitHub", channelIcon:"🪟",
+    url:"https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/getting-started/",
+    desc:"Multi-lab hands-on workshop: agent sessions, tool integration, file search, and code interpreter in C# using Azure AI Agents Service SDK.",
+    badge:"🔨 Workshop", badgeColor:"green",
+    tags:["Azure AI Foundry","workshop","agents","C#","hands-on"]
+  },
+
+  // ─── PRODUCTION APIS ─────────────────────────────────────────────
+  {
+    type:"official", topic:"production",
+    title:"Microsoft.Extensions.AI — Official .NET Docs",
+    channel:"Microsoft Learn", channelIcon:"🪟",
+    url:"https://learn.microsoft.com/en-us/dotnet/ai/microsoft-extensions-ai",
+    desc:"Official docs for Microsoft.Extensions.AI: IChatClient, IEmbeddingGenerator, middleware patterns (logging, caching, OpenTelemetry), and DI integration.",
+    badge:"📘 Official", badgeColor:"blue",
+    tags:["Microsoft.Extensions.AI","production","middleware","DI","official"]
+  },
+  {
+    type:"article", topic:"production",
+    title:"Working with LLMs in .NET using Microsoft.Extensions.AI — Milan Jovanovic",
+    channel:"Milan Jovanovic (100K+ YT)", channelIcon:"🌟",
+    url:"https://www.milanjovanovic.tech/blog/working-with-llms-in-dotnet-using-microsoft-extensions-ai",
+    desc:"Milan Jovanovic (prominent .NET creator) walks through integrating Microsoft.Extensions.AI into clean architecture APIs with DI, strongly-typed responses, and history.",
+    badge:"⭐ Top Creator", badgeColor:"gold",
+    tags:["Microsoft.Extensions.AI","Milan Jovanovic","clean architecture","DI","production"]
+  },
+  {
+    type:"youtube", topic:"production",
+    title:".NET AI Essentials — Core Building Blocks Explained",
+    channel:"Microsoft dotNET Blog", channelIcon:"🪟",
+    url:"https://devblogs.microsoft.com/dotnet/dotnet-ai-essentials-the-core-building-blocks-explained/",
+    desc:"Deep dive into IChatClient, IEmbeddingGenerator, middleware pipeline (logging, caching, OpenTelemetry), and service registration for production AI APIs.",
+    badge:"🏗️ Architecture", badgeColor:"blue",
+    tags:["IChatClient","middleware","OpenTelemetry","caching","production",".NET"]
+  },
+  {
+    type:"article", topic:"production",
+    title:"Advanced AI Solutions with .NET Core — Senior Engineering Guide",
+    channel:"Medium", channelIcon:"📰",
+    url:"https://medium.com/@paulotorres/advanced-ai-solutions-with-net-core-02fd541c3a0a",
+    desc:"Senior engineer's guide to production AI in .NET: caching strategies, rate limiting, cost optimization, graceful degradation, and circuit breakers.",
+    badge:"📰 Advanced", badgeColor:"gray",
+    tags:["production","caching","rate limiting","advanced","Medium",".NET"]
+  },
+  {
+    type:"official", topic:"production",
+    title:"Introducing Microsoft.Extensions.AI Preview",
+    channel:"Microsoft dotNET Blog", channelIcon:"🪟",
+    url:"https://devblogs.microsoft.com/dotnet/introducing-microsoft-extensions-ai-preview/",
+    desc:"Official announcement of Microsoft.Extensions.AI: unified abstraction layer with logging, caching, telemetry, and function calling middleware for ASP.NET Core.",
+    badge:"📘 Official", badgeColor:"blue",
+    tags:["Microsoft.Extensions.AI","announcement","ASP.NET Core","telemetry","official"]
+  }
+];
+
+// ── RENDER ───────────────────────────────────────────────────────────
+const TYPE_ICONS = { youtube:"▶", article:"📄", official:"📘", reddit:"🔴" };
+const BADGE_COLORS = {
+  red:"rgba(239,68,68,0.15)", gold:"rgba(245,158,11,0.15)",
+  purple:"rgba(168,85,247,0.15)", blue:"rgba(59,130,246,0.15)",
+  green:"rgba(34,197,94,0.15)", gray:"rgba(255,255,255,0.08)",
+  cyan:"rgba(0,212,255,0.15)"
+};
+const BADGE_TEXT = {
+  red:"var(--red)", gold:"var(--gold)", purple:"var(--purple)",
+  blue:"var(--blue)", green:"var(--green)", gray:"var(--text-muted)", cyan:"var(--cyan)"
+};
+
+function renderCard(r) {
+  const typeLabel = { youtube:"YouTube", article:"Article", official:"Docs", reddit:"Community" };
+  return `
+  <div class="res-card" data-type="${r.type}" data-topic="${r.topic}" data-tags="${(r.tags||[]).join(' ')}">
+    <div class="rc-top">
+      <span class="rc-type-badge rc-type-${r.type}">${TYPE_ICONS[r.type]} ${typeLabel[r.type]}</span>
+      ${r.badge ? `<span class="rc-badge" style="background:${BADGE_COLORS[r.badgeColor]||BADGE_COLORS.gray};color:${BADGE_TEXT[r.badgeColor]||BADGE_TEXT.gray}">${r.badge}</span>` : ''}
+    </div>
+    <h3 class="rc-title">${r.title}</h3>
+    <div class="rc-channel">${r.channelIcon} ${r.channel}</div>
+    <p class="rc-desc">${r.desc}</p>
+    <div class="rc-tags">${(r.tags||[]).slice(0,4).map(t=>`<span class="rc-tag">${t}</span>`).join('')}</div>
+    <a href="${r.url}" target="_blank" rel="noopener" class="rc-link">
+      Open Resource <span>→</span>
+    </a>
+  </div>`;
+}
+
+function filterAndRender() {
+  const typeFilter = document.querySelector('.filter-btn[data-type].active')?.dataset.type || 'all';
+  const topicFilter = document.querySelector('.filter-btn[data-topic].active')?.dataset.topic || 'all';
+  const search = document.getElementById('searchInput').value.toLowerCase();
+
+  const filtered = RESOURCES.filter(r => {
+    const matchType = typeFilter === 'all' || r.type === typeFilter;
+    const matchTopic = topicFilter === 'all' || r.topic === topicFilter;
+    const matchSearch = !search || [r.title, r.desc, r.channel, ...(r.tags||[])].join(' ').toLowerCase().includes(search);
+    return matchType && matchTopic && matchSearch;
+  });
+
+  document.getElementById('resGrid').innerHTML = filtered.length
+    ? filtered.map(renderCard).join('')
+    : '<div class="no-results">😕 No resources match your filters. Try adjusting your search.</div>';
+
+  document.getElementById('resultCount').textContent = filtered.length;
+}
+
+// ── EVENTS ────────────────────────────────────────────────────────────
+document.querySelectorAll('[data-type]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-type]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filterAndRender();
+  });
+});
+document.querySelectorAll('[data-topic]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-topic]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filterAndRender();
+  });
+});
+document.getElementById('searchInput').addEventListener('input', filterAndRender);
+
+// Keyboard shortcut ⌘K / Ctrl+K
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+    e.preventDefault();
+    document.getElementById('searchInput').focus();
+  }
+});
+
+// ── INIT ─────────────────────────────────────────────────────────────
+filterAndRender();
+document.getElementById('totalCount').textContent = RESOURCES.length + '+';
+</script>
+</body>
+</html>

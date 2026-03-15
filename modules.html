@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MasterBrain — Modules</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="modules.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body class="modules-page">
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-brand">
+    <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none">
+      <span class="brand-icon">⬡</span>
+      <span class="brand-text">MasterBrain</span>
+    </a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html#why">Why</a></li>
+    <li><a href="index.html#stack">Stack</a></li>
+    <li><a href="index.html#roadmap">Roadmap</a></li>
+    <li><a href="index.html#modules">Modules</a></li>
+    <li><a href="index.html#notion">Notion</a></li>
+    <li><a href="resources.html">Resources</a></li>
+  </ul>
+</nav>
+
+<!-- MODULE SIDEBAR + CONTENT LAYOUT -->
+<div class="mod-layout">
+
+  <!-- Sidebar -->
+  <aside class="mod-sidebar">
+    <div class="mod-sidebar-title">Core Modules</div>
+    <nav class="mod-nav">
+      <a class="mod-nav-item active" data-mod="llm" href="#">
+        <span class="mni-icon">🧠</span>
+        <div>
+          <div class="mni-label">Module 1</div>
+          <div class="mni-title">LLM Basics</div>
+        </div>
+      </a>
+      <a class="mod-nav-item" data-mod="sk" href="#">
+        <span class="mni-icon">⚙️</span>
+        <div>
+          <div class="mni-label">Module 2</div>
+          <div class="mni-title">Semantic Kernel</div>
+        </div>
+      </a>
+      <a class="mod-nav-item" data-mod="rag" href="#">
+        <span class="mni-icon">📚</span>
+        <div>
+          <div class="mni-label">Module 3</div>
+          <div class="mni-title">RAG Systems</div>
+        </div>
+      </a>
+      <a class="mod-nav-item" data-mod="agents" href="#">
+        <span class="mni-icon">🤖</span>
+        <div>
+          <div class="mni-label">Module 4</div>
+          <div class="mni-title">AI Agents</div>
+        </div>
+      </a>
+      <a class="mod-nav-item" data-mod="azure" href="#">
+        <span class="mni-icon">☁️</span>
+        <div>
+          <div class="mni-label">Module 5</div>
+          <div class="mni-title">Azure AI</div>
+        </div>
+      </a>
+      <a class="mod-nav-item" data-mod="prompts" href="#">
+        <span class="mni-icon">✏️</span>
+        <div>
+          <div class="mni-label">Module 6</div>
+          <div class="mni-title">Prompt Engineering</div>
+        </div>
+      </a>
+    </nav>
+    <div class="mod-sidebar-footer">
+      <a href="index.html" class="back-link">← Back to Roadmap</a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="mod-main" id="modMain">
+
+    <!-- ══════════════════ MODULE 1: LLM BASICS ══════════════════ -->
+    <div class="mod-page active" id="mod-llm">
+      <div class="mod-header">
+        <div class="mod-badge">Module 1 — Foundation</div>
+        <h1>How LLMs <span class="gradient-text">Actually Work</span></h1>
+        <p class="mod-intro">You don't need a PhD to use AI effectively — but understanding these 6 concepts will make you 10× better at building AI features than developers who skip this.</p>
+      </div>
+
+      <!-- CONCEPT 1: What is an LLM -->
+      <div class="mod-section">
+        <h2><span class="sec-num">01</span> What is a Large Language Model?</h2>
+        <div class="two-col">
+          <div>
+            <p>An LLM is a neural network trained on billions of text examples. It learned one simple task: <strong>predict the next token</strong>. Do that billions of times and you get something that appears to reason, write code, and hold conversations.</p>
+            <div class="info-box">
+              <div class="ib-icon">💡</div>
+              <div>Think of it like autocomplete on steroids — but trained on all human writing, so it "autocompletes" in incredibly sophisticated ways.</div>
+            </div>
+            <div class="key-facts">
+              <div class="kf-item"><span class="kf-dot cyan"></span> GPT-4 has ~1.8 trillion parameters</div>
+              <div class="kf-item"><span class="kf-dot purple"></span> Trained on ~13 trillion tokens of text</div>
+              <div class="kf-item"><span class="kf-dot green"></span> Training cost: ~$100M+ for frontier models</div>
+              <div class="kf-item"><span class="kf-dot gold"></span> You call it via API — no GPU needed</div>
+            </div>
+          </div>
+          <div class="llm-metaphor-diagram">
+            <div class="lmd-input">
+              <div class="lmd-label">INPUT (Prompt)</div>
+              <div class="lmd-box input-box">"The capital of France is"</div>
+            </div>
+            <div class="lmd-arrow-down">↓ tokenize ↓</div>
+            <div class="token-row">
+              <span class="token">The</span>
+              <span class="token">capital</span>
+              <span class="token">of</span>
+              <span class="token">France</span>
+              <span class="token">is</span>
+            </div>
+            <div class="lmd-arrow-down">↓ transformer magic ↓</div>
+            <div class="prob-bar-section">
+              <div class="prob-label">Next token probabilities:</div>
+              <div class="prob-row"><span class="prob-word">Paris</span><div class="prob-track"><div class="prob-fill" style="width:91%;background:var(--cyan)">91%</div></div></div>
+              <div class="prob-row"><span class="prob-word">Lyon</span><div class="prob-track"><div class="prob-fill" style="width:5%;background:var(--purple)">5%</div></div></div>
+              <div class="prob-row"><span class="prob-word">London</span><div class="prob-track"><div class="prob-fill" style="width:2%;background:var(--text-muted)">2%</div></div></div>
+            </div>
+            <div class="lmd-output">
+              <div class="lmd-label">OUTPUT</div>
+              <div class="lmd-box output-box">"Paris"</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="inline-resources">
+        <div class="ir-header">📺 Learn More — What is an LLM?</div>
+        <div class="ir-links">
+          <a href="https://www.youtube.com/watch?v=wjZofJX0v4M" target="_blank" class="ir-link ir-youtube">▶ 3Blue1Brown — But what is a GPT? (Visual intro)</a>
+          <a href="https://www.youtube.com/watch?v=kCc8FmEb1nY" target="_blank" class="ir-link ir-youtube">▶ Andrej Karpathy — Build GPT from scratch</a>
+          <a href="https://jalammar.github.io/illustrated-transformer/" target="_blank" class="ir-link ir-article">📄 Jay Alammar — The Illustrated Transformer</a>
+          <a href="https://learn.microsoft.com/en-us/dotnet/ai/conceptual/how-genai-and-llms-work" target="_blank" class="ir-link ir-official">📘 Microsoft Learn — How LLMs Work (.NET)</a>
+          <a href="https://www.deeplearning.ai/short-courses/how-transformer-llms-work/" target="_blank" class="ir-link ir-official">🆓 DeepLearning.AI — Free Transformer Course</a>
+        </div>
+      </div>
+
+      <!-- CONCEPT 2: TOKENS -->
+      <div class="mod-section">
+        <h2><span class="sec-num">02</span> Tokens — The Currency of AI</h2>
+        <p>Every API call is priced in tokens. Every context limit is measured in tokens. Understanding tokens = controlling costs and debugging problems.</p>
+        <div class="token-explainer">
+          <div class="te-sentence">
+            <div class="te-label">The sentence: <em>"Hello, I am a .NET developer!"</em></div>
+            <div class="te-tokens">
+              <div class="tok-block" style="--c:#00d4ff">Hello<span>,</span></div>
+              <div class="tok-block" style="--c:#a855f7"> I</div>
+              <div class="tok-block" style="--c:#22c55e"> am</div>
+              <div class="tok-block" style="--c:#f59e0b"> a</div>
+              <div class="tok-block" style="--c:#ef4444"> .</div>
+              <div class="tok-block" style="--c:#3b82f6">NET</div>
+              <div class="tok-block" style="--c:#00d4ff"> developer</div>
+              <div class="tok-block" style="--c:#a855f7">!</div>
+            </div>
+            <div class="te-count">= <strong>8 tokens</strong> (not 6 words!)</div>
+          </div>
+        </div>
+        <div class="three-col" style="margin-top:24px">
+          <div class="info-card">
+            <div class="ic-icon">📏</div>
+            <div class="ic-title">~1 token = 4 chars</div>
+            <div class="ic-desc">A rough rule. "ChatGPT" = 1 token. "supercalifragilistic" = 5 tokens.</div>
+          </div>
+          <div class="info-card">
+            <div class="ic-icon">💰</div>
+            <div class="ic-title">GPT-4o pricing</div>
+            <div class="ic-desc">$2.50 per 1M input tokens. $10 per 1M output tokens. 1000 tokens ≈ 750 words.</div>
+          </div>
+          <div class="info-card">
+            <div class="ic-icon">🪟</div>
+            <div class="ic-title">Context window</div>
+            <div class="ic-desc">GPT-4o: 128K tokens. Claude 3.5: 200K. This is the model's "RAM" — what it can see at once.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="inline-resources">
+        <div class="ir-header">📺 Learn More — Tokens & Tokenization</div>
+        <div class="ir-links">
+          <a href="https://www.youtube.com/watch?v=zduSFxRajkE" target="_blank" class="ir-link ir-youtube">▶ Andrej Karpathy — Build the GPT Tokenizer (Deep Dive)</a>
+          <a href="https://platform.openai.com/tokenizer" target="_blank" class="ir-link ir-interactive">🎮 OpenAI Tokenizer — Interactive Tool (Try it live)</a>
+          <a href="https://github.com/openai/tiktoken" target="_blank" class="ir-link ir-official">📘 tiktoken — OpenAI's Fast BPE Tokenizer (GitHub)</a>
+          <a href="https://medium.com/@saschametzger/what-are-tokens-vectors-and-embeddings-how-do-you-create-them-e2a3e698e037" target="_blank" class="ir-link ir-article">📄 Medium — What are Tokens, Vectors & Embeddings?</a>
+        </div>
+      </div>
+
+      <!-- CONCEPT 3: EMBEDDINGS -->
+      <div class="mod-section">
+        <h2><span class="sec-num">03</span> Embeddings — Meaning as Numbers</h2>
+        <div class="two-col">
+          <div>
+            <p>An embedding converts text into a list of numbers (a vector) that captures semantic meaning. Similar meanings → similar vectors → close in vector space.</p>
+            <p style="margin-top:12px">This is the foundation of RAG, semantic search, and recommendation systems.</p>
+            <div class="embed-example">
+              <div class="ee-row">
+                <span class="ee-word" style="color:var(--cyan)">King</span>
+                <span class="ee-vec">[0.23, 0.91, -0.14, 0.67 … 1536 dims]</span>
+              </div>
+              <div class="ee-row">
+                <span class="ee-word" style="color:var(--purple)">Queen</span>
+                <span class="ee-vec">[0.21, 0.89, -0.12, 0.71 … 1536 dims]</span>
+              </div>
+              <div class="ee-row">
+                <span class="ee-word" style="color:var(--green)">Cat</span>
+                <span class="ee-vec">[0.73, -0.14, 0.85, -0.33 … 1536 dims]</span>
+              </div>
+              <div class="ee-note">King ≈ Queen (similar meaning) | Cat ≠ King (different meaning)</div>
+            </div>
+          </div>
+          <div class="vector-space-diagram">
+            <svg viewBox="0 0 280 220" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="dotGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="rgba(0,212,255,0.4)"/>
+                  <stop offset="100%" stop-color="rgba(0,212,255,0)"/>
+                </radialGradient>
+              </defs>
+              <!-- Grid lines -->
+              <line x1="20" y1="200" x2="270" y2="200" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+              <line x1="20" y1="20" x2="20" y2="200" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+              <text x="140" y="215" fill="rgba(255,255,255,0.3)" font-size="9" text-anchor="middle" font-family="Inter">Semantic Dimension 1</text>
+              <text x="8" y="110" fill="rgba(255,255,255,0.3)" font-size="9" text-anchor="middle" font-family="Inter" transform="rotate(-90,8,110)">Semantic Dimension 2</text>
+              <!-- Cluster: Royalty -->
+              <circle cx="80" cy="60" r="30" fill="rgba(0,212,255,0.05)" stroke="rgba(0,212,255,0.2)" stroke-dasharray="4"/>
+              <text x="80" y="38" fill="rgba(0,212,255,0.5)" font-size="8" text-anchor="middle" font-family="Inter">Royalty cluster</text>
+              <circle cx="68" cy="62" r="6" fill="#00d4ff" opacity="0.9"/>
+              <text x="68" y="78" fill="#00d4ff" font-size="10" text-anchor="middle" font-family="Inter">King</text>
+              <circle cx="95" cy="58" r="6" fill="#a855f7" opacity="0.9"/>
+              <text x="95" y="74" fill="#a855f7" font-size="10" text-anchor="middle" font-family="Inter">Queen</text>
+              <circle cx="76" cy="75" r="4" fill="#3b82f6" opacity="0.7"/>
+              <text x="76" y="88" fill="#3b82f6" font-size="9" text-anchor="middle" font-family="Inter">Prince</text>
+              <!-- Cluster: Animals -->
+              <circle cx="200" cy="150" r="35" fill="rgba(34,197,94,0.05)" stroke="rgba(34,197,94,0.2)" stroke-dasharray="4"/>
+              <text x="200" y="122" fill="rgba(34,197,94,0.5)" font-size="8" text-anchor="middle" font-family="Inter">Animals cluster</text>
+              <circle cx="192" cy="148" r="6" fill="#22c55e" opacity="0.9"/>
+              <text x="192" y="164" fill="#22c55e" font-size="10" text-anchor="middle" font-family="Inter">Cat</text>
+              <circle cx="215" cy="155" r="6" fill="#f59e0b" opacity="0.9"/>
+              <text x="215" y="171" fill="#f59e0b" font-size="10" text-anchor="middle" font-family="Inter">Dog</text>
+              <circle cx="200" cy="165" r="4" fill="#ef4444" opacity="0.7"/>
+              <text x="200" y="178" fill="#ef4444" font-size="9" text-anchor="middle" font-family="Inter">Lion</text>
+              <!-- Distance line -->
+              <line x1="80" y1="62" x2="192" y2="148" stroke="rgba(255,255,255,0.1)" stroke-dasharray="3" stroke-width="1"/>
+              <text x="136" y="105" fill="rgba(255,255,255,0.3)" font-size="8" text-anchor="middle" font-family="Inter" transform="rotate(40,136,105)">far apart</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="inline-resources">
+        <div class="ir-header">📺 Learn More — Embeddings & Vector Space</div>
+        <div class="ir-links">
+          <a href="https://www.youtube.com/watch?v=eMlx5fFNoYc" target="_blank" class="ir-link ir-youtube">▶ 3Blue1Brown — Attention in Transformers (Visual)</a>
+          <a href="https://jalammar.github.io/illustrated-word2vec/" target="_blank" class="ir-link ir-article">📄 Jay Alammar — The Illustrated Word2Vec (Classic)</a>
+          <a href="https://medium.com/@saschametzger/what-are-tokens-vectors-and-embeddings-how-do-you-create-them-e2a3e698e037" target="_blank" class="ir-link ir-article">📄 Medium — Tokens, Vectors & Embeddings explained</a>
+          <a href="https://poloclub.github.io/transformer-explainer/" target="_blank" class="ir-link ir-interactive">🎮 Transformer Explainer — Live Interactive (Georgia Tech)</a>
+        </div>
+      </div>
+
+      <!-- CONCEPT 4: TEMPERATURE -->
+      <div class="mod-section">
+        <h2><span class="sec-num">04</span> Temperature — Controlling Creativity</h2>
+        <div class="temp-diagram">
+          <div class="temp-scale">
+            <div class="temp-track">
+              <div class="temp-marker" style="left:0%"><div class="tm-val">0.0</div><div class="tm-label">Deterministic<br/><small>Code generation, data extraction</small></div></div>
+              <div class="temp-marker" style="left:20%"><div class="tm-val">0.2</div><div class="tm-label">Focused<br/><small>Q&A, classification</small></div></div>
+              <div class="temp-marker" style="left:50%"><div class="tm-val">0.5</div><div class="tm-label">Balanced<br/><small>Chat, summarization</small></div></div>
+              <div class="temp-marker" style="left:75%"><div class="tm-val">0.8</div><div class="tm-label">Creative<br/><small>Brainstorming, copywriting</small></div></div>
+              <div class="temp-marker" style="left:100%"><div class="tm-val">1.0+</div><div class="tm-label">Wild<br/><small>Poetry, fiction</small></div></div>
+            </div>
+            <div class="temp-gradient-bar"></div>
+          </div>
+        </div>
+        <div class="info-box" style="margin-top:20px">
+          <div class="ib-icon">🎯</div>
+          <div><strong>Rule of thumb for .NET devs:</strong> Use <code>temperature: 0.1</code> for code generation, JSON output, and anything needing correctness. Use <code>0.7</code> for content, summaries, and creative tasks.</div>
+        </div>
+      </div>
+
+      <div class="inline-resources">
+        <div class="ir-header">📺 Learn More — Temperature & API Parameters</div>
+        <div class="ir-links">
+          <a href="https://platform.openai.com/docs/guides/prompt-engineering" target="_blank" class="ir-link ir-official">📘 OpenAI — Official Prompt Engineering Guide</a>
+          <a href="https://www.promptingguide.ai/" target="_blank" class="ir-link ir-article">📄 promptingguide.ai — DAIR.AI Complete Guide</a>
+          <a href="https://cookbook.openai.com/examples/gpt4-1_prompting_guide" target="_blank" class="ir-link ir-official">📘 OpenAI Cookbook — GPT-4.1 Prompting Guide</a>
+        </div>
+      </div>
+
+      <!-- CONCEPT 5: MODELS COMPARISON -->
+      <div class="mod-section">
+        <h2><span class="sec-num">05</span> Which Model to Use When</h2>
+        <div class="model-comparison">
+          <div class="mc-header">
+            <div>Model</div><div>Context</div><div>Best For</div><div>Cost</div><div>.NET SDK</div>
+          </div>
+          <div class="mc-row">
+            <div class="mc-model"><span style="color:var(--cyan)">GPT-4o</span></div>
+            <div>128K</div>
+            <div>General purpose, coding, vision</div>
+            <div class="cost-dots"><span class="cd active"></span><span class="cd active"></span><span class="cd active"></span><span class="cd"></span></div>
+            <div><span class="chip chip-cyan" style="font-size:11px">Azure.AI.OpenAI</span></div>
+          </div>
+          <div class="mc-row">
+            <div class="mc-model"><span style="color:var(--purple)">Claude 3.5 Sonnet</span></div>
+            <div>200K</div>
+            <div>Long docs, complex reasoning, agentic</div>
+            <div class="cost-dots"><span class="cd active"></span><span class="cd active"></span><span class="cd active"></span><span class="cd"></span></div>
+            <div><span class="chip chip-purple" style="font-size:11px">Anthropic SDK</span></div>
+          </div>
+          <div class="mc-row">
+            <div class="mc-model"><span style="color:var(--green)">GPT-4o-mini</span></div>
+            <div>128K</div>
+            <div>Fast, cheap, high-volume tasks</div>
+            <div class="cost-dots"><span class="cd active"></span><span class="cd"></span><span class="cd"></span><span class="cd"></span></div>
+            <div><span class="chip chip-green" style="font-size:11px">Azure.AI.OpenAI</span></div>
+          </div>
+          <div class="mc-row">
+            <div class="mc-model"><span style="color:var(--gold)">Llama 3 (Local)</span></div>
+            <div>8K-128K</div>
+            <div>Private data, no cost, offline</div>
+            <div class="cost-dots"><span class="cd" style="opacity:0.3"></span><span class="cd" style="opacity:0.3"></span><span class="cd" style="opacity:0.3"></span><span class="cd" style="opacity:0.3"></span></div>
+            <div><span class="chip chip-gold" style="font-size:11px">Ollama + SK</span></div>
+          </div>
+        </div>
+
+      <div class="inline-resources">
+        <div class="ir-header">📺 Learn More — Choosing the Right Model</div>
+        <div class="ir-links">
+          <a href="https://learn.microsoft.com/en-us/dotnet/ai/conceptual/how-genai-and-llms-work" target="_blank" class="ir-link ir-official">📘 Microsoft Learn — LLMs for .NET Developers</a>
+          <a href="https://medium.com/data-at-the-core/how-llms-work-explained-in-9-steps-transformer-acrhitecture-f35d06d1ee72" target="_blank" class="ir-link ir-article">📄 Medium — How LLMs Work in 9 Steps</a>
+          <a href="https://devblogs.microsoft.com/dotnet/getting-started-azure-openai-dotnet/" target="_blank" class="ir-link ir-official">📘 .NET Blog — Getting Started with Azure OpenAI</a>
+        </div>
+      </div>
+      </div><!-- end mod-section 05 -->
+
+      <!-- CODE EXAMPLE -->
+      <div class="mod-section">
+        <h2><span class="sec-num">06</span> Your First AI Call in C#</h2>
+        <div class="full-code-block">
+          <div class="code-header">
+            <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+            <span class="code-filename">Program.cs — First LLM Call</span>
+          </div>
+          <pre class="code-block"><code><span class="cm">// Step 1: Install package</span>
+<span class="cm">// dotnet add package Azure.AI.OpenAI</span>
+
+<span class="kw">using</span> Azure;
+<span class="kw">using</span> Azure.AI.OpenAI;
+<span class="kw">using</span> OpenAI.Chat;
+
+<span class="cm">// Step 2: Create client (use Azure OpenAI or OpenAI directly)</span>
+<span class="kw">var</span> client = <span class="kw">new</span> <span class="type">AzureOpenAIClient</span>(
+    <span class="kw">new</span> <span class="type">Uri</span>(<span class="str">"https://YOUR-RESOURCE.openai.azure.com/"</span>),
+    <span class="kw">new</span> <span class="type">AzureKeyCredential</span>(<span class="str">"YOUR_API_KEY"</span>)
+);
+
+<span class="kw">var</span> chatClient = client.GetChatClient(<span class="str">"gpt-4o"</span>);
+
+<span class="cm">// Step 3: Send a message</span>
+<span class="kw">var</span> messages = <span class="kw">new</span> List&lt;<span class="type">ChatMessage</span>&gt;
+{
+    <span class="kw">new</span> <span class="type">SystemChatMessage</span>(<span class="str">"You are a senior .NET code reviewer. Be concise."</span>),
+    <span class="kw">new</span> <span class="type">UserChatMessage</span>(<span class="str">"Review this code: public void Save(object o) { db.Add(o); }"</span>)
+};
+
+<span class="cm">// Step 4: Get response</span>
+<span class="kw">var</span> response = <span class="kw">await</span> chatClient.CompleteChatAsync(messages,
+    <span class="kw">new</span> <span class="type">ChatCompletionOptions</span> { Temperature = <span class="num">0.1f</span> });
+
+Console.WriteLine(response.Value.Content[<span class="num">0</span>].Text);
+<span class="cm">// Output: "Issues: 1) No null check 2) No async 3) Generic type unsafe..."</span>
+
+<span class="cm">// Step 5: Streaming (for real-time output)</span>
+<span class="kw">await foreach</span> (<span class="kw">var</span> update <span class="kw">in</span> chatClient.CompleteChatStreamingAsync(messages))
+    <span class="kw">foreach</span> (<span class="kw">var</span> part <span class="kw">in</span> update.ContentUpdate)
+        Console.Write(part.Text); <span class="cm">// Prints token by token</span></code></pre>
+        </div>
+
+      <div class="inline-resources">
+        <div class="ir-header">📺 Learn More — First AI Call in .NET</div>
+        <div class="ir-links">
+          <a href="https://learn.microsoft.com/en-us/dotnet/ai/quickstarts/get-started-openai" target="_blank" class="ir-link ir-official">📘 Microsoft Learn — Build AI Chat App with .NET (Quickstart)</a>
+          <a href="https://github.com/Azure-Samples/openai-dotnet-samples" target="_blank" class="ir-link ir-official">📘 GitHub — Azure OpenAI Official .NET Samples</a>
+          <a href="https://www.avironsoftware.com/blog/azure-openai-chat-completions-csharp-dotnet" target="_blank" class="ir-link ir-article">📄 Aviron Software — Chat Completions in C# (MVP Blog)</a>
+          <a href="https://learn.microsoft.com/en-us/shows/generative-ai-with-dotnet-for-beginners/" target="_blank" class="ir-link ir-youtube">▶ Microsoft — Generative AI for .NET Beginners Series (Free)</a>
+        </div>
+      </div>
+      </div>
+
+      <div class="mod-nav-footer">
+        <div></div>
+        <button class="btn-primary" onclick="switchModule('sk')">Next: Semantic Kernel →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════ MODULE 2: SEMANTIC KERNEL ══════════════════ -->
+    <div class="mod-page" id="mod-sk">
+      <div class="mod-header">
+        <div class="mod-badge">Module 2 — Core Skill</div>
+        <h1>Semantic Kernel <span class="gradient-text">Deep Dive</span></h1>
+        <p class="mod-intro">Microsoft's AI orchestration SDK built specifically for .NET. This is your biggest competitive advantage — most devs don't know it well.</p>
+      </div>
+
+      <!-- Architecture Overview -->
+      <div class="mod-section">
+        <h2><span class="sec-num">01</span> Semantic Kernel Architecture</h2>
+        <p>SK is the "brain" that connects your AI models, your tools (plugins), and your data (memory). Think of it as the middleware layer for AI in .NET.</p>
+        <div class="sk-arch-diagram">
+          <!-- Top: Your App -->
+          <div class="arch-row">
+            <div class="arch-box arch-app">
+              <div class="arch-icon">💻</div>
+              <div class="arch-label">Your .NET App</div>
+              <div class="arch-sub">ASP.NET Core / Blazor / Console / MAUI</div>
+            </div>
+          </div>
+          <div class="arch-arrow-down">⬇ calls ⬇</div>
+          <!-- Middle: Kernel -->
+          <div class="arch-row">
+            <div class="arch-box arch-kernel">
+              <div class="arch-icon">⚙️</div>
+              <div class="arch-label">Semantic Kernel (Kernel)</div>
+              <div class="arch-sub">Orchestrates everything below</div>
+            </div>
+          </div>
+          <div class="arch-three-arrows">
+            <span>⬇</span><span>⬇</span><span>⬇</span>
+          </div>
+          <!-- Bottom Row -->
+          <div class="arch-bottom-row">
+            <div class="arch-box arch-models">
+              <div class="arch-icon">🧠</div>
+              <div class="arch-label">AI Models</div>
+              <div class="arch-items">
+                <span>Azure OpenAI</span>
+                <span>Claude</span>
+                <span>Ollama</span>
+                <span>HuggingFace</span>
+              </div>
+            </div>
+            <div class="arch-box arch-plugins">
+              <div class="arch-icon">🧩</div>
+              <div class="arch-label">Plugins</div>
+              <div class="arch-items">
+                <span>Email</span>
+                <span>Calendar</span>
+                <span>Database</span>
+                <span>Web Search</span>
+              </div>
+            </div>
+            <div class="arch-box arch-memory">
+              <div class="arch-icon">🗄️</div>
+              <div class="arch-label">Memory / Vector Store</div>
+              <div class="arch-items">
+                <span>Azure AI Search</span>
+                <span>Qdrant</span>
+                <span>In-Memory</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      <div class="inline-resources">
+        <div class="ir-header">📺 Learn More — Semantic Kernel Architecture</div>
+        <div class="ir-links">
+          <a href="https://learn.microsoft.com/en-us/semantic-kernel/" target="_blank" class="ir-link ir-official">📘 Microsoft Learn — Semantic Kernel Official Docs</a>
+          <a href="https://github.com/microsoft/semantic-kernel" target="_blank" class="ir-link ir-official">📘 GitHub — Semantic Kernel (C# Notebooks & Samples)</a>
+          <a href="https://learn.microsoft.com/en-us/shows/lets-learn-dotnet/lets-learn-dotnet-semantic-kernel" target="_blank" class="ir-link ir-youtube">▶ Microsoft — Let's Learn .NET: Semantic Kernel (Series)</a>
+          <a href="https://devblogs.microsoft.com/semantic-kernel/how-to-get-started-using-semantic-kernel-net/" target="_blank" class="ir-link ir-article">📄 Microsoft DevBlogs — Getting Started with SK .NET</a>
+        </div>
+      </div>
+      </div>
+
+      <!-- Kernel Setup -->
+      <div class="mod-section">
+        <h2><span class="sec-num">02</span> Setting Up the Kernel</h2>
+        <div class="two-col">
+          <div>
+            <p>The Kernel is a dependency injection container for AI components. Register it once in <code>Program.cs</code> — then inject it anywhere in your app.</p>
+            <div class="step-list">
+              <div class="sl-item"><span class="sl-num">1</span><div><strong>Install SK</strong><br/><code>dotnet add package Microsoft.SemanticKernel</code></div></div>
+              <div class="sl-item"><span class="sl-num">2</span><div><strong>Register in DI</strong><br/>Add to <code>builder.Services</code></div></div>
+              <div class="sl-item"><span class="sl-num">3</span><div><strong>Add AI model</strong><br/>Chat completion + embeddings</div></div>
+              <div class="sl-item"><span class="sl-num">4</span><div><strong>Add plugins</strong><br/>Your C# classes become AI tools</div></div>
+              <div class="sl-item"><span class="sl-num">5</span><div><strong>Inject & use</strong><br/>Constructor inject <code>Kernel kernel</code></div></div>
+            </div>
+          </div>
+          <div class="full-code-block">
+            <div class="code-header">
+              <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+              <span class="code-filename">Program.cs</span>
+            </div>
+            <pre class="code-block"><code><span class="cm">// dotnet add package Microsoft.SemanticKernel</span>
+<span class="kw">var</span> builder = <span class="type">WebApplication</span>.CreateBuilder(args);
+
+builder.Services
+    .AddKernel()                            <span class="cm">// Register SK</span>
+    .AddAzureOpenAIChatCompletion(
+        deploymentName: <span class="str">"gpt-4o"</span>,
+        endpoint: config[<span class="str">"Azure:Endpoint"</span>],
+        apiKey:   config[<span class="str">"Azure:Key"</span>]
+    )
+    .AddAzureOpenAITextEmbeddingGeneration(
+        deploymentName: <span class="str">"text-embedding-3-large"</span>,
+        endpoint: config[<span class="str">"Azure:Endpoint"</span>],
+        apiKey:   config[<span class="str">"Azure:Key"</span>]
+    );
+
+<span class="cm">// Register your plugins</span>
+builder.Services.AddSingleton&lt;<span class="type">EmailPlugin</span>&gt;();
+builder.Services.AddSingleton&lt;<span class="type">CalendarPlugin</span>&gt;();
+
+<span class="kw">var</span> app = builder.Build();
+
+<span class="cm">// In your service — inject Kernel</span>
+<span class="kw">public class</span> <span class="type">AssistantService</span>(Kernel kernel)
+{
+    <span class="kw">public async</span> Task&lt;<span class="kw">string</span>&gt; ChatAsync(<span class="kw">string</span> message)
+        => <span class="kw">await</span> kernel.InvokePromptAsync&lt;<span class="kw">string</span>&gt;(message);
+}</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plugins -->
+      <div class="mod-section">
+        <h2><span class="sec-num">03</span> Plugins — Making AI Take Actions</h2>
+        <p>A plugin is just a C# class. Add the <code>[KernelFunction]</code> attribute and the AI can call it automatically. This is the most powerful concept in SK.</p>
+        <div class="plugin-flow-diagram">
+          <div class="pfd-step">
+            <div class="pfd-num">1</div>
+            <div class="pfd-content">
+              <strong>User says:</strong>
+              <div class="pfd-bubble user-bubble">"Send an email to John about the meeting at 3pm"</div>
+            </div>
+          </div>
+          <div class="pfd-arrow">→</div>
+          <div class="pfd-step">
+            <div class="pfd-num">2</div>
+            <div class="pfd-content">
+              <strong>SK + LLM decides:</strong>
+              <div class="pfd-bubble ai-bubble">Need to call <code>EmailPlugin.SendEmail(to="john@co.com", body="Meeting at 3pm...")</code></div>
+            </div>
+          </div>
+          <div class="pfd-arrow">→</div>
+          <div class="pfd-step">
+            <div class="pfd-num">3</div>
+            <div class="pfd-content">
+              <strong>C# executes:</strong>
+              <div class="pfd-bubble code-bubble">Your actual <code>SendEmail()</code> method runs → email sent ✅</div>
+            </div>
+          </div>
+          <div class="pfd-arrow">→</div>
+          <div class="pfd-step">
+            <div class="pfd-num">4</div>
+            <div class="pfd-content">
+              <strong>AI responds:</strong>
+              <div class="pfd-bubble user-bubble">"Done! Email sent to John about the 3pm meeting."</div>
+            </div>
+          </div>
+        </div>
+        <div class="full-code-block" style="margin-top:24px">
+          <div class="code-header">
+            <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+            <span class="code-filename">EmailPlugin.cs</span>
+          </div>
+          <pre class="code-block"><code><span class="kw">using</span> Microsoft.SemanticKernel;
+<span class="kw">using</span> System.ComponentModel;
+
+<span class="cm">// This is just a plain C# class — SK does the magic</span>
+<span class="kw">public class</span> <span class="type">EmailPlugin</span>
+{
+    <span class="kw">private readonly</span> <span class="type">IEmailService</span> _email;
+    <span class="kw">public</span> <span class="type">EmailPlugin</span>(<span class="type">IEmailService</span> email) => _email = email;
+
+    [<span class="type">KernelFunction</span>]
+    [<span class="type">Description</span>(<span class="str">"Sends an email to a recipient"</span>)]
+    <span class="kw">public async</span> Task&lt;<span class="kw">string</span>&gt; SendEmail(
+        [<span class="type">Description</span>(<span class="str">"The recipient's email address"</span>)] <span class="kw">string</span> to,
+        [<span class="type">Description</span>(<span class="str">"The email subject line"</span>)]        <span class="kw">string</span> subject,
+        [<span class="type">Description</span>(<span class="str">"The full email body text"</span>)]       <span class="kw">string</span> body)
+    {
+        <span class="kw">await</span> _email.SendAsync(to, subject, body);
+        <span class="kw">return</span> $<span class="str">"Email sent to {to}"</span>;  <span class="cm">// AI sees this result</span>
+    }
+
+    [<span class="type">KernelFunction</span>]
+    [<span class="type">Description</span>(<span class="str">"Gets unread emails from inbox"</span>)]
+    <span class="kw">public async</span> Task&lt;List&lt;<span class="type">Email</span>&gt;&gt; GetUnreadEmails()
+        => <span class="kw">await</span> _email.GetUnreadAsync();
+}
+
+<span class="cm">// Register and enable auto function calling</span>
+kernel.ImportPluginFromType&lt;<span class="type">EmailPlugin</span>&gt;();
+
+<span class="kw">var</span> settings = <span class="kw">new</span> <span class="type">OpenAIPromptExecutionSettings</span>
+{
+    FunctionChoiceBehavior = <span class="type">FunctionChoiceBehavior</span>.Auto()
+};
+
+<span class="cm">// AI will automatically call your C# methods as needed!</span>
+<span class="kw">var</span> result = <span class="kw">await</span> kernel.InvokePromptAsync(
+    <span class="str">"Check my emails and reply to any urgent ones"</span>,
+    <span class="kw">new</span> <span class="type">KernelArguments</span>(settings)
+);</code></pre>
+        </div>
+
+      <div class="inline-resources">
+        <div class="ir-header">📺 Learn More — SK Plugins & Function Calling</div>
+        <div class="ir-links">
+          <a href="https://learn.microsoft.com/en-us/shows/on-dotnet/on-dotnet-live-openai-assistants-orchestrated-with-microsoft-semantic-kernel-agents" target="_blank" class="ir-link ir-youtube">▶ On .NET Live — OpenAI Assistants with SK Agents</a>
+          <a href="https://medium.com/@aschultzme/building-ai-powered-net-applications-with-semantic-kernel-0cacd0c43877" target="_blank" class="ir-link ir-article">📄 Medium — Building AI-Powered .NET Apps with SK</a>
+          <a href="https://learn.microsoft.com/en-us/shows/dotnet-conf-focus-on-ai-2024/better-together-dotnet-aspire-and-semantic-kernel" target="_blank" class="ir-link ir-youtube">▶ dotNET Conf 2024 — .NET Aspire + Semantic Kernel</a>
+          <a href="https://github.com/microsoft/semantic-kernel/discussions" target="_blank" class="ir-link ir-reddit">💬 GitHub Discussions — SK Community Q&A</a>
+        </div>
+      </div>
+      </div>
+
+      <div class="mod-nav-footer">
+        <button class="btn-ghost" onclick="switchModule('llm')">← LLM Basics</button>
+        <button class="btn-primary" onclick="switchModule('rag')">Next: RAG Systems →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════ MODULE 3: RAG ══════════════════ -->
+    <div class="mod-page" id="mod-rag">
+      <div class="mod-header">
+        <div class="mod-badge">Module 3 — Core Skill</div>
+        <h1>RAG — <span class="gradient-text">Retrieval Augmented Generation</span></h1>
+        <p class="mod-intro">The #1 enterprise AI pattern in 2026. Make AI answer questions from YOUR company's data — documents, databases, knowledge bases. Every enterprise needs this.</p>
+      </div>
+
+      <!-- What is RAG -->
+      <div class="mod-section">
+        <h2><span class="sec-num">01</span> The Core Problem RAG Solves</h2>
+        <div class="two-col">
+          <div class="problem-box">
+            <div class="pb-label" style="color:var(--red)">❌ Without RAG</div>
+            <div class="chat-bubble user">What is our refund policy?</div>
+            <div class="chat-bubble ai" style="border-color:rgba(239,68,68,0.3)">
+              I don't have access to your company's refund policy. Generally, refund policies can vary... [generic hallucination]
+            </div>
+          </div>
+          <div class="problem-box">
+            <div class="pb-label" style="color:var(--green)">✅ With RAG</div>
+            <div class="chat-bubble user">What is our refund policy?</div>
+            <div class="chat-bubble ai" style="border-color:rgba(34,197,94,0.3)">
+              According to your policy document (page 4): "Customers can request a full refund within 30 days of purchase. After 30 days, store credit is issued..."
+            </div>
+          </div>
+        </div>
+
+      <div class="inline-resources">
+        <div class="ir-header">📺 Learn More — RAG Fundamentals</div>
+        <div class="ir-links">
+          <a href="https://devblogs.microsoft.com/dotnet/demystifying-retrieval-augmented-generation-with-dotnet/" target="_blank" class="ir-link ir-official">📘 .NET Blog — Demystifying RAG with .NET (Official)</a>
+          <a href="https://learn.microsoft.com/en-us/shows/generative-ai-with-dotnet-for-beginners/" target="_blank" class="ir-link ir-youtube">▶ Microsoft — Generative AI for .NET Beginners (RAG Lessons)</a>
+          <a href="https://medium.com/asp-dotnet/how-to-implement-retrieval-augmented-generation-rag-in-net-using-openai-api-1f3f1f41e128" target="_blank" class="ir-link ir-article">📄 Medium — Implement RAG in .NET using OpenAI API</a>
+          <a href="https://www.reddit.com/r/LearnRAG/" target="_blank" class="ir-link ir-reddit">🔴 Reddit r/LearnRAG — Community & Tutorials</a>
+        </div>
+      </div>
+      </div>
+
+      <!-- RAG Pipeline -->
+      <div class="mod-section">
+        <h2><span class="sec-num">02</span> The Full RAG Pipeline</h2>
+        <div class="rag-pipeline-diagram">
+          <!-- INGESTION -->
+          <div class="pipe-phase">
+            <div class="pipe-phase-label ingestion-label">📥 INGESTION PHASE (one-time setup)</div>
+            <div class="pipe-steps">
+              <div class="pipe-step">
+                <div class="ps-icon">📄</div>
+                <div class="ps-label">Raw Documents</div>
+                <div class="ps-sub">PDFs, Word docs, databases, web pages</div>
+              </div>
+              <div class="pipe-arrow">→</div>
+              <div class="pipe-step">
+                <div class="ps-icon">✂️</div>
+                <div class="ps-label">Chunking</div>
+                <div class="ps-sub">Split into 512-token pieces with 10% overlap</div>
+              </div>
+              <div class="pipe-arrow">→</div>
+              <div class="pipe-step">
+                <div class="ps-icon">🔢</div>
+                <div class="ps-label">Embed Chunks</div>
+                <div class="ps-sub">text-embedding-3-large → 1536-dim vector</div>
+              </div>
+              <div class="pipe-arrow">→</div>
+              <div class="pipe-step">
+                <div class="ps-icon">🗄️</div>
+                <div class="ps-label">Vector Store</div>
+                <div class="ps-sub">Qdrant / Azure AI Search / Pinecone</div>
+              </div>
+            </div>
+          </div>
+          <!-- DIVIDER -->
+          <div class="pipe-divider"></div>
+          <!-- RETRIEVAL -->
+          <div class="pipe-phase">
+            <div class="pipe-phase-label retrieval-label">🔍 RETRIEVAL PHASE (every query)</div>
+            <div class="pipe-steps">
+              <div class="pipe-step">
+                <div class="ps-icon">💬</div>
+                <div class="ps-label">User Question</div>
+                <div class="ps-sub">"What is our refund policy?"</div>
+              </div>
+              <div class="pipe-arrow">→</div>
+              <div class="pipe-step">
+                <div class="ps-icon">🔢</div>
+                <div class="ps-label">Embed Question</div>
+                <div class="ps-sub">Same embedding model → query vector</div>
+              </div>
+              <div class="pipe-arrow">→</div>
+              <div class="pipe-step">
+                <div class="ps-icon">🎯</div>
+                <div class="ps-label">Vector Search</div>
+                <div class="ps-sub">Find top-K most similar chunks (cosine similarity)</div>
+              </div>
+              <div class="pipe-arrow">→</div>
+              <div class="pipe-step">
+                <div class="ps-icon">🧠</div>
+                <div class="ps-label">LLM + Context</div>
+                <div class="ps-sub">Send chunks + question → AI answers from YOUR data</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chunking Strategies -->
+      <div class="mod-section">
+        <h2><span class="sec-num">03</span> Chunking Strategies — Critical for Quality</h2>
+        <div class="three-col">
+          <div class="info-card">
+            <div class="ic-icon">📏</div>
+            <div class="ic-title">Fixed Size</div>
+            <div class="ic-desc">Split every 512 tokens. Simple. Works for most cases. Use 10-20% overlap so context isn't lost at boundaries.</div>
+            <div class="ic-verdict good">✓ Good default</div>
+          </div>
+          <div class="info-card">
+            <div class="ic-icon">📖</div>
+            <div class="ic-title">Semantic Split</div>
+            <div class="ic-desc">Split at paragraph/sentence boundaries. Preserves meaning better. Chunks vary in size but stay coherent.</div>
+            <div class="ic-verdict better">✓✓ Better quality</div>
+          </div>
+          <div class="info-card">
+            <div class="ic-icon">🌲</div>
+            <div class="ic-title">Hierarchical</div>
+            <div class="ic-desc">Small chunks for precision + large chunks for context. Retrieve small → expand to large for LLM. Most sophisticated.</div>
+            <div class="ic-verdict best">✓✓✓ Best results</div>
+          </div>
+        </div>
+
+      <div class="inline-resources">
+        <div class="ir-header">📺 Learn More — Vector DBs & Chunking</div>
+        <div class="ir-links">
+          <a href="https://learn.microsoft.com/en-us/semantic-kernel/concepts/vector-store-connectors/out-of-the-box-connectors/qdrant-connector" target="_blank" class="ir-link ir-official">📘 Microsoft Learn — SK Qdrant Vector Store Connector</a>
+          <a href="https://learn.microsoft.com/en-us/azure/search/vector-search-overview" target="_blank" class="ir-link ir-official">📘 Microsoft — Azure AI Search Vector Search Overview</a>
+          <a href="https://mehmetozkaya.medium.com/exploring-vector-databases-pinecone-chroma-weaviate-qdrant-milvus-pgvector-and-redis-f0618fe9e92d" target="_blank" class="ir-link ir-article">📄 Medium — Comparing 7 Vector Databases</a>
+          <a href="https://forloop.co.uk/blog/using-qdrant-for-embeddings-search-with-csharp" target="_blank" class="ir-link ir-article">📄 ForLoop — Using Qdrant with C# (Complete Tutorial)</a>
+          <a href="https://www.youtube.com/watch?v=dN0lsF2cvm4" target="_blank" class="ir-link ir-youtube">▶ Pinecone — Vector Databases Explained (56 min)</a>
+        </div>
+      </div>
+      </div>
+
+      <!-- Hybrid Search -->
+      <div class="mod-section">
+        <h2><span class="sec-num">04</span> Hybrid Search = Best Retrieval</h2>
+        <div class="hybrid-diagram">
+          <div class="hs-branch">
+            <div class="hs-label" style="color:var(--cyan)">Vector Search</div>
+            <div class="hs-desc">Semantic similarity<br/>Finds conceptually related content<br/>"refund" → finds "money back guarantee"</div>
+            <div class="hs-result">Results: [chunk_42, chunk_18, chunk_7]</div>
+          </div>
+          <div class="hs-plus">+</div>
+          <div class="hs-branch">
+            <div class="hs-label" style="color:var(--purple)">Keyword Search (BM25)</div>
+            <div class="hs-desc">Exact term matching<br/>Finds precise terminology<br/>"refund" → finds "refund" exactly</div>
+            <div class="hs-result">Results: [chunk_18, chunk_55, chunk_3]</div>
+          </div>
+          <div class="hs-equals">→</div>
+          <div class="hs-result-final">
+            <div class="hs-label" style="color:var(--green)">Hybrid Result (RRF fusion)</div>
+            <div class="hs-desc">Best of both worlds.<br/>30-40% better than vector alone.<br/>Azure AI Search does this natively.</div>
+            <div class="hs-result">Results: [chunk_18, chunk_42, chunk_55, chunk_7]</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full RAG Code -->
+      <div class="mod-section">
+        <h2><span class="sec-num">05</span> Complete RAG Implementation</h2>
+        <div class="full-code-block">
+          <div class="code-header">
+            <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+            <span class="code-filename">RagService.cs — Full Implementation</span>
+          </div>
+          <pre class="code-block"><code><span class="kw">using</span> Microsoft.SemanticKernel;
+<span class="kw">using</span> Microsoft.SemanticKernel.Data;
+
+<span class="kw">public class</span> <span class="type">RagService</span>(<span class="type">Kernel</span> kernel, <span class="type">IVectorStore</span> store)
+{
+    <span class="kw">private readonly</span> <span class="type">IVectorStoreRecordCollection</span>&lt;<span class="kw">string</span>, <span class="type">DocChunk</span>&gt; _coll
+        = store.GetCollection&lt;<span class="kw">string</span>, <span class="type">DocChunk</span>&gt;(<span class="str">"knowledge-base"</span>);
+
+    <span class="cm">// ── INGESTION ─────────────────────────────────────────────</span>
+    <span class="kw">public async</span> Task IngestDocumentAsync(<span class="kw">string</span> filePath)
+    {
+        <span class="kw">var</span> text = <span class="kw">await</span> <span class="type">File</span>.ReadAllTextAsync(filePath);
+        <span class="kw">var</span> chunks = ChunkText(text, chunkSize: <span class="num">512</span>, overlap: <span class="num">50</span>);
+
+        <span class="kw">var</span> embedSvc = kernel.GetRequiredService&lt;<span class="type">ITextEmbeddingGenerationService</span>&gt;();
+
+        <span class="kw">foreach</span> (<span class="kw">var</span> chunk <span class="kw">in</span> chunks)
+        {
+            <span class="kw">var</span> embedding = <span class="kw">await</span> embedSvc.GenerateEmbeddingAsync(chunk);
+            <span class="kw">await</span> _coll.UpsertAsync(<span class="kw">new</span> <span class="type">DocChunk</span>
+            {
+                Id        = <span class="type">Guid</span>.NewGuid().ToString(),
+                Text      = chunk,
+                Source    = filePath,
+                Embedding = embedding
+            });
+        }
+    }
+
+    <span class="cm">// ── RETRIEVAL + GENERATION ────────────────────────────────</span>
+    <span class="kw">public async</span> Task&lt;<span class="kw">string</span>&gt; AskAsync(<span class="kw">string</span> question)
+    {
+        <span class="cm">// 1. Embed the question</span>
+        <span class="kw">var</span> embedSvc = kernel.GetRequiredService&lt;<span class="type">ITextEmbeddingGenerationService</span>&gt;();
+        <span class="kw">var</span> qEmbedding = <span class="kw">await</span> embedSvc.GenerateEmbeddingAsync(question);
+
+        <span class="cm">// 2. Find top 5 similar chunks</span>
+        <span class="kw">var</span> results = <span class="kw">await</span> _coll.VectorizedSearchAsync(qEmbedding,
+            <span class="kw">new</span> <span class="type">VectorSearchOptions</span> { Top = <span class="num">5</span> });
+
+        <span class="kw">var</span> context = <span class="kw">string</span>.Join(<span class="str">"\n---\n"</span>,
+            results.Select(r => r.Record.Text));
+
+        <span class="cm">// 3. Generate answer grounded in context</span>
+        <span class="kw">return await</span> kernel.InvokePromptAsync&lt;<span class="kw">string</span>&gt;($<span class="str">"""
+            Answer ONLY based on the context below.
+            If the answer isn't in the context, say "I don't know."
+
+            CONTEXT:
+            {context}
+
+            QUESTION: {question}
+            """</span>);
+    }
+}</code></pre>
+        </div>
+
+      <div class="inline-resources">
+        <div class="ir-header">📺 Learn More — Building RAG in .NET</div>
+        <div class="ir-links">
+          <a href="https://learn.microsoft.com/en-us/azure/app-service/tutorial-ai-openai-search-dotnet" target="_blank" class="ir-link ir-official">📘 Microsoft — RAG App with Azure OpenAI & AI Search (.NET)</a>
+          <a href="https://learn.microsoft.com/en-us/shows/dotnet-conf-focus-on-ai-2024/rag-on-your-data-with-dotnet-ai-and-azure-sql" target="_blank" class="ir-link ir-youtube">▶ dotNET Conf 2024 — RAG on Your Data with .NET & Azure SQL</a>
+          <a href="https://dev.to/syamaner/a-simple-approach-for-ingesting-documents-using-net-for-a-simple-retrieval-augmented-generation-47e1" target="_blank" class="ir-link ir-article">📄 DEV.to — Ingesting Documents for RAG in .NET</a>
+          <a href="https://dometrain.com/course/lets-build-it-ai-chatbot-with-rag-in-dotnet-using-your-data/" target="_blank" class="ir-link ir-article">🎓 Dometrain — RAG Chatbot in .NET with Pinecone (Course)</a>
+        </div>
+      </div>
+      </div>
+
+      <div class="mod-nav-footer">
+        <button class="btn-ghost" onclick="switchModule('sk')">← Semantic Kernel</button>
+        <button class="btn-primary" onclick="switchModule('agents')">Next: AI Agents →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════ MODULE 4: AGENTS ══════════════════ -->
+    <div class="mod-page" id="mod-agents">
+      <div class="mod-header">
+        <div class="mod-badge">Module 4 — Advanced</div>
+        <h1>AI Agents — <span class="gradient-text">Systems That Act</span></h1>
+        <p class="mod-intro">An agent is an AI that doesn't just answer questions — it takes actions in the world. Browse the web, write files, call APIs, execute code. This is the frontier.</p>
+      </div>
+
+      <!-- What makes an Agent -->
+      <div class="mod-section">
+        <h2><span class="sec-num">01</span> What Makes Something an Agent?</h2>
+        <div class="two-col">
+          <div>
+            <div class="compare-table">
+              <div class="ct-header"><div>Regular LLM Call</div><div>AI Agent</div></div>
+              <div class="ct-row"><div>One question → one answer</div><div>One goal → many steps</div></div>
+              <div class="ct-row"><div>Stateless</div><div>Has memory & state</div></div>
+              <div class="ct-row"><div>Can't take actions</div><div>Calls tools & APIs</div></div>
+              <div class="ct-row"><div>You decide each step</div><div>AI decides next action</div></div>
+              <div class="ct-row"><div>Runs once</div><div>Loops until goal met</div></div>
+            </div>
+          </div>
+          <div>
+            <div class="info-box">
+              <div class="ib-icon">🎯</div>
+              <div><strong>Example goal:</strong> "Research the latest .NET 10 features, write a blog post, and post it to our CMS."<br/><br/>An agent will: search the web → read docs → synthesize info → write draft → call CMS API → done. All automatically.</div>
+            </div>
+          </div>
+        </div>
+
+      <div class="inline-resources">
+        <div class="ir-header">📺 Learn More — AI Agent Fundamentals</div>
+        <div class="ir-links">
+          <a href="https://microsoft.github.io/ai-agents-for-beginners/" target="_blank" class="ir-link ir-official">📘 Microsoft — AI Agents for Beginners (12 Free Lessons)</a>
+          <a href="https://developer.microsoft.com/en-us/reactor/series/s-1506/" target="_blank" class="ir-link ir-youtube">▶ Microsoft Reactor — AI Agents Hack: C# Track (20+ Sessions)</a>
+          <a href="https://dzone.com/articles/agentic-ai-in-dotnet" target="_blank" class="ir-link ir-article">📄 DZone — Building AI Agents With .NET</a>
+          <a href="https://www.reddit.com/r/artificial/" target="_blank" class="ir-link ir-reddit">🔴 Reddit r/artificial — AI Agents Discussions & News</a>
+        </div>
+      </div>
+      </div>
+
+      <!-- ReAct Loop -->
+      <div class="mod-section">
+        <h2><span class="sec-num">02</span> The ReAct Loop — How Agents Think</h2>
+        <div class="react-loop-diagram">
+          <div class="rl-goal">
+            <strong>Goal:</strong> "Research .NET 10 and write a summary"
+          </div>
+          <div class="rl-loop">
+            <div class="rl-step rl-think">
+              <div class="rls-icon">💭</div>
+              <div class="rls-title">THINK</div>
+              <div class="rls-content">"I need to search for .NET 10 release notes first"</div>
+            </div>
+            <div class="rl-arrow-loop">↓</div>
+            <div class="rl-step rl-act">
+              <div class="rls-icon">⚡</div>
+              <div class="rls-title">ACT</div>
+              <div class="rls-content">Calls: <code>WebSearch("NET 10 release notes 2026")</code></div>
+            </div>
+            <div class="rl-arrow-loop">↓</div>
+            <div class="rl-step rl-observe">
+              <div class="rls-icon">👁️</div>
+              <div class="rls-title">OBSERVE</div>
+              <div class="rls-content">Gets: [list of search results with URLs]</div>
+            </div>
+            <div class="rl-arrow-loop">↓</div>
+            <div class="rl-step rl-think">
+              <div class="rls-icon">💭</div>
+              <div class="rls-title">THINK</div>
+              <div class="rls-content">"I should read the official Microsoft blog post"</div>
+            </div>
+            <div class="rl-arrow-loop">↓</div>
+            <div class="rl-step rl-act">
+              <div class="rls-icon">⚡</div>
+              <div class="rls-title">ACT</div>
+              <div class="rls-content">Calls: <code>BrowserTool("https://devblogs.microsoft.com/...")</code></div>
+            </div>
+            <div class="rl-arrow-loop">↓ (loops until done...)</div>
+            <div class="rl-step rl-done">
+              <div class="rls-icon">✅</div>
+              <div class="rls-title">DONE</div>
+              <div class="rls-content">Returns completed summary to user</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Multi-Agent -->
+      <div class="mod-section">
+        <h2><span class="sec-num">03</span> Multi-Agent Architecture</h2>
+        <p>Complex tasks are best handled by specialist agents working together. Each agent has one job and does it well.</p>
+        <div class="multi-agent-diagram">
+          <div class="ma-orchestrator">
+            <div class="ma-icon">🎯</div>
+            <div class="ma-label">Orchestrator Agent</div>
+            <div class="ma-sub">Breaks down goals, assigns tasks, reviews results</div>
+          </div>
+          <div class="ma-arrows">
+            <div class="ma-a">↙</div>
+            <div class="ma-a">↓</div>
+            <div class="ma-a">↘</div>
+          </div>
+          <div class="ma-agents">
+            <div class="ma-agent" style="--ac:var(--cyan)">
+              <div class="ma-icon">🔍</div>
+              <div class="ma-label">Researcher</div>
+              <div class="ma-tools">Tools: WebSearch, BrowsePage, ReadPDF</div>
+            </div>
+            <div class="ma-agent" style="--ac:var(--purple)">
+              <div class="ma-icon">✍️</div>
+              <div class="ma-label">Writer</div>
+              <div class="ma-tools">Tools: WriteFile, FormatMarkdown, Translate</div>
+            </div>
+            <div class="ma-agent" style="--ac:var(--green)">
+              <div class="ma-icon">🔍</div>
+              <div class="ma-label">Critic</div>
+              <div class="ma-tools">Tools: CheckFacts, GradeQuality, Suggest</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent Code -->
+      <div class="mod-section">
+        <h2><span class="sec-num">04</span> Building an Agent with Semantic Kernel</h2>
+        <div class="full-code-block">
+          <div class="code-header">
+            <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+            <span class="code-filename">ResearchAgent.cs</span>
+          </div>
+          <pre class="code-block"><code><span class="kw">using</span> Microsoft.SemanticKernel.Agents;
+<span class="kw">using</span> Microsoft.SemanticKernel.ChatCompletion;
+
+<span class="cm">// Define the agent with instructions + auto tool use</span>
+<span class="kw">var</span> agent = <span class="kw">new</span> <span class="type">ChatCompletionAgent</span>
+{
+    Kernel = kernel,
+    Name   = <span class="str">"ResearchAgent"</span>,
+    Instructions = <span class="str">"""
+        You are a research specialist. Given a topic:
+        1. Search the web for current information
+        2. Read the top 3 most relevant pages
+        3. Synthesize into a structured summary with citations
+        4. Save the result to a markdown file
+        Always cite your sources. Never make up facts.
+        """</span>,
+    Arguments = <span class="kw">new</span> <span class="type">KernelArguments</span>(
+        <span class="kw">new</span> <span class="type">OpenAIPromptExecutionSettings</span>
+        {
+            FunctionChoiceBehavior = <span class="type">FunctionChoiceBehavior</span>.Auto()
+        })
+};
+
+<span class="cm">// Add tools the agent can use</span>
+agent.Kernel.ImportPluginFromType&lt;<span class="type">WebSearchPlugin</span>&gt;();
+agent.Kernel.ImportPluginFromType&lt;<span class="type">BrowserPlugin</span>&gt;();
+agent.Kernel.ImportPluginFromType&lt;<span class="type">FilePlugin</span>&gt;();
+
+<span class="cm">// Run it — it loops until done</span>
+<span class="kw">var</span> thread = <span class="kw">new</span> <span class="type">AgentThread</span>();
+<span class="kw">await foreach</span> (<span class="kw">var</span> response <span class="kw">in</span> agent.InvokeStreamingAsync(
+    <span class="str">"Research the .NET 10 new features and save a summary"</span>,
+    thread))
+{
+    Console.Write(response.Content); <span class="cm">// Stream output as it thinks+acts</span>
+}
+
+<span class="cm">// Multi-agent: Orchestrator pattern</span>
+<span class="kw">var</span> groupChat = <span class="kw">new</span> <span class="type">AgentGroupChat</span>(researchAgent, writerAgent, criticAgent)
+{
+    ExecutionSettings = <span class="kw">new</span> <span class="type">AgentGroupChatSettings</span>
+    {
+        TerminationStrategy = <span class="kw">new</span> <span class="type">ApprovalTerminationStrategy</span>()
+    }
+};
+<span class="kw">await</span> groupChat.InvokeAsync(<span class="str">"Write a blog post about AI in .NET 2026"</span>);</code></pre>
+        </div>
+
+      <div class="inline-resources">
+        <div class="ir-header">📺 Learn More — Production AI Agents</div>
+        <div class="ir-links">
+          <a href="https://learn.microsoft.com/en-us/agent-framework/get-started/your-first-agent" target="_blank" class="ir-link ir-official">📘 Microsoft — Your First Agent (Step-by-Step)</a>
+          <a href="https://dev.to/sebastiandevelops/building-production-ready-ai-agents-with-semantic-kernel-and-clean-net-architecture-4oeg" target="_blank" class="ir-link ir-article">📄 DEV.to — Production-Ready Agents with SK + Clean Architecture</a>
+          <a href="https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/" target="_blank" class="ir-link ir-youtube">▶ Microsoft — Generative AI for Beginners (Agents & Agentic Frameworks)</a>
+        </div>
+      </div>
+      </div>
+
+      <div class="mod-nav-footer">
+        <button class="btn-ghost" onclick="switchModule('rag')">← RAG Systems</button>
+        <button class="btn-primary" onclick="switchModule('azure')">Next: Azure AI →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════ MODULE 5: AZURE AI ══════════════════ -->
+    <div class="mod-page" id="mod-azure">
+      <div class="mod-header">
+        <div class="mod-badge">Module 5 — Advanced</div>
+        <h1>Azure AI <span class="gradient-text">Platform & MLOps</span></h1>
+        <p class="mod-intro">Azure is the .NET developer's natural home for AI. Your existing Azure knowledge gives you a massive head start — now learn the AI-specific services.</p>
+      </div>
+
+      <!-- Azure Services Map -->
+      <div class="mod-section">
+        <h2><span class="sec-num">01</span> Azure AI Services Map</h2>
+        <div class="azure-services-map">
+          <div class="asm-category">
+            <div class="asm-cat-label" style="color:var(--cyan)">🧠 Foundation Models</div>
+            <div class="asm-services">
+              <div class="asm-service">
+                <strong>Azure OpenAI Service</strong>
+                <p>GPT-4o, DALL-E, Whisper, text-embedding. Enterprise SLA, data privacy, no training on your data.</p>
+                <span class="chip chip-cyan">Your #1 AI service</span>
+              </div>
+              <div class="asm-service">
+                <strong>Azure AI Foundry</strong>
+                <p>Unified hub: deploy models, manage prompts, run evals, monitor quality. The mission control for AI.</p>
+                <span class="chip chip-cyan">Use for production</span>
+              </div>
+            </div>
+          </div>
+          <div class="asm-category">
+            <div class="asm-cat-label" style="color:var(--purple)">🔍 Data & Search</div>
+            <div class="asm-services">
+              <div class="asm-service">
+                <strong>Azure AI Search</strong>
+                <p>Vector + hybrid search. Perfect RAG storage. Integrates with SK out of the box. Scales to billions of docs.</p>
+                <span class="chip chip-purple">RAG backbone</span>
+              </div>
+              <div class="asm-service">
+                <strong>Azure Cosmos DB (vector)</strong>
+                <p>Your existing Cosmos DB can now store vectors. Zero new infrastructure for apps already using Cosmos.</p>
+                <span class="chip chip-purple">Easy upgrade</span>
+              </div>
+            </div>
+          </div>
+          <div class="asm-category">
+            <div class="asm-cat-label" style="color:var(--green)">👁️ Cognitive Services</div>
+            <div class="asm-services">
+              <div class="asm-service">
+                <strong>Azure AI Vision</strong>
+                <p>Analyze images, read text (OCR), detect objects, describe scenes. Add to any .NET app with 5 lines of code.</p>
+                <span class="chip chip-green">Multimodal</span>
+              </div>
+              <div class="asm-service">
+                <strong>Azure AI Speech</strong>
+                <p>Speech-to-text, text-to-speech, real-time translation. Build voice interfaces for .NET apps.</p>
+                <span class="chip chip-green">Voice AI</span>
+              </div>
+            </div>
+          </div>
+          <div class="asm-category">
+            <div class="asm-cat-label" style="color:var(--gold)">📊 MLOps</div>
+            <div class="asm-services">
+              <div class="asm-service">
+                <strong>Azure ML + Prompt Flow</strong>
+                <p>Evaluate prompt quality, track experiments, run CI/CD for AI. Treat prompts like code.</p>
+                <span class="chip chip-gold">Production AI</span>
+              </div>
+              <div class="asm-service">
+                <strong>Azure AI Content Safety</strong>
+                <p>Filter harmful content in/out. Required for any public-facing AI app. One API call.</p>
+                <span class="chip chip-gold">Required for prod</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      <div class="inline-resources">
+        <div class="ir-header">📺 Learn More — Azure OpenAI & AI Services</div>
+        <div class="ir-links">
+          <a href="https://learn.microsoft.com/en-us/azure/ai-services/openai/" target="_blank" class="ir-link ir-official">📘 Microsoft Learn — Azure OpenAI Documentation Hub</a>
+          <a href="https://learn.microsoft.com/en-us/azure/ai-foundry/" target="_blank" class="ir-link ir-official">📘 Microsoft Learn — Azure AI Foundry Docs</a>
+          <a href="https://devblogs.microsoft.com/dotnet/getting-started-azure-openai-dotnet/" target="_blank" class="ir-link ir-youtube">▶ .NET Blog — Get Started with Azure OpenAI in .NET</a>
+          <a href="https://ai.azure.com/" target="_blank" class="ir-link ir-interactive">🌐 Azure AI Foundry Portal — ai.azure.com</a>
+        </div>
+      </div>
+      </div>
+
+      <!-- Production Architecture -->
+      <div class="mod-section">
+        <h2><span class="sec-num">02</span> Production AI Architecture on Azure</h2>
+        <div class="prod-arch-diagram">
+          <div class="pad-client">
+            <div class="pad-box" style="border-color:var(--cyan)">
+              <div>👤 User / Client App</div>
+              <div class="pad-sub">React / Blazor / Mobile</div>
+            </div>
+          </div>
+          <div class="pad-arrow">→</div>
+          <div class="pad-middle">
+            <div class="pad-box" style="border-color:var(--purple)">
+              <div>⚙️ ASP.NET Core API</div>
+              <div class="pad-sub">Azure App Service / Container Apps</div>
+            </div>
+            <div class="pad-box" style="border-color:var(--purple); margin-top:12px">
+              <div>🔐 Auth + Rate Limiting</div>
+              <div class="pad-sub">Azure API Management</div>
+            </div>
+          </div>
+          <div class="pad-arrow">→</div>
+          <div class="pad-ai">
+            <div class="pad-box" style="border-color:var(--green)">
+              <div>🧠 Azure OpenAI</div>
+              <div class="pad-sub">GPT-4o + Embeddings</div>
+            </div>
+            <div class="pad-box" style="border-color:var(--green); margin-top:8px">
+              <div>🔍 Azure AI Search</div>
+              <div class="pad-sub">RAG Vector Store</div>
+            </div>
+            <div class="pad-box" style="border-color:var(--green); margin-top:8px">
+              <div>📊 App Insights</div>
+              <div class="pad-sub">Monitoring + Costs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Monitoring -->
+      <div class="mod-section">
+        <h2><span class="sec-num">03</span> Observability — You Must Monitor AI</h2>
+        <div class="three-col">
+          <div class="info-card">
+            <div class="ic-icon">💰</div>
+            <div class="ic-title">Cost Tracking</div>
+            <div class="ic-desc">Track token usage per user, per feature. Set budgets. AI costs can spike unexpectedly without monitoring.</div>
+          </div>
+          <div class="info-card">
+            <div class="ic-icon">🎯</div>
+            <div class="ic-title">Quality Evaluation</div>
+            <div class="ic-desc">Measure groundedness, relevance, coherence. Azure AI Foundry has built-in evaluation pipelines.</div>
+          </div>
+          <div class="info-card">
+            <div class="ic-icon">⚡</div>
+            <div class="ic-title">Latency & Errors</div>
+            <div class="ic-desc">LLM calls are slow (1-10s). Track P95 latency, timeout rates, retry counts with OpenTelemetry.</div>
+          </div>
+        </div>
+        <div class="full-code-block" style="margin-top:20px">
+          <div class="code-header">
+            <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+            <span class="code-filename">Observability setup</span>
+          </div>
+          <pre class="code-block"><code><span class="cm">// SK emits OpenTelemetry traces automatically</span>
+builder.Services.AddOpenTelemetry()
+    .WithTracing(tracing => tracing
+        .AddSource(<span class="str">"Microsoft.SemanticKernel*"</span>)
+        .AddAzureMonitorTraceExporter()
+    )
+    .WithMetrics(metrics => metrics
+        .AddMeter(<span class="str">"Microsoft.SemanticKernel*"</span>)
+        .AddAzureMonitorMetricExporter()
+    );
+
+<span class="cm">// Track token usage yourself</span>
+kernel.FunctionInvocationFilters.Add(<span class="kw">new</span> <span class="type">TokenUsageFilter</span>());
+
+<span class="kw">public class</span> <span class="type">TokenUsageFilter</span> : <span class="type">IFunctionInvocationFilter</span>
+{
+    <span class="kw">public async</span> Task OnFunctionInvocationAsync(
+        <span class="type">FunctionInvocationContext</span> ctx, <span class="type">Func</span>&lt;Task&gt; next)
+    {
+        <span class="kw">await</span> next();
+        <span class="kw">var</span> usage = ctx.Result?.Metadata?[<span class="str">"Usage"</span>];
+        <span class="cm">// Log to your metrics system</span>
+        _metrics.RecordTokens(usage?.TotalTokenCount ?? <span class="num">0</span>);
+    }
+}</code></pre>
+        </div>
+
+      <div class="inline-resources">
+        <div class="ir-header">📺 Learn More — Azure AI Production Patterns</div>
+        <div class="ir-links">
+          <a href="https://learn.microsoft.com/en-us/dotnet/ai/microsoft-extensions-ai" target="_blank" class="ir-link ir-official">📘 Microsoft — Microsoft.Extensions.AI Official Docs</a>
+          <a href="https://www.milanjovanovic.tech/blog/working-with-llms-in-dotnet-using-microsoft-extensions-ai" target="_blank" class="ir-link ir-article">📄 Milan Jovanovic — Working with LLMs using M.E.AI</a>
+          <a href="https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-ai-studio/" target="_blank" class="ir-link ir-youtube">▶ Microsoft Training — Introduction to Azure AI Foundry</a>
+          <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/getting-started/" target="_blank" class="ir-link ir-official">🔨 Microsoft — Build Your First Agent Workshop (Hands-on)</a>
+        </div>
+      </div>
+      </div>
+
+      <div class="mod-nav-footer">
+        <button class="btn-ghost" onclick="switchModule('agents')">← AI Agents</button>
+        <button class="btn-primary" onclick="switchModule('prompts')">Next: Prompt Engineering →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════ MODULE 6: PROMPTS ══════════════════ -->
+    <div class="mod-page" id="mod-prompts">
+      <div class="mod-header">
+        <div class="mod-badge">Module 6 — Essential Skill</div>
+        <h1>Prompt Engineering <span class="gradient-text">Mastery</span></h1>
+        <p class="mod-intro">Prompting is a learnable skill. The same model gives wildly different results based on how you talk to it. These patterns work across every LLM.</p>
+      </div>
+
+      <!-- Anatomy of a Prompt -->
+      <div class="mod-section">
+        <h2><span class="sec-num">01</span> Anatomy of an Effective Prompt</h2>
+        <div class="prompt-anatomy">
+          <div class="pa-section pa-role">
+            <div class="pa-label">🎭 Role / Persona</div>
+            <div class="pa-text">"You are a senior .NET architect with 15 years of experience in enterprise software. You are direct, opinionated, and always cite specific .NET APIs."</div>
+            <div class="pa-tip">Set the expertise level and communication style.</div>
+          </div>
+          <div class="pa-section pa-context">
+            <div class="pa-label">📋 Context</div>
+            <div class="pa-text">"The codebase uses .NET 9, EF Core 9, and is deployed on Azure. We follow Clean Architecture. Performance is a top concern."</div>
+            <div class="pa-tip">Give the AI what it needs to give relevant answers.</div>
+          </div>
+          <div class="pa-section pa-task">
+            <div class="pa-label">🎯 Task</div>
+            <div class="pa-text">"Review the following C# code for performance issues, security vulnerabilities, and Clean Architecture violations."</div>
+            <div class="pa-tip">One clear task. Not multiple combined.</div>
+          </div>
+          <div class="pa-section pa-format">
+            <div class="pa-label">📐 Output Format</div>
+            <div class="pa-text">"Return a JSON array of issues. Each issue: { severity: 'high'|'med'|'low', line: number, problem: string, fix: string }"</div>
+            <div class="pa-tip">Specify exact format — JSON, markdown, bullet list, etc.</div>
+          </div>
+          <div class="pa-section pa-constraints">
+            <div class="pa-label">🚫 Constraints</div>
+            <div class="pa-text">"Only flag issues you are certain about. Do not suggest refactoring unless it has a measurable performance impact. Be concise."</div>
+            <div class="pa-tip">Guard rails prevent hallucination and verbosity.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prompt Patterns -->
+      <div class="mod-section">
+        <h2><span class="sec-num">02</span> The 6 Essential Prompt Patterns</h2>
+        <div class="pattern-grid">
+          <div class="pat-card">
+            <div class="pat-name">Zero-Shot</div>
+            <div class="pat-when">Use when: LLM already knows the format</div>
+            <div class="pat-example">
+              <div class="pe-label">Prompt:</div>
+              <div class="pe-text">"Classify this bug as low/medium/high severity: [bug description]"</div>
+            </div>
+            <div class="pat-verdict">✓ Simple tasks</div>
+          </div>
+          <div class="pat-card">
+            <div class="pat-name">Few-Shot</div>
+            <div class="pat-when">Use when: You need a specific output format</div>
+            <div class="pat-example">
+              <div class="pe-label">Prompt:</div>
+              <div class="pe-text">"Bug: null ref → severity: high<br/>Bug: slow query → severity: medium<br/>Bug: typo in log → severity: low<br/>Bug: [new bug] → severity:"</div>
+            </div>
+            <div class="pat-verdict">✓✓ Structured output</div>
+          </div>
+          <div class="pat-card">
+            <div class="pat-name">Chain of Thought</div>
+            <div class="pat-when">Use when: Complex reasoning needed</div>
+            <div class="pat-example">
+              <div class="pe-label">Prompt:</div>
+              <div class="pe-text">"Analyze this architecture. Think step by step: first identify components, then check interactions, then flag issues."</div>
+            </div>
+            <div class="pat-verdict">✓✓✓ Best for reasoning</div>
+          </div>
+          <div class="pat-card">
+            <div class="pat-name">Self-Consistency</div>
+            <div class="pat-when">Use when: High-stakes decisions</div>
+            <div class="pat-example">
+              <div class="pe-label">Pattern:</div>
+              <div class="pe-text">Run same prompt 3× with temperature 0.7 → take majority answer. Reduces hallucination dramatically.</div>
+            </div>
+            <div class="pat-verdict">✓✓ Critical decisions</div>
+          </div>
+          <div class="pat-card">
+            <div class="pat-name">ReAct</div>
+            <div class="pat-when">Use when: Need to use tools + reason</div>
+            <div class="pat-example">
+              <div class="pe-label">Pattern:</div>
+              <div class="pe-text">"Thought: I need to look up X<br/>Action: WebSearch('X')<br/>Observation: [result]<br/>Thought: Now I can answer..."</div>
+            </div>
+            <div class="pat-verdict">✓✓ Agents</div>
+          </div>
+          <div class="pat-card">
+            <div class="pat-name">Structured Output</div>
+            <div class="pat-when">Use when: Parsing response in C#</div>
+            <div class="pat-example">
+              <div class="pe-label">Pattern:</div>
+              <div class="pe-text">Use JSON Schema + ResponseFormat in OpenAI SDK. Guarantees valid JSON — no parsing errors ever.</div>
+            </div>
+            <div class="pat-verdict">✓✓✓ Production must</div>
+          </div>
+        </div>
+
+      <div class="inline-resources">
+        <div class="ir-header">📺 Learn More — Prompt Engineering Techniques</div>
+        <div class="ir-links">
+          <a href="https://www.promptingguide.ai/" target="_blank" class="ir-link ir-article">📄 DAIR.AI — promptingguide.ai (Best Comprehensive Guide)</a>
+          <a href="https://platform.openai.com/docs/guides/prompt-engineering" target="_blank" class="ir-link ir-official">📘 OpenAI — Official Prompt Engineering Strategies</a>
+          <a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview" target="_blank" class="ir-link ir-official">📘 Anthropic — Claude Prompt Engineering Guide</a>
+          <a href="https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/" target="_blank" class="ir-link ir-youtube">▶ DeepLearning.AI — Prompt Engineering for Devs (Andrew Ng, Free)</a>
+          <a href="https://www.reddit.com/r/PromptEngineering/" target="_blank" class="ir-link ir-reddit">🔴 Reddit r/PromptEngineering — Active Community</a>
+        </div>
+      </div>
+      </div>
+
+      <!-- Before/After -->
+      <div class="mod-section">
+        <h2><span class="sec-num">03</span> Before vs After — Real Examples</h2>
+        <div class="before-after">
+          <div class="ba-pair">
+            <div class="ba-before">
+              <div class="ba-label">❌ Bad Prompt</div>
+              <div class="ba-text">"Fix my code"</div>
+              <div class="ba-result">Result: Vague suggestions, wrong language, no context used</div>
+            </div>
+            <div class="ba-after">
+              <div class="ba-label">✅ Good Prompt</div>
+              <div class="ba-text">"You are a .NET expert. Fix ONLY the null reference exception on line 42. Return ONLY the corrected method. Do not change anything else. Code: [code]"</div>
+              <div class="ba-result">Result: Exact fix, correct language, no unwanted changes</div>
+            </div>
+          </div>
+          <div class="ba-pair">
+            <div class="ba-before">
+              <div class="ba-label">❌ Bad Prompt</div>
+              <div class="ba-text">"Summarize this document"</div>
+              <div class="ba-result">Result: Wall of text, wrong length, wrong format</div>
+            </div>
+            <div class="ba-after">
+              <div class="ba-label">✅ Good Prompt</div>
+              <div class="ba-text">"Summarize in exactly 3 bullet points. Max 15 words each. Focus on business impact. Audience: non-technical executives. Document: [doc]"</div>
+              <div class="ba-result">Result: Exactly 3 bullets, concise, executive-ready</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Structured output code -->
+      <div class="mod-section">
+        <h2><span class="sec-num">04</span> Guaranteed Structured Output in C#</h2>
+        <div class="full-code-block">
+          <div class="code-header">
+            <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+            <span class="code-filename">StructuredOutput.cs — Never parse JSON manually again</span>
+          </div>
+          <pre class="code-block"><code><span class="cm">// Define your output model</span>
+<span class="kw">public record</span> <span class="type">CodeReview</span>(
+    List&lt;<span class="type">Issue</span>&gt; Issues,
+    <span class="kw">string</span> OverallGrade,
+    <span class="kw">string</span> Summary
+);
+<span class="kw">public record</span> <span class="type">Issue</span>(
+    <span class="kw">string</span> Severity,
+    <span class="kw">int</span> Line,
+    <span class="kw">string</span> Problem,
+    <span class="kw">string</span> Fix
+);
+
+<span class="cm">// Use SK's structured output — model validates the schema</span>
+<span class="kw">var</span> prompt = $<span class="str">"""
+    You are a senior .NET code reviewer.
+    Review this C# code and return a structured analysis.
+
+    CODE:
+    {code}
+    """</span>;
+
+<span class="kw">var</span> settings = <span class="kw">new</span> <span class="type">OpenAIPromptExecutionSettings</span>
+{
+    ResponseFormat = <span class="kw">typeof</span>(<span class="type">CodeReview</span>) <span class="cm">// SK handles schema generation!</span>
+};
+
+<span class="kw">var</span> result = <span class="kw">await</span> kernel
+    .InvokePromptAsync&lt;<span class="type">CodeReview</span>&gt;(prompt, <span class="kw">new</span> <span class="type">KernelArguments</span>(settings));
+
+<span class="cm">// result is a typed C# object — no JSON.Deserialize needed!</span>
+Console.WriteLine($<span class="str">"Grade: {result.OverallGrade}"</span>);
+<span class="kw">foreach</span> (<span class="kw">var</span> issue <span class="kw">in</span> result.Issues.OrderBy(i => i.Severity))
+    Console.WriteLine($<span class="str">"[{issue.Severity}] Line {issue.Line}: {issue.Problem}"</span>);</code></pre>
+        </div>
+
+      <div class="inline-resources">
+        <div class="ir-header">📺 Learn More — Advanced Prompting</div>
+        <div class="ir-links">
+          <a href="https://cookbook.openai.com/examples/gpt4-1_prompting_guide" target="_blank" class="ir-link ir-official">📘 OpenAI Cookbook — GPT-4.1 Prompting Guide (Latest)</a>
+          <a href="https://github.com/anthropics/prompt-eng-interactive-tutorial" target="_blank" class="ir-link ir-interactive">🎮 Anthropic — Interactive Prompt Engineering Notebooks</a>
+          <a href="https://towardsdatascience.com/advanced-prompt-engineering-for-data-science-projects/" target="_blank" class="ir-link ir-article">📄 TDS — Advanced Prompt Engineering (Research-backed)</a>
+        </div>
+      </div>
+      </div>
+
+      <div class="mod-nav-footer">
+        <button class="btn-ghost" onclick="switchModule('azure')">← Azure AI</button>
+        <button class="btn-primary" onclick="window.location.href='index.html#roadmap'">View Full Roadmap →</button>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+<script src="modules.js"></script>
+</body>
+</html>

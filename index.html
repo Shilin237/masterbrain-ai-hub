@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MasterBrain — AI Roadmap for .NET Developers</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ─── NAV ─────────────────────────────────────────────────────────────────── -->
+<nav class="nav" id="nav">
+  <div class="nav-brand">
+    <span class="brand-icon">⬡</span>
+    <span class="brand-text">MasterBrain</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#why">Why</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#modules">Modules</a></li>
+    <li><a href="#notion">Notion</a></li>
+    <li><a href="resources.html">Resources</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('roadmap').scrollIntoView({behavior:'smooth'})">Start Learning →</button>
+</nav>
+
+<!-- ─── HERO ─────────────────────────────────────────────────────────────────── -->
+<section class="hero" id="hero">
+  <canvas id="neuralCanvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      .NET Developer × AI Mastery — 2026 Edition
+    </div>
+    <h1 class="hero-title">
+      Cut Your<br/>
+      <span class="gradient-text">Learning Curve.</span><br/>
+      Not Your Ambition.
+    </h1>
+    <p class="hero-sub">
+      A precision-engineered roadmap for .NET developers who want to dominate the AI era —
+      only what matters, nothing that doesn't.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('roadmap').scrollIntoView({behavior:'smooth'})">
+        View Roadmap
+      </button>
+      <button class="btn-ghost" onclick="document.getElementById('modules').scrollIntoView({behavior:'smooth'})">
+        Start Module 1
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">8</span><span class="stat-label">Core Modules</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">12</span><span class="stat-label">Skills to Master</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">3×</span><span class="stat-label">Faster to Job-Ready</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll to explore</span>
+  </div>
+</section>
+
+<!-- ─── WHY ──────────────────────────────────────────────────────────────────── -->
+<section class="section why-section" id="why">
+  <div class="section-label">/ 01 — THE REALITY</div>
+  <h2 class="section-title">Why a .NET Dev <span class="gradient-text">Must Go AI-Native</span></h2>
+  <div class="reality-grid">
+    <div class="reality-card red-card">
+      <div class="rc-icon">⚡</div>
+      <div class="rc-stat">73%</div>
+      <div class="rc-label">of new enterprise projects require AI integration in 2026</div>
+    </div>
+    <div class="reality-card blue-card">
+      <div class="rc-icon">💰</div>
+      <div class="rc-stat">2.4×</div>
+      <div class="rc-label">salary premium for .NET devs with AI skills vs without</div>
+    </div>
+    <div class="reality-card green-card">
+      <div class="rc-icon">🚀</div>
+      <div class="rc-stat">89%</div>
+      <div class="rc-label">of Fortune 500 companies using Azure AI + .NET stack</div>
+    </div>
+    <div class="reality-card purple-card">
+      <div class="rc-icon">🧠</div>
+      <div class="rc-stat">6mo</div>
+      <div class="rc-label">to go from zero AI to production-ready with this roadmap</div>
+    </div>
+  </div>
+  <div class="market-visual">
+    <div class="market-bar-container">
+      <div class="market-bar-label">Traditional .NET Dev</div>
+      <div class="market-bar-track">
+        <div class="market-bar" style="width: 35%; background: var(--red);">35% Market Demand</div>
+      </div>
+    </div>
+    <div class="market-bar-container">
+      <div class="market-bar-label">.NET + AI Dev</div>
+      <div class="market-bar-track">
+        <div class="market-bar" style="width: 88%; background: var(--cyan);">88% Market Demand</div>
+      </div>
+    </div>
+    <div class="market-bar-container">
+      <div class="market-bar-label">.NET + AI + Cloud Architect</div>
+      <div class="market-bar-track">
+        <div class="market-bar" style="width: 97%; background: var(--purple);">97% Market Demand</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── STACK ─────────────────────────────────────────────────────────────────── -->
+<section class="section stack-section" id="stack">
+  <div class="section-label">/ 02 — YOUR ARSENAL</div>
+  <h2 class="section-title">The <span class="gradient-text">Ultimate .NET AI Stack</span></h2>
+  <p class="section-sub">Every tool, framework and platform you need — nothing extra, nothing missing.</p>
+
+  <div class="stack-diagram">
+    <!-- Layer 5 - Top -->
+    <div class="stack-layer" style="--delay: 0s">
+      <div class="layer-label">Layer 5 — AI Products</div>
+      <div class="layer-chips">
+        <span class="chip chip-gold">AI Copilot Features</span>
+        <span class="chip chip-gold">Autonomous Agents</span>
+        <span class="chip chip-gold">RAG Applications</span>
+        <span class="chip chip-gold">AI APIs</span>
+      </div>
+    </div>
+    <div class="stack-arrow">↑ builds up to</div>
+    <!-- Layer 4 -->
+    <div class="stack-layer" style="--delay: 0.1s">
+      <div class="layer-label">Layer 4 — Orchestration</div>
+      <div class="layer-chips">
+        <span class="chip chip-purple">Semantic Kernel</span>
+        <span class="chip chip-purple">LangChain.NET</span>
+        <span class="chip chip-purple">AutoGen</span>
+        <span class="chip chip-purple">Azure AI Foundry</span>
+      </div>
+    </div>
+    <div class="stack-arrow">↑ builds up to</div>
+    <!-- Layer 3 -->
+    <div class="stack-layer" style="--delay: 0.2s">
+      <div class="layer-label">Layer 3 — AI Models & APIs</div>
+      <div class="layer-chips">
+        <span class="chip chip-cyan">Azure OpenAI</span>
+        <span class="chip chip-cyan">Claude API</span>
+        <span class="chip chip-cyan">Ollama (Local)</span>
+        <span class="chip chip-cyan">HuggingFace</span>
+        <span class="chip chip-cyan">ML.NET</span>
+      </div>
+    </div>
+    <div class="stack-arrow">↑ builds up to</div>
+    <!-- Layer 2 -->
+    <div class="stack-layer" style="--delay: 0.3s">
+      <div class="layer-label">Layer 2 — Data & Memory</div>
+      <div class="layer-chips">
+        <span class="chip chip-blue">Azure AI Search</span>
+        <span class="chip chip-blue">Qdrant</span>
+        <span class="chip chip-blue">Pinecone</span>
+        <span class="chip chip-blue">SQL + pgvector</span>
+        <span class="chip chip-blue">Redis Vector</span>
+      </div>
+    </div>
+    <div class="stack-arrow">↑ builds up to</div>
+    <!-- Layer 1 - Base -->
+    <div class="stack-layer stack-base" style="--delay: 0.4s">
+      <div class="layer-label">Layer 1 — Foundation (Already Yours)</div>
+      <div class="layer-chips">
+        <span class="chip chip-green">C# / .NET 9</span>
+        <span class="chip chip-green">ASP.NET Core</span>
+        <span class="chip chip-green">Entity Framework</span>
+        <span class="chip chip-green">Azure</span>
+        <span class="chip chip-green">Docker</span>
+        <span class="chip chip-green">REST APIs</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ROADMAP ───────────────────────────────────────────────────────────────── -->
+<section class="section roadmap-section" id="roadmap">
+  <div class="section-label">/ 03 — THE PATH</div>
+  <h2 class="section-title">Your <span class="gradient-text">6-Month Roadmap</span></h2>
+  <p class="section-sub">Phase-by-phase. No fluff. Build something real every month.</p>
+
+  <div class="roadmap-timeline">
+
+    <div class="phase" data-phase="1">
+      <div class="phase-connector">
+        <div class="phase-node">1</div>
+        <div class="phase-line"></div>
+      </div>
+      <div class="phase-card" onclick="window.location.href='roadmap.html#p1'" style="cursor:pointer">
+        <div class="phase-header">
+          <span class="phase-tag">Month 1</span>
+          <span class="phase-status status-start">START HERE</span>
+          <span class="open-hint">Click to deep dive →</span>
+        </div>
+        <h3>AI Foundations & Prompt Engineering</h3>
+        <p>Understand how LLMs work under the hood. Master prompt patterns. Build your first AI-powered C# console app.</p>
+        <div class="phase-skills">
+          <span>How LLMs work (tokens, embeddings, context)</span>
+          <span>Prompt engineering patterns</span>
+          <span>OpenAI / Azure OpenAI SDK in C#</span>
+          <span>Claude API basics</span>
+        </div>
+        <div class="phase-project">
+          <span class="project-label">🔨 Build:</span> AI-powered code review CLI tool in C#
+        </div>
+      </div>
+    </div>
+
+    <div class="phase" data-phase="2">
+      <div class="phase-connector">
+        <div class="phase-node">2</div>
+        <div class="phase-line"></div>
+      </div>
+      <div class="phase-card" onclick="window.location.href='roadmap.html#p2'" style="cursor:pointer">
+        <div class="phase-header">
+          <span class="phase-tag">Month 2</span>
+          <span class="phase-status status-core">CORE SKILL</span>
+          <span class="open-hint">Click to deep dive →</span>
+        </div>
+        <h3>Semantic Kernel — AI Orchestration</h3>
+        <p>Microsoft's official AI SDK for .NET. This is where .NET devs have a massive advantage — learn it deeply.</p>
+        <div class="phase-skills">
+          <span>Semantic Kernel architecture</span>
+          <span>Plugins & Functions</span>
+          <span>Memory & embeddings in SK</span>
+          <span>Planners (auto function calling)</span>
+        </div>
+        <div class="phase-project">
+          <span class="project-label">🔨 Build:</span> Personal AI assistant with memory + tools
+        </div>
+      </div>
+    </div>
+
+    <div class="phase" data-phase="3">
+      <div class="phase-connector">
+        <div class="phase-node">3</div>
+        <div class="phase-line"></div>
+      </div>
+      <div class="phase-card" onclick="window.location.href='roadmap.html#p3'" style="cursor:pointer">
+        <div class="phase-header">
+          <span class="phase-tag">Month 3</span>
+          <span class="phase-status status-core">CORE SKILL</span>
+          <span class="open-hint">Click to deep dive →</span>
+        </div>
+        <h3>RAG — Retrieval Augmented Generation</h3>
+        <p>Make AI know about YOUR data. This is the #1 enterprise AI pattern in 2026. Every company needs this.</p>
+        <div class="phase-skills">
+          <span>Vector databases (Qdrant, Azure AI Search)</span>
+          <span>Chunking strategies</span>
+          <span>Embedding models</span>
+          <span>Hybrid search (vector + BM25)</span>
+        </div>
+        <div class="phase-project">
+          <span class="project-label">🔨 Build:</span> Company knowledge base chatbot with ASP.NET Core
+        </div>
+      </div>
+    </div>
+
+    <div class="phase" data-phase="4">
+      <div class="phase-connector">
+        <div class="phase-node">4</div>
+        <div class="phase-line"></div>
+      </div>
+      <div class="phase-card" onclick="window.location.href='roadmap.html#p4'" style="cursor:pointer">
+        <div class="phase-header">
+          <span class="phase-tag">Month 4</span>
+          <span class="phase-status status-advanced">ADVANCED</span>
+          <span class="open-hint">Click to deep dive →</span>
+        </div>
+        <h3>AI Agents & Agentic Systems</h3>
+        <p>Build systems that think, plan and act. Agents are the future — be early to master them.</p>
+        <div class="phase-skills">
+          <span>Agent architecture patterns (ReAct, Plan & Execute)</span>
+          <span>Tool / Function calling</span>
+          <span>Multi-agent orchestration</span>
+          <span>AutoGen with .NET</span>
+        </div>
+        <div class="phase-project">
+          <span class="project-label">🔨 Build:</span> Multi-agent research system that browses + summarizes
+        </div>
+      </div>
+    </div>
+
+    <div class="phase" data-phase="5">
+      <div class="phase-connector">
+        <div class="phase-node">5</div>
+        <div class="phase-line"></div>
+      </div>
+      <div class="phase-card" onclick="window.location.href='roadmap.html#p5'" style="cursor:pointer">
+        <div class="phase-header">
+          <span class="phase-tag">Month 5</span>
+          <span class="phase-status status-advanced">ADVANCED</span>
+          <span class="open-hint">Click to deep dive →</span>
+        </div>
+        <h3>Azure AI Platform & MLOps</h3>
+        <p>Deploy and operate AI at scale on Azure. This is where your existing Azure knowledge pays off massively.</p>
+        <div class="phase-skills">
+          <span>Azure AI Foundry / AI Studio</span>
+          <span>Azure Machine Learning</span>
+          <span>Model evaluation & monitoring</span>
+          <span>AI safety & responsible AI</span>
+        </div>
+        <div class="phase-project">
+          <span class="project-label">🔨 Build:</span> Production AI API with monitoring, evaluation & CI/CD
+        </div>
+      </div>
+    </div>
+
+    <div class="phase" data-phase="6">
+      <div class="phase-connector">
+        <div class="phase-node node-gold">6</div>
+      </div>
+      <div class="phase-card phase-card-gold" onclick="window.location.href='roadmap.html#p6'" style="cursor:pointer">
+        <div class="phase-header">
+          <span class="phase-tag">Month 6</span>
+          <span class="phase-status status-capstone">CAPSTONE</span>
+          <span class="open-hint" style="color:var(--gold)">Click to deep dive →</span>
+        </div>
+        <h3>Ship a Real AI Product</h3>
+        <p>Combine everything. Build something that solves a real problem. This is your portfolio centerpiece.</p>
+        <div class="phase-skills">
+          <span>Full-stack AI app (Blazor/React + ASP.NET)</span>
+          <span>Real-time streaming responses</span>
+          <span>Auth, billing, rate limiting</span>
+          <span>Deploy to Azure with monitoring</span>
+        </div>
+        <div class="phase-project">
+          <span class="project-label">🏆 Ship:</span> Your own AI SaaS product — live, deployed, in your portfolio
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── MODULES ───────────────────────────────────────────────────────────────── -->
+<section class="section modules-section" id="modules">
+  <div class="section-label">/ 04 — DEEP DIVES</div>
+  <h2 class="section-title">Core <span class="gradient-text">Skill Modules</span></h2>
+
+  <div class="modules-tabs">
+    <a class="tab-btn active" href="modules.html#llm">🧠 LLM Basics</a>
+    <a class="tab-btn" href="modules.html#sk">⚙️ Semantic Kernel</a>
+    <a class="tab-btn" href="modules.html#rag">📚 RAG</a>
+    <a class="tab-btn" href="modules.html#agents">🤖 Agents</a>
+    <a class="tab-btn" href="modules.html#azure">☁️ Azure AI</a>
+    <a class="tab-btn" href="modules.html#prompts">✏️ Prompting</a>
+  </div>
+
+  <div class="modules-content">
+
+    <!-- LLM Tab -->
+    <div class="tab-panel active" id="tab-llm">
+      <div class="module-grid">
+        <div class="module-info">
+          <h3>How LLMs Actually Work</h3>
+          <p>You don't need to build a model — you need to know how to use one effectively. Understand these concepts and every other module clicks.</p>
+          <div class="concept-list">
+            <div class="concept">
+              <div class="concept-icon">🔤</div>
+              <div>
+                <strong>Tokens</strong>
+                <p>Text broken into subword units. GPT-4 costs money per token. Claude processes ~100K tokens per request. Tokens = the unit of AI compute.</p>
+              </div>
+            </div>
+            <div class="concept">
+              <div class="concept-icon">📐</div>
+              <div>
+                <strong>Embeddings</strong>
+                <p>Numbers that represent meaning. "cat" and "kitten" have similar embeddings. The foundation of RAG and semantic search.</p>
+              </div>
+            </div>
+            <div class="concept">
+              <div class="concept-icon">🪟</div>
+              <div>
+                <strong>Context Window</strong>
+                <p>The AI's "working memory". Claude 3.5 has 200K tokens. What fits in context = what the AI can reason about simultaneously.</p>
+              </div>
+            </div>
+            <div class="concept">
+              <div class="concept-icon">🌡️</div>
+              <div>
+                <strong>Temperature</strong>
+                <p>Randomness control. 0 = deterministic (good for code). 1+ = creative (good for content). Most production apps use 0.1–0.3.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="module-code">
+          <div class="code-header">
+            <span class="code-dot red"></span>
+            <span class="code-dot yellow"></span>
+            <span class="code-dot green"></span>
+            <span class="code-filename">FirstAICall.cs</span>
+          </div>
+          <pre class="code-block"><code><span class="kw">using</span> Azure.AI.OpenAI;
+<span class="kw">using</span> OpenAI.Chat;
+
+<span class="cm">// Your first AI call in C#</span>
+<span class="kw">var</span> client = <span class="kw">new</span> <span class="type">AzureOpenAIClient</span>(
+    <span class="kw">new</span> <span class="type">Uri</span>(endpoint),
+    <span class="kw">new</span> <span class="type">AzureKeyCredential</span>(apiKey)
+);
+
+<span class="kw">var</span> chatClient = client.GetChatClient(<span class="str">"gpt-4o"</span>);
+
+<span class="kw">var</span> response = <span class="kw">await</span> chatClient
+    .CompleteChatAsync(
+        <span class="kw">new</span> <span class="type">UserChatMessage</span>(
+            <span class="str">"Review this C# code: "</span> + code
+        ),
+        <span class="kw">new</span> <span class="type">ChatCompletionOptions</span>
+        {
+            Temperature = <span class="num">0.1f</span>,
+            MaxOutputTokenCount = <span class="num">1000</span>
+        }
+    );
+
+Console.WriteLine(response.Value.Content[<span class="num">0</span>].Text);</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Semantic Kernel Tab -->
+    <div class="tab-panel" id="tab-sk">
+      <div class="module-grid">
+        <div class="module-info">
+          <h3>Semantic Kernel — Your .NET Superpower</h3>
+          <p>Microsoft's AI SDK is built FOR .NET developers. It handles the hard parts: memory, plugins, planners, and multi-model support.</p>
+          <div class="sk-diagram">
+            <div class="sk-center">Semantic Kernel</div>
+            <div class="sk-spokes">
+              <div class="sk-spoke">🧩 Plugins</div>
+              <div class="sk-spoke">🧠 Memory</div>
+              <div class="sk-spoke">📋 Planners</div>
+              <div class="sk-spoke">🤖 Agents</div>
+              <div class="sk-spoke">🔌 Connectors</div>
+              <div class="sk-spoke">📊 Telemetry</div>
+            </div>
+          </div>
+          <div class="key-concepts">
+            <div class="kc-item"><span class="kc-num">01</span> <span><strong>Kernel</strong> — The DI container for AI. Register models, memory, plugins once.</span></div>
+            <div class="kc-item"><span class="kc-num">02</span> <span><strong>KernelFunction</strong> — Any C# method becomes an AI-callable tool with one attribute.</span></div>
+            <div class="kc-item"><span class="kc-num">03</span> <span><strong>Plugins</strong> — Collections of functions. Email plugin, Calendar plugin, Database plugin.</span></div>
+            <div class="kc-item"><span class="kc-num">04</span> <span><strong>Memory</strong> — Vector store integrated. The AI remembers between conversations.</span></div>
+          </div>
+        </div>
+        <div class="module-code">
+          <div class="code-header">
+            <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+            <span class="code-filename">SemanticKernelSetup.cs</span>
+          </div>
+          <pre class="code-block"><code><span class="cm">// Register SK in ASP.NET Core</span>
+builder.Services.AddKernel()
+    .AddAzureOpenAIChatCompletion(
+        deploymentName: <span class="str">"gpt-4o"</span>,
+        endpoint: config[<span class="str">"Azure:Endpoint"</span>],
+        apiKey: config[<span class="str">"Azure:ApiKey"</span>]
+    )
+    .AddAzureOpenAITextEmbeddingGeneration(
+        <span class="str">"text-embedding-3-large"</span>,
+        endpoint, apiKey
+    );
+
+<span class="cm">// A plugin — any C# class</span>
+<span class="kw">public class</span> <span class="type">EmailPlugin</span>
+{
+    [<span class="type">KernelFunction</span>, <span class="type">Description</span>(<span class="str">"Send an email"</span>)]
+    <span class="kw">public async</span> Task SendEmail(
+        [<span class="type">Description</span>(<span class="str">"recipient email"</span>)] <span class="kw">string</span> to,
+        [<span class="type">Description</span>(<span class="str">"email body"</span>)] <span class="kw">string</span> body)
+    {
+        <span class="cm">// Your email logic here</span>
+        <span class="kw">await</span> emailService.SendAsync(to, body);
+    }
+}
+
+<span class="cm">// SK auto-decides WHEN to call it</span>
+kernel.ImportPluginFromType&lt;<span class="type">EmailPlugin</span>&gt;();
+<span class="kw">var</span> result = <span class="kw">await</span> kernel.InvokePromptAsync(
+    <span class="str">"Email John about the meeting tomorrow"</span>
+);</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- RAG Tab -->
+    <div class="tab-panel" id="tab-rag">
+      <div class="module-grid">
+        <div class="module-info">
+          <h3>RAG — Make AI Know Your Data</h3>
+          <p>Retrieval Augmented Generation is the #1 enterprise AI pattern. Your AI answers questions from YOUR documents, database, knowledge base.</p>
+          <div class="rag-flow">
+            <div class="rag-step">
+              <div class="rag-num">1</div>
+              <div class="rag-content">
+                <strong>Ingest</strong>
+                <p>Load docs, chunk them into pieces, generate embeddings (vectors), store in vector DB</p>
+              </div>
+            </div>
+            <div class="rag-arrow">→</div>
+            <div class="rag-step">
+              <div class="rag-num">2</div>
+              <div class="rag-content">
+                <strong>Retrieve</strong>
+                <p>User asks question → embed question → find similar chunks in vector DB</p>
+              </div>
+            </div>
+            <div class="rag-arrow">→</div>
+            <div class="rag-step">
+              <div class="rag-num">3</div>
+              <div class="rag-content">
+                <strong>Generate</strong>
+                <p>Send retrieved context + question to LLM → AI answers from YOUR data</p>
+              </div>
+            </div>
+          </div>
+          <div class="rag-tools">
+            <div class="rag-tool"><span class="rt-badge">Storage</span> Azure AI Search, Qdrant, Pinecone</div>
+            <div class="rag-tool"><span class="rt-badge">Embeddings</span> text-embedding-3-large (OpenAI)</div>
+            <div class="rag-tool"><span class="rt-badge">Chunking</span> 512–1024 tokens, 10–20% overlap</div>
+            <div class="rag-tool"><span class="rt-badge">Search</span> Hybrid (vector + keyword) = best results</div>
+          </div>
+        </div>
+        <div class="module-code">
+          <div class="code-header">
+            <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+            <span class="code-filename">RagService.cs</span>
+          </div>
+          <pre class="code-block"><code><span class="kw">public class</span> <span class="type">RagService</span>(Kernel kernel)
+{
+    <span class="cm">// 1. Ingest documents</span>
+    <span class="kw">public async</span> Task IngestAsync(IEnumerable&lt;<span class="kw">string</span>&gt; docs)
+    {
+        <span class="kw">var</span> collection = kernel
+            .GetRequiredService&lt;<span class="type">IVectorStore</span>&gt;()
+            .GetCollection&lt;<span class="kw">string</span>, <span class="type">DocRecord</span>&gt;(<span class="str">"docs"</span>);
+
+        <span class="kw">foreach</span> (<span class="kw">var</span> doc <span class="kw">in</span> docs)
+        {
+            <span class="kw">var</span> chunks = Chunk(doc, <span class="num">512</span>);
+            <span class="kw">foreach</span> (<span class="kw">var</span> chunk <span class="kw">in</span> chunks)
+                <span class="kw">await</span> collection.UpsertAsync(
+                    <span class="kw">new</span> <span class="type">DocRecord</span> { Text = chunk });
+        }
+    }
+
+    <span class="cm">// 2. Query with RAG</span>
+    <span class="kw">public async</span> Task&lt;<span class="kw">string</span>&gt; AskAsync(<span class="kw">string</span> question)
+    {
+        <span class="kw">var</span> context = <span class="kw">await</span> SearchAsync(question, topK: <span class="num">5</span>);
+
+        <span class="kw">return await</span> kernel.InvokePromptAsync($<span class="str">"""
+            Answer based ONLY on this context:
+            {context}
+
+            Question: {question}
+            """</span>);
+    }
+}</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Agents Tab -->
+    <div class="tab-panel" id="tab-agents">
+      <div class="module-grid">
+        <div class="module-info">
+          <h3>AI Agents — Systems That Act</h3>
+          <p>An agent is an AI that can take actions in the world: browse the web, write files, call APIs, execute code. This is the frontier of AI development.</p>
+          <div class="agent-loop">
+            <div class="loop-step">Think (LLM reasons about the task)</div>
+            <div class="loop-arrow">↓</div>
+            <div class="loop-step">Act (calls a tool/function)</div>
+            <div class="loop-arrow">↓</div>
+            <div class="loop-step">Observe (gets tool result back)</div>
+            <div class="loop-arrow">↓</div>
+            <div class="loop-step">Repeat until done ↑</div>
+          </div>
+          <div class="agent-patterns">
+            <div class="ap-item">
+              <span class="ap-icon">🔄</span>
+              <div><strong>ReAct</strong> — Reason + Act. Most common pattern. Good for research tasks.</div>
+            </div>
+            <div class="ap-item">
+              <span class="ap-icon">📋</span>
+              <div><strong>Plan & Execute</strong> — Plan all steps upfront, then run them. Better for complex workflows.</div>
+            </div>
+            <div class="ap-item">
+              <span class="ap-icon">👥</span>
+              <div><strong>Multi-Agent</strong> — Specialist agents collaborate. Researcher + Writer + Critic agents.</div>
+            </div>
+          </div>
+        </div>
+        <div class="module-code">
+          <div class="code-header">
+            <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+            <span class="code-filename">ResearchAgent.cs</span>
+          </div>
+          <pre class="code-block"><code><span class="cm">// SK Agent with auto function calling</span>
+<span class="kw">var</span> agent = <span class="kw">new</span> <span class="type">ChatCompletionAgent</span>
+{
+    Kernel = kernel,
+    Name = <span class="str">"ResearchAgent"</span>,
+    Instructions = <span class="str">"""
+        You are a research assistant.
+        Use WebSearch to find information.
+        Use WriteFile to save results.
+        Always cite your sources.
+        """</span>,
+    Arguments = <span class="kw">new</span> <span class="type">KernelArguments</span>(
+        <span class="kw">new</span> <span class="type">OpenAIPromptExecutionSettings</span>
+        {
+            FunctionChoiceBehavior =
+                <span class="type">FunctionChoiceBehavior</span>.Auto()
+        })
+};
+
+<span class="cm">// Run the agent</span>
+<span class="kw">await foreach</span> (<span class="kw">var</span> msg <span class="kw">in</span> agent.InvokeAsync(
+    <span class="str">"Research the latest .NET 10 features"</span>))
+{
+    Console.Write(msg.Content);
+}</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Azure AI Tab -->
+    <div class="tab-panel" id="tab-azure">
+      <div class="module-grid">
+        <div class="module-info">
+          <h3>Azure AI — Enterprise-Grade at Scale</h3>
+          <p>Azure is the .NET developer's home turf for AI. These services integrate directly with your existing Azure knowledge.</p>
+          <div class="azure-services">
+            <div class="az-service">
+              <div class="az-icon">🏭</div>
+              <div>
+                <strong>Azure AI Foundry</strong>
+                <p>Unified platform — deploy models, manage prompts, evaluate quality, monitor in production</p>
+              </div>
+            </div>
+            <div class="az-service">
+              <div class="az-icon">🔍</div>
+              <div>
+                <strong>Azure AI Search</strong>
+                <p>Enterprise RAG storage. Vector + hybrid search. Integrates with SK out of the box.</p>
+              </div>
+            </div>
+            <div class="az-service">
+              <div class="az-icon">👁️</div>
+              <div>
+                <strong>Azure AI Vision / Speech</strong>
+                <p>Multimodal — analyze images, transcribe speech, read documents. Add to any .NET app.</p>
+              </div>
+            </div>
+            <div class="az-service">
+              <div class="az-icon">📊</div>
+              <div>
+                <strong>Azure ML + Prompt Flow</strong>
+                <p>Evaluate your AI pipelines. Track quality metrics. CI/CD for AI prompts and models.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="module-code">
+          <div class="code-header">
+            <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+            <span class="code-filename">AzureAISetup.cs</span>
+          </div>
+          <pre class="code-block"><code><span class="cm">// Full Azure AI stack in Program.cs</span>
+<span class="kw">var</span> builder = <span class="type">WebApplication</span>.CreateBuilder(args);
+
+builder.Services
+    .AddKernel()
+    <span class="cm">// Chat model</span>
+    .AddAzureOpenAIChatCompletion(
+        <span class="str">"gpt-4o"</span>, endpoint, apiKey)
+    <span class="cm">// Embeddings</span>
+    .AddAzureOpenAITextEmbeddingGeneration(
+        <span class="str">"text-embedding-3-large"</span>, endpoint, apiKey)
+    <span class="cm">// Vector store for RAG</span>
+    .AddAzureAISearchVectorStore(
+        <span class="kw">new</span> <span class="type">Uri</span>(searchEndpoint),
+        <span class="kw">new</span> <span class="type">AzureKeyCredential</span>(searchKey));
+
+<span class="cm">// Observability (OpenTelemetry)</span>
+builder.Services.AddOpenTelemetry()
+    .WithTracing(t => t
+        .AddAzureMonitorTraceExporter())
+    .WithMetrics(m => m
+        .AddAzureMonitorMetricExporter());
+
+<span class="kw">var</span> app = builder.Build();
+<span class="cm">// Your AI is now production-ready</span></code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prompting Tab -->
+    <div class="tab-panel" id="tab-prompts">
+      <div class="module-grid">
+        <div class="module-info">
+          <h3>Prompt Engineering Patterns</h3>
+          <p>Prompting is a skill. These patterns work across every LLM and are immediately applicable today.</p>
+          <div class="prompt-patterns">
+            <div class="pp-card">
+              <div class="pp-name">Zero-shot</div>
+              <div class="pp-desc">Just ask. Works for simple tasks where LLM already knows the format.</div>
+              <div class="pp-example">"Summarize this code in 3 bullet points"</div>
+            </div>
+            <div class="pp-card">
+              <div class="pp-name">Few-shot</div>
+              <div class="pp-desc">Provide 2–5 examples of input→output. Best for structured outputs.</div>
+              <div class="pp-example">"Input: bug report → Output: severity label. Here are 3 examples..."</div>
+            </div>
+            <div class="pp-card">
+              <div class="pp-name">Chain of Thought</div>
+              <div class="pp-desc">Ask the model to "think step by step". Dramatically improves reasoning.</div>
+              <div class="pp-example">"Analyze this architecture. Think step by step before concluding."</div>
+            </div>
+            <div class="pp-card">
+              <div class="pp-name">System Prompt</div>
+              <div class="pp-desc">Set the AI's persona, constraints, and output format permanently.</div>
+              <div class="pp-example">"You are a senior .NET architect. Always output JSON. Never explain..."</div>
+            </div>
+          </div>
+        </div>
+        <div class="module-code">
+          <div class="code-header">
+            <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+            <span class="code-filename">PromptTemplates.cs</span>
+          </div>
+          <pre class="code-block"><code><span class="cm">// Structured output with JSON mode</span>
+<span class="kw">var</span> settings = <span class="kw">new</span> <span class="type">OpenAIPromptExecutionSettings</span>
+{
+    ResponseFormat = <span class="type">ChatResponseFormat</span>.CreateJsonSchemaFormat(
+        jsonSchemaFormatName: <span class="str">"bug_analysis"</span>,
+        jsonSchema: <span class="type">BinaryData</span>.FromString(<span class="str">"""
+        {
+          "type": "object",
+          "properties": {
+            "severity": {"type": "string", "enum": ["low","med","high"]},
+            "category": {"type": "string"},
+            "fix": {"type": "string"},
+            "effort": {"type": "integer"}
+          },
+          "required": ["severity","category","fix","effort"]
+        }
+        """</span>))
+};
+
+<span class="cm">// Always get valid JSON back — no parsing errors</span>
+<span class="kw">var</span> result = <span class="kw">await</span> kernel.InvokePromptAsync&lt;<span class="type">BugAnalysis</span>&gt;(
+    <span class="str">"Analyze this bug: {{$bug}}"</span>,
+    <span class="kw">new</span> { bug = bugDescription },
+    settings
+);</code></pre>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── NOTION GUIDE ──────────────────────────────────────────────────────────── -->
+<section class="section notion-section" id="notion">
+  <div class="section-label">/ 05 — YOUR SUPER BRAIN</div>
+  <h2 class="section-title">Build Your <span class="gradient-text">Notion Super Brain</span></h2>
+  <p class="section-sub">A living knowledge system you revisit, expand and build on. Copy this structure into Notion today.</p>
+
+  <div class="notion-workspace">
+    <div class="notion-sidebar">
+      <div class="notion-page root-page">⬡ MasterBrain</div>
+      <div class="notion-tree">
+        <div class="notion-page active-page" onclick="showNotionContent('dashboard')">📊 Dashboard</div>
+        <div class="notion-page" onclick="showNotionContent('roadmap')">🗺️ My Roadmap</div>
+        <div class="notion-page" onclick="showNotionContent('concepts')">🧠 AI Concepts</div>
+        <div class="notion-page" onclick="showNotionContent('projects')">🔨 Projects</div>
+        <div class="notion-page" onclick="showNotionContent('resources')">📚 Resources</div>
+        <div class="notion-page" onclick="showNotionContent('snippets')">💾 Code Snippets</div>
+        <div class="notion-page" onclick="showNotionContent('interviews')">🎯 Interview Prep</div>
+        <div class="notion-page" onclick="showNotionContent('weekly')">📅 Weekly Review</div>
+      </div>
+    </div>
+    <div class="notion-content" id="notionContent">
+      <div class="nc-header">
+        <span class="nc-emoji">📊</span>
+        <h3>Dashboard — Your Command Center</h3>
+      </div>
+      <div class="nc-body">
+        <div class="notion-callout">
+          💡 <strong>Update this weekly.</strong> Your learning velocity depends on honest self-assessment.
+        </div>
+        <div class="notion-progress-section">
+          <div class="notion-progress-item">
+            <div class="np-label">Month 1: AI Foundations</div>
+            <div class="np-bar-track">
+              <div class="np-bar" style="width: 75%"></div>
+            </div>
+            <span class="np-pct">75%</span>
+          </div>
+          <div class="notion-progress-item">
+            <div class="np-label">Month 2: Semantic Kernel</div>
+            <div class="np-bar-track">
+              <div class="np-bar" style="width: 30%"></div>
+            </div>
+            <span class="np-pct">30%</span>
+          </div>
+          <div class="notion-progress-item">
+            <div class="np-label">Month 3: RAG</div>
+            <div class="np-bar-track">
+              <div class="np-bar" style="width: 0%"></div>
+            </div>
+            <span class="np-pct">0%</span>
+          </div>
+        </div>
+        <div class="notion-props">
+          <div class="np-row"><span class="np-key">🎯 Current Focus</span><span class="np-val">Semantic Kernel Planners</span></div>
+          <div class="np-row"><span class="np-key">📅 Next Milestone</span><span class="np-val">Ship RAG chatbot by end of Month 3</span></div>
+          <div class="np-row"><span class="np-key">⏰ Study Hours/Week</span><span class="np-val">10–12 hrs</span></div>
+          <div class="np-row"><span class="np-key">🏆 Last Win</span><span class="np-val">Built AI code reviewer CLI</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="notion-template-download">
+    <div class="template-card">
+      <div class="tc-icon">📋</div>
+      <div class="tc-content">
+        <h4>Get the Full Notion Template</h4>
+        <p>All 8 pages pre-built with databases, templates and formulas. Duplicate to your Notion workspace in one click.</p>
+        <div class="tc-steps">
+          <div class="tc-step"><span class="ts-num">1</span> Open Notion → New Page → Import</div>
+          <div class="tc-step"><span class="ts-num">2</span> Create the 8 pages shown above</div>
+          <div class="tc-step"><span class="ts-num">3</span> Add a "Projects" database with Status, Phase, Tech Stack properties</div>
+          <div class="tc-step"><span class="ts-num">4</span> Add a "Concepts" database with Mastery Level (1–5), Category, Examples</div>
+          <div class="tc-step"><span class="ts-num">5</span> Link Dashboard to both databases with formula-based progress</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── RESOURCES ─────────────────────────────────────────────────────────────── -->
+<section class="section resources-section" id="resources-section">
+  <div class="section-label">/ 06 — HANDPICKED RESOURCES</div>
+  <h2 class="section-title">Learn From the <span class="gradient-text">Best Sources</span></h2>
+  <div class="resources-grid">
+    <div class="resource-card">
+      <div class="res-icon">📖</div>
+      <div class="res-tag">Official Docs</div>
+      <h4>Microsoft Semantic Kernel Docs</h4>
+      <p>The definitive reference. Has .NET examples for everything. Bookmark and read weekly.</p>
+    </div>
+    <div class="resource-card">
+      <div class="res-icon">🎓</div>
+      <div class="res-tag">Course</div>
+      <h4>Azure AI Fundamentals (AI-900)</h4>
+      <p>Free Microsoft certification. Validates your Azure AI knowledge for employers. 2-day prep.</p>
+    </div>
+    <div class="resource-card">
+      <div class="res-icon">🎓</div>
+      <div class="res-tag">Course</div>
+      <h4>Azure AI Engineer (AI-102)</h4>
+      <p>The professional cert that gets you interviews. Covers all Azure AI services in depth.</p>
+    </div>
+    <div class="resource-card">
+      <div class="res-icon">🔬</div>
+      <div class="res-tag">Practice</div>
+      <h4>SK Samples Repo on GitHub</h4>
+      <p>100+ working .NET examples. Clone it. Run each example. Modify them to learn.</p>
+    </div>
+    <div class="resource-card">
+      <div class="res-icon">📺</div>
+      <div class="res-tag">YouTube</div>
+      <h4>.NET AI Community Standups</h4>
+      <p>Microsoft's official weekly show. See what's new in .NET AI ecosystem every Tuesday.</p>
+    </div>
+    <div class="resource-card">
+      <div class="res-icon">🤝</div>
+      <div class="res-tag">Community</div>
+      <h4>SK Discord + Reddit r/dotnet</h4>
+      <p>Where the .NET AI community lives. Ask questions, share projects, learn from others building in prod.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ───────────────────────────────────────────────────────────────────── -->
+<section class="cta-section">
+  <div class="cta-bg"></div>
+  <div class="cta-content">
+    <h2>Your AI journey starts <span class="gradient-text">today.</span></h2>
+    <p>Not when you finish reading. Not when you feel ready. Today.</p>
+    <div class="cta-action">
+      <div class="cta-step">
+        <span class="cs-num">1</span>
+        <span>Install Azure OpenAI SDK: <code>dotnet add package Azure.AI.OpenAI</code></span>
+      </div>
+      <div class="cta-step">
+        <span class="cs-num">2</span>
+        <span>Get a free Azure credit at azure.microsoft.com/free</span>
+      </div>
+      <div class="cta-step">
+        <span class="cs-num">3</span>
+        <span>Build the Month 1 project: AI code reviewer CLI</span>
+      </div>
+    </div>
+    <button class="btn-primary btn-large" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+      Back to Top ↑
+    </button>
+  </div>
+</section>
+
+<!-- ─── FOOTER ────────────────────────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer-brand">⬡ MasterBrain</div>
+  <p>Built for .NET Developers mastering AI — 2026 Edition</p>
+  <p class="footer-small">Roadmap is opinionated. Built on experience, not theory.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

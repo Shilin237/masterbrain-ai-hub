@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MasterBrain — 6-Month AI Roadmap Deep Dive</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="modules.css"/>
+  <link rel="stylesheet" href="roadmap.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+</head>
+<body class="modules-page">
+
+<nav class="nav" id="nav">
+  <div class="nav-brand">
+    <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none">
+      <span class="brand-icon">⬡</span>
+      <span class="brand-text">MasterBrain</span>
+    </a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html#roadmap">Roadmap</a></li>
+    <li><a href="modules.html">Modules</a></li>
+    <li><a href="index.html#notion">Notion</a></li>
+    <li><a href="resources.html">Resources</a></li>
+  </ul>
+</nav>
+
+<div class="mod-layout">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="mod-sidebar">
+    <div class="mod-sidebar-title">6-Month Roadmap</div>
+    <nav class="mod-nav">
+      <a class="mod-nav-item active" data-phase="p1" href="#">
+        <span class="mni-icon" style="color:var(--green)">①</span>
+        <div><div class="mni-label">Month 1</div><div class="mni-title">AI Foundations</div></div>
+      </a>
+      <a class="mod-nav-item" data-phase="p2" href="#">
+        <span class="mni-icon" style="color:var(--cyan)">②</span>
+        <div><div class="mni-label">Month 2</div><div class="mni-title">Semantic Kernel</div></div>
+      </a>
+      <a class="mod-nav-item" data-phase="p3" href="#">
+        <span class="mni-icon" style="color:var(--purple)">③</span>
+        <div><div class="mni-label">Month 3</div><div class="mni-title">RAG Systems</div></div>
+      </a>
+      <a class="mod-nav-item" data-phase="p4" href="#">
+        <span class="mni-icon" style="color:var(--gold)">④</span>
+        <div><div class="mni-label">Month 4</div><div class="mni-title">AI Agents</div></div>
+      </a>
+      <a class="mod-nav-item" data-phase="p5" href="#">
+        <span class="mni-icon" style="color:var(--blue)">⑤</span>
+        <div><div class="mni-label">Month 5</div><div class="mni-title">Azure AI & MLOps</div></div>
+      </a>
+      <a class="mod-nav-item" data-phase="p6" href="#">
+        <span class="mni-icon" style="color:var(--red)">⑥</span>
+        <div><div class="mni-label">Month 6</div><div class="mni-title">Ship AI Product</div></div>
+      </a>
+    </nav>
+    <div class="mod-sidebar-footer">
+      <a href="index.html#roadmap" class="back-link">← Back to Overview</a>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <main class="mod-main" id="phaseMain">
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PHASE 1 — AI FOUNDATIONS & PROMPT ENGINEERING
+═══════════════════════════════════════════════════════════════ -->
+<div class="mod-page active" id="phase-p1">
+  <div class="mod-header" style="background:linear-gradient(135deg,rgba(34,197,94,0.06),rgba(0,212,255,0.03))">
+    <div class="mod-badge" style="color:var(--green);background:rgba(34,197,94,0.1);border-color:rgba(34,197,94,0.3)">Month 1 — START HERE</div>
+    <h1>AI Foundations &amp; <span class="gradient-text">Prompt Engineering</span></h1>
+    <p class="mod-intro">Understand how LLMs actually work, master prompt patterns, and ship your first real AI-powered C# tool — all in 30 days.</p>
+    <div class="phase-meta">
+      <div class="pm-item"><span class="pm-icon">⏱️</span><span>10–12 hrs/week</span></div>
+      <div class="pm-item"><span class="pm-icon">🔨</span><span>Build: AI Code Review CLI</span></div>
+      <div class="pm-item"><span class="pm-icon">🎯</span><span>Outcome: Confident with any LLM API</span></div>
+    </div>
+  </div>
+
+  <!-- 1.1 What happens inside an LLM -->
+  <div class="mod-section">
+    <h2><span class="sec-num">1.1</span> The Transformer Under the Hood</h2>
+    <p>You don't need to implement this — but understanding the flow makes you dramatically better at using LLMs.</p>
+    <div class="transformer-diagram">
+      <div class="td-flow">
+        <div class="td-step" style="--bc:var(--cyan)">
+          <div class="tds-num">1</div>
+          <div class="tds-icon">📝</div>
+          <div class="tds-title">Input Text</div>
+          <div class="tds-body">"Fix this C# null reference bug"</div>
+        </div>
+        <div class="td-arrow">→</div>
+        <div class="td-step" style="--bc:var(--purple)">
+          <div class="tds-num">2</div>
+          <div class="tds-icon">✂️</div>
+          <div class="tds-title">Tokenizer</div>
+          <div class="tds-body">Split into ~2000 subword tokens. "null" = 1 token, "reference" = 1 token.</div>
+        </div>
+        <div class="td-arrow">→</div>
+        <div class="td-step" style="--bc:var(--gold)">
+          <div class="tds-num">3</div>
+          <div class="tds-icon">🔢</div>
+          <div class="tds-title">Embeddings</div>
+          <div class="tds-body">Each token → 768–4096 dimension vector. Meaning encoded as numbers.</div>
+        </div>
+        <div class="td-arrow">→</div>
+        <div class="td-step" style="--bc:var(--red)">
+          <div class="tds-num">4</div>
+          <div class="tds-icon">👁️</div>
+          <div class="tds-title">Attention Layers</div>
+          <div class="tds-body">96 layers of "what attends to what". "null" learns it relates to "reference" and "bug".</div>
+        </div>
+        <div class="td-arrow">→</div>
+        <div class="td-step" style="--bc:var(--green)">
+          <div class="tds-num">5</div>
+          <div class="tds-icon">📊</div>
+          <div class="tds-title">Probability Distribution</div>
+          <div class="tds-body">Over all 50k tokens: which comes next? Pick highest (or sample by temp).</div>
+        </div>
+        <div class="td-arrow">→</div>
+        <div class="td-step" style="--bc:var(--cyan)">
+          <div class="tds-num">6</div>
+          <div class="tds-icon">🔁</div>
+          <div class="tds-title">Repeat</div>
+          <div class="tds-body">Append chosen token → run again → until [END] token or max length.</div>
+        </div>
+      </div>
+    </div>
+    <div class="info-box" style="margin-top:20px">
+      <div class="ib-icon">💡</div>
+      <div><strong>The key insight:</strong> An LLM is stateless. It has no memory between calls. Every conversation = a new prompt containing the full history. This is why context windows matter so much.</div>
+    </div>
+
+    <div class="inline-resources">
+      <div class="ir-header">📺 Watch & Read — Transformer Architecture</div>
+      <div class="ir-links">
+        <a href="https://www.youtube.com/watch?v=wjZofJX0v4M" target="_blank" class="ir-link ir-youtube">▶ 3Blue1Brown — But what is a GPT? (🔥 Must Watch)</a>
+        <a href="https://www.youtube.com/watch?v=eMlx5fFNoYc" target="_blank" class="ir-link ir-youtube">▶ 3Blue1Brown — Attention in Transformers (Visual)</a>
+        <a href="https://www.youtube.com/watch?v=kCc8FmEb1nY" target="_blank" class="ir-link ir-youtube">▶ Andrej Karpathy — Build GPT from Scratch (🏆 Legendary)</a>
+        <a href="https://jalammar.github.io/illustrated-transformer/" target="_blank" class="ir-link ir-article">📄 Jay Alammar — The Illustrated Transformer (Classic)</a>
+        <a href="https://poloclub.github.io/transformer-explainer/" target="_blank" class="ir-link ir-interactive">🎮 Transformer Explainer — Interactive Live Demo (Georgia Tech)</a>
+        <a href="https://www.deeplearning.ai/short-courses/how-transformer-llms-work/" target="_blank" class="ir-link ir-official">🆓 DeepLearning.AI — How Transformer LLMs Work (Free Course)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.2 Context Window -->
+  <div class="mod-section">
+    <h2><span class="sec-num">1.2</span> Context Window — The AI's Working Memory</h2>
+    <div class="two-col">
+      <div>
+        <p>Everything the LLM can "see" at once fits in the context window. Think of it as RAM — what fits in = what the AI knows for that call.</p>
+        <div class="context-breakdown">
+          <div class="cb-bar">
+            <div class="cb-segment" style="width:15%;background:rgba(168,85,247,0.7)" title="System Prompt">System (15%)</div>
+            <div class="cb-segment" style="width:35%;background:rgba(0,212,255,0.7)" title="Conversation History">History (35%)</div>
+            <div class="cb-segment" style="width:30%;background:rgba(34,197,94,0.7)" title="RAG Context">RAG Context (30%)</div>
+            <div class="cb-segment" style="width:10%;background:rgba(245,158,11,0.7)" title="User Message">User (10%)</div>
+            <div class="cb-segment" style="width:10%;background:rgba(239,68,68,0.4)" title="Reserved for Output">Output (10%)</div>
+          </div>
+          <div class="cb-legend">
+            <span style="color:var(--purple)">■ System prompt</span>
+            <span style="color:var(--cyan)">■ Chat history</span>
+            <span style="color:var(--green)">■ RAG chunks</span>
+            <span style="color:var(--gold)">■ User message</span>
+            <span style="color:rgba(239,68,68,0.6)">■ Reserved output</span>
+          </div>
+        </div>
+        <div class="context-models">
+          <div class="cm-row"><span class="cm-model">GPT-4o</span><div class="cm-bar-track"><div class="cm-bar" style="width:64%;background:var(--cyan)">128K tokens</div></div></div>
+          <div class="cm-row"><span class="cm-model">Claude 3.5</span><div class="cm-bar-track"><div class="cm-bar" style="width:100%;background:var(--purple)">200K tokens</div></div></div>
+          <div class="cm-row"><span class="cm-model">GPT-4o-mini</span><div class="cm-bar-track"><div class="cm-bar" style="width:64%;background:var(--green)">128K tokens</div></div></div>
+          <div class="cm-row"><span class="cm-model">Llama 3.2</span><div class="cm-bar-track"><div class="cm-bar" style="width:65%;background:var(--gold)">128K tokens</div></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="key-facts" style="margin-top:0">
+          <div class="kf-item"><span class="kf-dot cyan"></span> 1 token ≈ 4 characters ≈ ¾ of a word</div>
+          <div class="kf-item"><span class="kf-dot purple"></span> 1,000 tokens ≈ 750 words ≈ 1.5 pages</div>
+          <div class="kf-item"><span class="kf-dot green"></span> 128K tokens ≈ a 250-page book</div>
+          <div class="kf-item"><span class="kf-dot gold"></span> 200K tokens ≈ entire Harry Potter #1+#2</div>
+        </div>
+        <div class="warn-box">
+          <div class="wb-icon">⚠️</div>
+          <div>
+            <strong>Common Mistake:</strong> Not managing context in long chat sessions. After 20 messages your context fills up. Implement <strong>sliding window</strong> or <strong>summary compression</strong> — don't just let it error.
+          </div>
+        </div>
+        <div class="full-code-block" style="margin-top:16px">
+          <div class="code-header"><span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span><span class="code-filename">ContextManagement.cs</span></div>
+          <pre class="code-block"><code><span class="cm">// Sliding window — keep last N messages</span>
+<span class="kw">var</span> history = <span class="kw">new</span> <span class="type">ChatHistory</span>(systemPrompt);
+history.AddUserMessage(userInput);
+
+<span class="cm">// Trim if over 80K tokens</span>
+<span class="kw">while</span> (CountTokens(history) > <span class="num">80_000</span>)
+    history.RemoveAt(<span class="num">1</span>); <span class="cm">// keep system, remove oldest</span>
+
+<span class="kw">var</span> reply = <span class="kw">await</span> chat.GetChatMessageContentAsync(history);</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="inline-resources">
+      <div class="ir-header">📺 Watch & Read — Context Windows & Tokens</div>
+      <div class="ir-links">
+        <a href="https://www.youtube.com/watch?v=zduSFxRajkE" target="_blank" class="ir-link ir-youtube">▶ Andrej Karpathy — Build the GPT Tokenizer (Deep Dive)</a>
+        <a href="https://platform.openai.com/tokenizer" target="_blank" class="ir-link ir-interactive">🎮 OpenAI Tokenizer — Try it Live</a>
+        <a href="https://learn.microsoft.com/en-us/dotnet/ai/conceptual/how-genai-and-llms-work" target="_blank" class="ir-link ir-official">📘 Microsoft Learn — How GenAI & LLMs Work (.NET)</a>
+        <a href="https://medium.com/@saschametzger/what-are-tokens-vectors-and-embeddings-how-do-you-create-them-e2a3e698e037" target="_blank" class="ir-link ir-article">📄 Medium — Tokens, Vectors & Embeddings Explained</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.3 Prompt Engineering -->
+  <div class="mod-section">
+    <h2><span class="sec-num">1.3</span> Prompt Engineering — The Craft</h2>
+    <p>The same model gives wildly different results based on how you write prompts. This is the highest-leverage skill — it costs nothing and improves everything.</p>
+    <div class="prompt-levels">
+      <div class="pl-level">
+        <div class="pl-badge" style="background:rgba(239,68,68,0.1);border-color:rgba(239,68,68,0.3);color:var(--red)">Level 1 — Amateur</div>
+        <div class="pl-example">
+          <div class="ple-label">Prompt:</div>
+          <div class="ple-text">"Fix this code"</div>
+          <div class="ple-result bad">❌ Result: Random suggestions, wrong language assumptions, no context</div>
+        </div>
+      </div>
+      <div class="pl-arrow">→</div>
+      <div class="pl-level">
+        <div class="pl-badge" style="background:rgba(245,158,11,0.1);border-color:rgba(245,158,11,0.3);color:var(--gold)">Level 2 — Developer</div>
+        <div class="pl-example">
+          <div class="ple-label">Prompt:</div>
+          <div class="ple-text">"You are a C# expert. Fix the null reference exception in this code: [code]"</div>
+          <div class="ple-result ok">✓ Result: Correct language, focused on the right bug</div>
+        </div>
+      </div>
+      <div class="pl-arrow">→</div>
+      <div class="pl-level">
+        <div class="pl-badge" style="background:rgba(34,197,94,0.1);border-color:rgba(34,197,94,0.3);color:var(--green)">Level 3 — Expert</div>
+        <div class="pl-example">
+          <div class="ple-label">Prompt:</div>
+          <div class="ple-text">"You are a senior .NET 9 engineer. Fix ONLY the null reference on line 42. Output ONLY the corrected method. No explanations. No other changes. Apply null-conditional operators where appropriate. Code: [code]"</div>
+          <div class="ple-result best">✅ Result: Surgical fix, exact format, production-ready</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prompt-formula">
+      <div class="pf-title">The Expert Prompt Formula</div>
+      <div class="pf-parts">
+        <div class="pf-part" style="--c:var(--purple)"><div class="pfp-label">ROLE</div><div class="pfp-eg">"You are a senior .NET 9 architect"</div></div>
+        <div class="pf-plus">+</div>
+        <div class="pf-part" style="--c:var(--cyan)"><div class="pfp-label">CONTEXT</div><div class="pfp-eg">"The app uses Clean Architecture, EF Core 9"</div></div>
+        <div class="pf-plus">+</div>
+        <div class="pf-part" style="--c:var(--gold)"><div class="pfp-label">TASK</div><div class="pfp-eg">"Review for performance issues"</div></div>
+        <div class="pf-plus">+</div>
+        <div class="pf-part" style="--c:var(--green)"><div class="pfp-label">FORMAT</div><div class="pfp-eg">"Return JSON array of issues"</div></div>
+        <div class="pf-plus">+</div>
+        <div class="pf-part" style="--c:var(--red)"><div class="pfp-label">CONSTRAINTS</div><div class="pfp-eg">"Only flag bugs you're certain of"</div></div>
+      </div>
+    </div>
+
+    <div class="inline-resources">
+      <div class="ir-header">📺 Watch & Read — Prompt Engineering</div>
+      <div class="ir-links">
+        <a href="https://www.promptingguide.ai/" target="_blank" class="ir-link ir-article">📄 DAIR.AI — promptingguide.ai (🔥 Most Comprehensive Guide)</a>
+        <a href="https://platform.openai.com/docs/guides/prompt-engineering" target="_blank" class="ir-link ir-official">📘 OpenAI — Official Prompt Engineering Guide</a>
+        <a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview" target="_blank" class="ir-link ir-official">📘 Anthropic — Claude Prompt Engineering Guide</a>
+        <a href="https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/" target="_blank" class="ir-link ir-youtube">▶ Andrew Ng — Prompt Engineering for Developers (Free)</a>
+        <a href="https://www.reddit.com/r/PromptEngineering/" target="_blank" class="ir-link ir-reddit">🔴 Reddit r/PromptEngineering — Active Community</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.4 Chat vs Completion API -->
+  <div class="mod-section">
+    <h2><span class="sec-num">1.4</span> API Anatomy — Messages, Roles, Settings</h2>
+    <div class="two-col">
+      <div>
+        <div class="roles-diagram">
+          <div class="rd-title">Chat Message Roles</div>
+          <div class="rd-role" style="--c:var(--purple)">
+            <div class="rdr-badge">SYSTEM</div>
+            <div class="rdr-desc">The "hidden" instructions. Sets persona, constraints, output format. User never sees this. Run ONCE per conversation.</div>
+            <div class="rdr-eg">"You are a strict code reviewer. Always output JSON. Never praise bad code."</div>
+          </div>
+          <div class="rd-role" style="--c:var(--cyan)">
+            <div class="rdr-badge">USER</div>
+            <div class="rdr-desc">The user's actual message. What they typed. Can include context, code, documents.</div>
+            <div class="rdr-eg">"Review this function: [code snippet]"</div>
+          </div>
+          <div class="rd-role" style="--c:var(--green)">
+            <div class="rdr-badge">ASSISTANT</div>
+            <div class="rdr-desc">Previous AI responses. Include in history so AI remembers the conversation.</div>
+            <div class="rdr-eg">"I found 3 issues: 1) No null check..."</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="settings-diagram">
+          <div class="sd-title">Key API Parameters</div>
+          <div class="sd-param">
+            <div class="sdp-name">temperature <span class="sdp-range">0.0 – 2.0</span></div>
+            <div class="sdp-bar">
+              <div class="sdp-fill" style="width:10%"></div>
+              <div class="sdp-marker cold">❄️ Code (0.1)</div>
+              <div class="sdp-marker warm">🌡️ Chat (0.7)</div>
+              <div class="sdp-marker hot">🔥 Creative (1.2)</div>
+            </div>
+          </div>
+          <div class="sd-param">
+            <div class="sdp-name">max_tokens <span class="sdp-range">1 – 4096</span></div>
+            <div class="sdp-desc">Max output length. Set this! Unbounded = expensive surprise bills.</div>
+          </div>
+          <div class="sd-param">
+            <div class="sdp-name">top_p <span class="sdp-range">0.0 – 1.0</span></div>
+            <div class="sdp-desc">Nucleus sampling. Leave at 1.0 unless you know why you're changing it.</div>
+          </div>
+          <div class="sd-param">
+            <div class="sdp-name">stream <span class="sdp-range">bool</span></div>
+            <div class="sdp-desc">Always <code>true</code> for chat UIs. Users hate waiting 10s for a response.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="inline-resources">
+      <div class="ir-header">📺 Watch & Read — Azure OpenAI .NET API</div>
+      <div class="ir-links">
+        <a href="https://devblogs.microsoft.com/dotnet/getting-started-azure-openai-dotnet/" target="_blank" class="ir-link ir-youtube">▶ .NET Blog — Getting Started with Azure OpenAI in .NET (Chat + Streaming)</a>
+        <a href="https://learn.microsoft.com/en-us/shows/generative-ai-with-dotnet-for-beginners/" target="_blank" class="ir-link ir-youtube">▶ Microsoft — Generative AI for .NET Beginners (Free Series)</a>
+        <a href="https://learn.microsoft.com/en-us/dotnet/ai/quickstarts/get-started-openai" target="_blank" class="ir-link ir-official">📘 Microsoft — Build AI Chat App with .NET (Quickstart)</a>
+        <a href="https://devblogs.microsoft.com/dotnet/getting-started-azure-openai-dotnet/" target="_blank" class="ir-link ir-official">📘 .NET Blog — Getting Started with Azure OpenAI in .NET</a>
+        <a href="https://www.avironsoftware.com/blog/azure-openai-chat-completions-csharp-dotnet" target="_blank" class="ir-link ir-article">📄 Aviron — Azure OpenAI Chat Completions in C# (MVP Blog)</a>
+        <a href="https://markheath.net/post/getting-started-ai-extensions" target="_blank" class="ir-link ir-article">📄 Mark Heath — Microsoft.Extensions.AI with Azure OpenAI</a>
+        <a href="https://github.com/Azure-Samples/openai-dotnet-samples" target="_blank" class="ir-link ir-official">📘 GitHub — Official Azure OpenAI .NET Samples</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.5 Project -->
+  <div class="mod-section project-section">
+    <h2><span class="sec-num">1.5</span> 🔨 Month 1 Project: AI Code Review CLI</h2>
+    <p>Build a command-line tool that reviews any C# file and outputs structured feedback. This is your Month 1 portfolio piece.</p>
+    <div class="project-breakdown">
+      <div class="pb-phase">
+        <div class="pbp-week">Week 1–2</div>
+        <div class="pbp-title">Setup &amp; First Call</div>
+        <div class="pbp-tasks">
+          <div class="pbp-task">✓ Create Azure OpenAI resource (free trial)</div>
+          <div class="pbp-task">✓ dotnet new console → first API call</div>
+          <div class="pbp-task">✓ Read a .cs file from disk</div>
+          <div class="pbp-task">✓ Send to GPT-4o with system prompt</div>
+        </div>
+      </div>
+      <div class="pb-arrow">→</div>
+      <div class="pb-phase">
+        <div class="pbp-week">Week 3</div>
+        <div class="pbp-title">Structured Output</div>
+        <div class="pbp-tasks">
+          <div class="pbp-task">✓ JSON schema for Issue model</div>
+          <div class="pbp-task">✓ Severity: low/medium/high/critical</div>
+          <div class="pbp-task">✓ Line number + fix suggestion</div>
+          <div class="pbp-task">✓ Deserialize to C# records</div>
+        </div>
+      </div>
+      <div class="pb-arrow">→</div>
+      <div class="pb-phase">
+        <div class="pbp-week">Week 4</div>
+        <div class="pbp-title">Polish &amp; Ship</div>
+        <div class="pbp-tasks">
+          <div class="pbp-task">✓ Streaming output (token by token)</div>
+          <div class="pbp-task">✓ Multiple files / whole solution</div>
+          <div class="pbp-task">✓ HTML report generation</div>
+          <div class="pbp-task">✓ GitHub repo + README</div>
+        </div>
+      </div>
+    </div>
+    <div class="full-code-block" style="margin-top:24px">
+      <div class="code-header"><span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span><span class="code-filename">CodeReviewCli/Program.cs — Complete Implementation</span></div>
+      <pre class="code-block"><code><span class="cm">// dotnet add package Azure.AI.OpenAI</span>
+<span class="kw">using</span> Azure;
+<span class="kw">using</span> Azure.AI.OpenAI;
+<span class="kw">using</span> OpenAI.Chat;
+<span class="kw">using</span> System.Text.Json;
+
+<span class="cm">// ── MODELS ────────────────────────────────────────────────────────</span>
+<span class="kw">public record</span> <span class="type">CodeIssue</span>(
+    <span class="kw">string</span> Severity,   <span class="cm">// "critical" | "high" | "medium" | "low"</span>
+    <span class="kw">int</span>    Line,
+    <span class="kw">string</span> Category,   <span class="cm">// "null-safety" | "performance" | "security" | "style"</span>
+    <span class="kw">string</span> Problem,
+    <span class="kw">string</span> Fix
+);
+<span class="kw">public record</span> <span class="type">ReviewResult</span>(List&lt;<span class="type">CodeIssue</span>&gt; Issues, <span class="kw">string</span> Grade, <span class="kw">string</span> Summary);
+
+<span class="cm">// ── AI CLIENT SETUP ───────────────────────────────────────────────</span>
+<span class="kw">var</span> client     = <span class="kw">new</span> <span class="type">AzureOpenAIClient</span>(<span class="kw">new</span> <span class="type">Uri</span>(endpoint), <span class="kw">new</span> <span class="type">AzureKeyCredential</span>(key));
+<span class="kw">var</span> chatClient = client.GetChatClient(<span class="str">"gpt-4o"</span>);
+
+<span class="cm">// ── SYSTEM PROMPT ─────────────────────────────────────────────────</span>
+<span class="kw">const string</span> systemPrompt = <span class="str">"""
+    You are a senior .NET 9 engineer and code reviewer.
+    Analyze the provided C# code and return a JSON ReviewResult.
+    Be precise about line numbers. Be concise in descriptions.
+    Only flag real issues, not stylistic preferences.
+    Grade: A (excellent) B (good) C (needs work) D (serious issues) F (broken)
+    """</span>;
+
+<span class="cm">// ── MAIN LOGIC ────────────────────────────────────────────────────</span>
+<span class="kw">var</span> file = args[<span class="num">0</span>];
+<span class="kw">var</span> code = <span class="kw">await</span> File.ReadAllTextAsync(file);
+
+Console.WriteLine($<span class="str">"🔍 Reviewing {Path.GetFileName(file)}..."</span>);
+
+<span class="kw">var</span> messages = <span class="kw">new</span>[]
+{
+    <span class="kw">new</span> <span class="type">SystemChatMessage</span>(systemPrompt),
+    <span class="kw">new</span> <span class="type">UserChatMessage</span>($<span class="str">"Review this C# file:\n\n```csharp\n{code}\n```"</span>)
+};
+
+<span class="kw">var</span> options = <span class="kw">new</span> <span class="type">ChatCompletionOptions</span>
+{
+    Temperature = <span class="num">0.1f</span>,
+    ResponseFormat = <span class="type">ChatResponseFormat</span>.CreateJsonObjectFormat()
+};
+
+<span class="kw">var</span> response = <span class="kw">await</span> chatClient.CompleteChatAsync(messages, options);
+<span class="kw">var</span> json     = response.Value.Content[<span class="num">0</span>].Text;
+<span class="kw">var</span> result   = JsonSerializer.Deserialize&lt;<span class="type">ReviewResult</span>&gt;(json)!;
+
+<span class="cm">// ── DISPLAY ───────────────────────────────────────────────────────</span>
+Console.WriteLine($<span class="str">"\n📊 Grade: {result.Grade} | Issues: {result.Issues.Count}"</span>);
+Console.WriteLine($<span class="str">"📝 {result.Summary}\n"</span>);
+
+<span class="kw">foreach</span> (<span class="kw">var</span> issue <span class="kw">in</span> result.Issues.OrderByDescending(i => i.Severity))
+{
+    <span class="kw">var</span> icon = issue.Severity <span class="kw">switch</span> {
+        <span class="str">"critical"</span> => <span class="str">"🔴"</span>, <span class="str">"high"</span> => <span class="str">"🟠"</span>,
+        <span class="str">"medium"</span>   => <span class="str">"🟡"</span>, _      => <span class="str">"🟢"</span>
+    };
+    Console.WriteLine($<span class="str">"{icon} Line {issue.Line} [{issue.Category}]: {issue.Problem}"</span>);
+    Console.WriteLine($<span class="str">"   Fix: {issue.Fix}\n"</span>);
+}</code></pre>
+    </div>
+
+    <div class="inline-resources">
+      <div class="ir-header">📺 Watch & Read — Build Your First AI App</div>
+      <div class="ir-links">
+        <a href="https://learn.microsoft.com/en-us/shows/generative-ai-with-dotnet-for-beginners/" target="_blank" class="ir-link ir-youtube">▶ Microsoft — Generative AI for .NET Beginners (11-part Free Series)</a>
+        <a href="https://github.com/Azure-Samples/openai-dotnet-samples" target="_blank" class="ir-link ir-official">📘 GitHub — Official Azure OpenAI .NET Samples</a>
+        <a href="https://learn.microsoft.com/en-us/azure/ai-services/openai/" target="_blank" class="ir-link ir-official">📘 Azure OpenAI Documentation Hub (Complete Reference)</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="mod-nav-footer">
+    <div></div>
+    <button class="btn-primary" onclick="switchPhase('p2')">Month 2: Semantic Kernel →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PHASE 2 — SEMANTIC KERNEL
+═══════════════════════════════════════════════════════════════ -->
+<div class="mod-page" id="phase-p2">
+  <div class="mod-header" style="background:linear-gradient(135deg,rgba(0,212,255,0.06),rgba(168,85,247,0.03))">
+    <div class="mod-badge" style="color:var(--cyan);background:rgba(0,212,255,0.1);border-color:rgba(0,212,255,0.3)">Month 2 — Core Skill</div>
+    <h1>Semantic Kernel <span class="gradient-text">Mastery</span></h1>
+    <p class="mod-intro">Microsoft's AI orchestration SDK is your .NET superpower. Learn it deeply — most developers only scratch the surface.</p>
+    <div class="phase-meta">
+      <div class="pm-item"><span class="pm-icon">⏱️</span><span>10–12 hrs/week</span></div>
+      <div class="pm-item"><span class="pm-icon">🔨</span><span>Build: Personal AI Assistant with Memory</span></div>
+      <div class="pm-item"><span class="pm-icon">🎯</span><span>Outcome: SK expert — plugins, memory, planners</span></div>
+    </div>
+  </div>
+
+  <!-- 2.1 Why SK -->
+  <div class="mod-section">
+    <h2><span class="sec-num">2.1</span> Why Semantic Kernel — Not Just Raw API</h2>
+    <div class="comparison-cards">
+      <div class="cc-card bad-card">
+        <div class="cc-title">❌ Raw API Approach</div>
+        <div class="cc-items">
+          <div class="cci">Manually format every message array</div>
+          <div class="cci">No DI / testability</div>
+          <div class="cci">Re-implement memory every time</div>
+          <div class="cci">Manual function calling JSON</div>
+          <div class="cci">Vendor lock-in to one model</div>
+          <div class="cci">No streaming abstraction</div>
+        </div>
+      </div>
+      <div class="cc-arrow">→</div>
+      <div class="cc-card good-card">
+        <div class="cc-title">✅ Semantic Kernel</div>
+        <div class="cc-items">
+          <div class="cci">Prompt templates + automatic formatting</div>
+          <div class="cci">Full ASP.NET Core DI integration</div>
+          <div class="cci">Built-in vector memory</div>
+          <div class="cci"><code>[KernelFunction]</code> attribute = done</div>
+          <div class="cci">Swap GPT-4o ↔ Claude ↔ Llama in config</div>
+          <div class="cci">IAsyncEnumerable streaming built-in</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="inline-resources">
+      <div class="ir-header">📺 Watch & Read — Semantic Kernel Architecture</div>
+      <div class="ir-links">
+        <a href="https://learn.microsoft.com/en-us/semantic-kernel/" target="_blank" class="ir-link ir-official">📘 Microsoft Learn — Semantic Kernel Official Documentation</a>
+        <a href="https://github.com/microsoft/semantic-kernel" target="_blank" class="ir-link ir-official">📘 GitHub — Semantic Kernel (C# Notebooks & 100+ Samples)</a>
+        <a href="https://learn.microsoft.com/en-us/shows/lets-learn-dotnet/lets-learn-dotnet-semantic-kernel" target="_blank" class="ir-link ir-youtube">▶ Microsoft — Let's Learn .NET: Semantic Kernel (Official Series)</a>
+        <a href="https://devblogs.microsoft.com/semantic-kernel/how-to-get-started-using-semantic-kernel-net/" target="_blank" class="ir-link ir-article">📄 Microsoft DevBlogs — Getting Started with SK .NET</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.2 Kernel Architecture -->
+  <div class="mod-section">
+    <h2><span class="sec-num">2.2</span> Kernel Architecture — Everything Connected</h2>
+    <div class="kernel-arch">
+      <svg viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:380px">
+        <!-- Background -->
+        <rect x="0" y="0" width="700" height="380" fill="transparent"/>
+        <!-- Your App -->
+        <rect x="270" y="10" width="160" height="50" rx="8" fill="rgba(0,212,255,0.1)" stroke="rgba(0,212,255,0.4)" stroke-width="1.5"/>
+        <text x="350" y="30" fill="#00d4ff" font-size="11" text-anchor="middle" font-family="Inter" font-weight="600">Your .NET Application</text>
+        <text x="350" y="48" fill="rgba(0,212,255,0.6)" font-size="9" text-anchor="middle" font-family="Inter">ASP.NET Core / Blazor / Console</text>
+        <!-- Arrow down -->
+        <line x1="350" y1="60" x2="350" y2="90" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" marker-end="url(#arr)"/>
+        <!-- Kernel Box -->
+        <rect x="170" y="90" width="360" height="70" rx="10" fill="rgba(168,85,247,0.12)" stroke="rgba(168,85,247,0.5)" stroke-width="2"/>
+        <text x="350" y="115" fill="#a855f7" font-size="13" text-anchor="middle" font-family="Inter" font-weight="700">⚙️  Semantic Kernel (Kernel)</text>
+        <text x="350" y="133" fill="rgba(168,85,247,0.7)" font-size="10" text-anchor="middle" font-family="Inter">Orchestrates AI calls · Manages plugins · Routes to models</text>
+        <text x="350" y="150" fill="rgba(168,85,247,0.5)" font-size="9" text-anchor="middle" font-family="Inter">IKernelBuilder → builder.Services.AddKernel()</text>
+        <!-- Three arrows down from Kernel -->
+        <line x1="240" y1="160" x2="140" y2="210" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+        <line x1="350" y1="160" x2="350" y2="210" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+        <line x1="460" y1="160" x2="560" y2="210" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+        <!-- AI Models box -->
+        <rect x="50" y="210" width="175" height="130" rx="8" fill="rgba(0,212,255,0.07)" stroke="rgba(0,212,255,0.25)" stroke-width="1"/>
+        <text x="137" y="232" fill="#00d4ff" font-size="11" text-anchor="middle" font-family="Inter" font-weight="600">🧠 AI Models</text>
+        <text x="137" y="252" fill="rgba(255,255,255,0.5)" font-size="9.5" text-anchor="middle" font-family="Inter">Azure OpenAI (GPT-4o)</text>
+        <text x="137" y="268" fill="rgba(255,255,255,0.5)" font-size="9.5" text-anchor="middle" font-family="Inter">Claude (Anthropic)</text>
+        <text x="137" y="284" fill="rgba(255,255,255,0.5)" font-size="9.5" text-anchor="middle" font-family="Inter">Ollama (local Llama 3)</text>
+        <text x="137" y="300" fill="rgba(255,255,255,0.5)" font-size="9.5" text-anchor="middle" font-family="Inter">HuggingFace models</text>
+        <text x="137" y="326" fill="rgba(0,212,255,0.4)" font-size="8.5" text-anchor="middle" font-family="Inter">Swap via config — no code changes</text>
+        <!-- Plugins box -->
+        <rect x="262" y="210" width="175" height="130" rx="8" fill="rgba(245,158,11,0.07)" stroke="rgba(245,158,11,0.25)" stroke-width="1"/>
+        <text x="350" y="232" fill="#f59e0b" font-size="11" text-anchor="middle" font-family="Inter" font-weight="600">🧩 Plugins</text>
+        <text x="350" y="252" fill="rgba(255,255,255,0.5)" font-size="9.5" text-anchor="middle" font-family="Inter">EmailPlugin</text>
+        <text x="350" y="268" fill="rgba(255,255,255,0.5)" font-size="9.5" text-anchor="middle" font-family="Inter">CalendarPlugin</text>
+        <text x="350" y="284" fill="rgba(255,255,255,0.5)" font-size="9.5" text-anchor="middle" font-family="Inter">DatabasePlugin</text>
+        <text x="350" y="300" fill="rgba(255,255,255,0.5)" font-size="9.5" text-anchor="middle" font-family="Inter">WebSearchPlugin</text>
+        <text x="350" y="326" fill="rgba(245,158,11,0.4)" font-size="8.5" text-anchor="middle" font-family="Inter">[KernelFunction] attribute</text>
+        <!-- Memory box -->
+        <rect x="474" y="210" width="175" height="130" rx="8" fill="rgba(34,197,94,0.07)" stroke="rgba(34,197,94,0.25)" stroke-width="1"/>
+        <text x="562" y="232" fill="#22c55e" font-size="11" text-anchor="middle" font-family="Inter" font-weight="600">🗄️ Memory / Vectors</text>
+        <text x="562" y="252" fill="rgba(255,255,255,0.5)" font-size="9.5" text-anchor="middle" font-family="Inter">Azure AI Search</text>
+        <text x="562" y="268" fill="rgba(255,255,255,0.5)" font-size="9.5" text-anchor="middle" font-family="Inter">Qdrant (local/cloud)</text>
+        <text x="562" y="284" fill="rgba(255,255,255,0.5)" font-size="9.5" text-anchor="middle" font-family="Inter">Redis + vector</text>
+        <text x="562" y="300" fill="rgba(255,255,255,0.5)" font-size="9.5" text-anchor="middle" font-family="Inter">In-Memory (dev)</text>
+        <text x="562" y="326" fill="rgba(34,197,94,0.4)" font-size="8.5" text-anchor="middle" font-family="Inter">IVectorStore abstraction</text>
+        <!-- Arrow marker -->
+        <defs>
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="rgba(255,255,255,0.2)"/>
+          </marker>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="inline-resources">
+      <div class="ir-header">📺 Watch & Read — SK Kernel Architecture</div>
+      <div class="ir-links">
+        <a href="https://learn.microsoft.com/en-us/shows/lets-learn-dotnet/lets-learn-dotnet-semantic-kernel" target="_blank" class="ir-link ir-youtube">▶ Microsoft — Let's Learn .NET: Semantic Kernel (Official Series)</a>
+        <a href="https://www.youtube.com/watch?v=5JgQxNOpwS8" target="_blank" class="ir-link ir-youtube">▶ Nick Chapsas — Semantic Kernel: The .NET AI Framework You Need</a>
+        <a href="https://learn.microsoft.com/en-us/semantic-kernel/concepts/kernel" target="_blank" class="ir-link ir-official">📘 Microsoft Learn — Understanding the Kernel Object</a>
+        <a href="https://github.com/microsoft/semantic-kernel/tree/main/dotnet/notebooks" target="_blank" class="ir-link ir-official">📘 GitHub — SK .NET Interactive Notebooks (C# Examples)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.3 Chat History & Memory -->
+  <div class="mod-section">
+    <h2><span class="sec-num">2.3</span> Memory Types — Short vs Long Term</h2>
+    <div class="three-col">
+      <div class="info-card">
+        <div class="ic-icon">💬</div>
+        <div class="ic-title">Chat History (In-Context)</div>
+        <div class="ic-desc">The conversation so far, included in every API call. Lives in RAM. Lost when session ends. Limit: the context window.</div>
+        <div class="ic-verdict good">Use for: Conversation continuity</div>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">⚡</div>
+        <div class="ic-title">Semantic Cache</div>
+        <div class="ic-desc">Store LLM responses by embedding similarity. If a similar question was asked before, return cached answer. Saves cost + latency.</div>
+        <div class="ic-verdict better">Use for: High-volume repeated queries</div>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">🗄️</div>
+        <div class="ic-title">Vector Memory (Long-Term)</div>
+        <div class="ic-desc">Store facts, notes, documents as embeddings in a vector DB. AI can "remember" across sessions and retrieve relevant memories.</div>
+        <div class="ic-verdict best">Use for: Persistent user knowledge</div>
+      </div>
+    </div>
+
+    <div class="full-code-block" style="margin-top:24px">
+      <div class="code-header"><span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span><span class="code-filename">PersonalAssistant.cs — Chat History + Long-Term Memory</span></div>
+      <pre class="code-block"><code><span class="kw">public class</span> <span class="type">PersonalAssistantService</span>(<span class="type">Kernel</span> kernel, <span class="type">IVectorStore</span> vectorStore)
+{
+    <span class="kw">private readonly</span> <span class="type">ChatHistory</span> _history = <span class="kw">new</span>(<span class="str">"""
+        You are a helpful personal assistant.
+        You have access to the user's notes and memory.
+        Always check memory before answering questions about the user.
+        """</span>);
+
+    <span class="kw">public async</span> Task&lt;<span class="kw">string</span>&gt; ChatAsync(<span class="kw">string</span> userId, <span class="kw">string</span> message)
+    {
+        <span class="cm">// 1. Retrieve relevant long-term memories</span>
+        <span class="kw">var</span> memories = <span class="kw">await</span> SearchMemoriesAsync(userId, message, topK: <span class="num">3</span>);
+        <span class="kw">var</span> memoryContext = memories.Any()
+            ? $<span class="str">"Relevant memories:\n{string.Join("\n", memories)}"</span>
+            : <span class="kw">string</span>.Empty;
+
+        <span class="cm">// 2. Add to conversation with memory context</span>
+        _history.AddUserMessage(memoryContext + <span class="str">"\n\nUser: "</span> + message);
+
+        <span class="cm">// 3. Get AI response</span>
+        <span class="kw">var</span> chatSvc = kernel.GetRequiredService&lt;<span class="type">IChatCompletionService</span>&gt;();
+        <span class="kw">var</span> reply   = <span class="kw">await</span> chatSvc.GetChatMessageContentAsync(_history,
+            <span class="kw">new</span> <span class="type">OpenAIPromptExecutionSettings</span>
+            {
+                FunctionChoiceBehavior = <span class="type">FunctionChoiceBehavior</span>.Auto()
+            }, kernel);
+
+        _history.AddAssistantMessage(reply.Content!);
+
+        <span class="cm">// 4. Auto-save important info to long-term memory</span>
+        <span class="kw">await</span> ExtractAndSaveMemoryAsync(userId, message, reply.Content!);
+
+        <span class="kw">return</span> reply.Content!;
+    }
+
+    <span class="kw">private async</span> Task ExtractAndSaveMemoryAsync(
+        <span class="kw">string</span> userId, <span class="kw">string</span> msg, <span class="kw">string</span> reply)
+    {
+        <span class="cm">// Ask AI: "Is there a fact worth remembering here?"</span>
+        <span class="kw">var</span> fact = <span class="kw">await</span> kernel.InvokePromptAsync&lt;<span class="kw">string</span>&gt;($<span class="str">"""
+            Extract ONE important fact from this exchange to remember.
+            Return ONLY the fact as a single sentence, or "NONE".
+            User said: {msg}
+            Assistant said: {reply}
+            """</span>);
+
+        <span class="kw">if</span> (fact != <span class="str">"NONE"</span>)
+            <span class="kw">await</span> SaveMemoryAsync(userId, fact);
+    }
+}</code></pre>
+    </div>
+
+    <div class="inline-resources">
+      <div class="ir-header">📺 Watch & Read — SK Memory & Vector Stores</div>
+      <div class="ir-links">
+        <a href="https://learn.microsoft.com/en-us/shows/on-dotnet/on-dotnet-live-openai-assistants-orchestrated-with-microsoft-semantic-kernel-agents" target="_blank" class="ir-link ir-youtube">▶ On .NET Live — Memory & Assistants with Semantic Kernel</a>
+        <a href="https://learn.microsoft.com/en-us/shows/lets-learn-dotnet/lets-learn-dotnet-semantic-kernel" target="_blank" class="ir-link ir-youtube">▶ Microsoft — Let's Learn .NET: Semantic Kernel (Memory Episodes)</a>
+        <a href="https://learn.microsoft.com/en-us/semantic-kernel/concepts/vector-store-connectors/" target="_blank" class="ir-link ir-official">📘 Microsoft Learn — SK Vector Store Connectors (All Backends)</a>
+        <a href="https://devblogs.microsoft.com/semantic-kernel/introducing-semantic-memory/" target="_blank" class="ir-link ir-article">📄 Microsoft DevBlogs — Introducing Semantic Memory in SK</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.4 Planners -->
+  <div class="mod-section">
+    <h2><span class="sec-num">2.4</span> Auto Function Calling — The Magic</h2>
+    <p>When you enable <code>FunctionChoiceBehavior.Auto()</code>, SK lets the LLM decide which plugins to call, in what order, with what arguments. You write the tools — AI decides the workflow.</p>
+    <div class="auto-calling-flow">
+      <div class="acf-step user-step">User: "What meetings do I have today and send reminders to all attendees"</div>
+      <div class="acf-arrow">↓ SK sends to LLM with plugin signatures</div>
+      <div class="acf-llm">
+        <div class="acf-llm-label">🧠 LLM Plans:</div>
+        <div class="acf-llm-calls">
+          <div class="acf-call">① Call <code>CalendarPlugin.GetTodaysMeetings()</code></div>
+          <div class="acf-call">② For each meeting: Call <code>EmailPlugin.SendEmail(to, subject, body)</code></div>
+          <div class="acf-call">③ Return summary of what was done</div>
+        </div>
+      </div>
+      <div class="acf-arrow">↓ SK executes each call, feeds results back to LLM</div>
+      <div class="acf-step result-step">AI: "Done! Sent reminders for 3 meetings: Standup (9am), Architecture Review (2pm), Sprint Retro (4pm)"</div>
+    </div>
+
+    <div class="inline-resources">
+      <div class="ir-header">📺 Watch & Read — SK Plugins & Function Calling</div>
+      <div class="ir-links">
+        <a href="https://learn.microsoft.com/en-us/shows/on-dotnet/on-dotnet-live-openai-assistants-orchestrated-with-microsoft-semantic-kernel-agents" target="_blank" class="ir-link ir-youtube">▶ On .NET Live — OpenAI Assistants with SK Agents (Live Coding)</a>
+        <a href="https://medium.com/@aschultzme/building-ai-powered-net-applications-with-semantic-kernel-0cacd0c43877" target="_blank" class="ir-link ir-article">📄 Medium — Building AI-Powered .NET Apps with Semantic Kernel</a>
+        <a href="https://learn.microsoft.com/en-us/shows/dotnet-conf-focus-on-ai-2024/better-together-dotnet-aspire-and-semantic-kernel" target="_blank" class="ir-link ir-youtube">▶ dotNET Conf 2024 — .NET Aspire + Semantic Kernel</a>
+        <a href="https://github.com/microsoft/semantic-kernel/discussions" target="_blank" class="ir-link ir-reddit">💬 SK GitHub Discussions — Community Q&A</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.5 Project -->
+  <div class="mod-section project-section">
+    <h2><span class="sec-num">2.5</span> 🔨 Month 2 Project: Personal AI Assistant</h2>
+    <div class="project-breakdown">
+      <div class="pb-phase">
+        <div class="pbp-week">Week 1–2</div>
+        <div class="pbp-title">SK Setup + Plugins</div>
+        <div class="pbp-tasks">
+          <div class="pbp-task">✓ SK + Azure OpenAI in ASP.NET Core</div>
+          <div class="pbp-task">✓ EmailPlugin (read + send)</div>
+          <div class="pbp-task">✓ CalendarPlugin (Google/Outlook API)</div>
+          <div class="pbp-task">✓ FilePlugin (read/write local files)</div>
+        </div>
+      </div>
+      <div class="pb-arrow">→</div>
+      <div class="pb-phase">
+        <div class="pbp-week">Week 3</div>
+        <div class="pbp-title">Memory System</div>
+        <div class="pbp-tasks">
+          <div class="pbp-task">✓ Qdrant vector store (Docker)</div>
+          <div class="pbp-task">✓ Save important facts to memory</div>
+          <div class="pbp-task">✓ Retrieve context before each reply</div>
+          <div class="pbp-task">✓ Chat history sliding window</div>
+        </div>
+      </div>
+      <div class="pb-arrow">→</div>
+      <div class="pb-phase">
+        <div class="pbp-week">Week 4</div>
+        <div class="pbp-title">UI + Deploy</div>
+        <div class="pbp-tasks">
+          <div class="pbp-task">✓ Blazor or React chat UI</div>
+          <div class="pbp-task">✓ Real-time streaming responses</div>
+          <div class="pbp-task">✓ Docker Compose (app + Qdrant)</div>
+          <div class="pbp-task">✓ Deploy to Azure Container Apps</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="inline-resources">
+      <div class="ir-header">📺 Watch & Read — Build a Personal AI Assistant</div>
+      <div class="ir-links">
+        <a href="https://learn.microsoft.com/en-us/shows/lets-learn-dotnet/lets-learn-dotnet-semantic-kernel" target="_blank" class="ir-link ir-youtube">▶ Microsoft — Let's Learn .NET: Semantic Kernel (Full Series)</a>
+        <a href="https://learn.microsoft.com/en-us/shows/dotnet-conf-focus-on-ai-2024/better-together-dotnet-aspire-and-semantic-kernel" target="_blank" class="ir-link ir-youtube">▶ dotNET Conf 2024 — .NET Aspire + Semantic Kernel in Production</a>
+        <a href="https://devblogs.microsoft.com/semantic-kernel/how-to-get-started-using-semantic-kernel-net/" target="_blank" class="ir-link ir-article">📄 Microsoft DevBlogs — Getting Started: Build Your First SK App</a>
+        <a href="https://github.com/Azure-Samples/openai-dotnet-samples" target="_blank" class="ir-link ir-official">📘 GitHub — Azure OpenAI .NET Samples (Production Reference)</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="mod-nav-footer">
+    <button class="btn-ghost" onclick="switchPhase('p1')">← Month 1</button>
+    <button class="btn-primary" onclick="switchPhase('p3')">Month 3: RAG →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PHASE 3 — RAG SYSTEMS
+═══════════════════════════════════════════════════════════════ -->
+<div class="mod-page" id="phase-p3">
+  <div class="mod-header" style="background:linear-gradient(135deg,rgba(168,85,247,0.06),rgba(0,212,255,0.03))">
+    <div class="mod-badge" style="color:var(--purple);background:rgba(168,85,247,0.1);border-color:rgba(168,85,247,0.3)">Month 3 — Core Skill</div>
+    <h1>RAG — <span class="gradient-text">Make AI Know Your Data</span></h1>
+    <p class="mod-intro">Retrieval Augmented Generation is the most in-demand enterprise AI pattern. Every company with documents needs this.</p>
+    <div class="phase-meta">
+      <div class="pm-item"><span class="pm-icon">⏱️</span><span>10–12 hrs/week</span></div>
+      <div class="pm-item"><span class="pm-icon">🔨</span><span>Build: Company Knowledge Base Chatbot</span></div>
+      <div class="pm-item"><span class="pm-icon">🎯</span><span>Outcome: Ship production RAG in any stack</span></div>
+    </div>
+  </div>
+
+  <!-- 3.1 Vector Databases Compared -->
+  <div class="mod-section">
+    <h2><span class="sec-num">3.1</span> Vector Databases — Pick the Right One</h2>
+    <div class="vdb-comparison">
+      <div class="vdb-card" style="--ac:var(--cyan)">
+        <div class="vdb-icon">🔍</div>
+        <div class="vdb-name">Azure AI Search</div>
+        <div class="vdb-tag enterprise">Enterprise Pick</div>
+        <div class="vdb-features">
+          <div class="vf">✓ Hybrid search out of the box</div>
+          <div class="vf">✓ SK native integration</div>
+          <div class="vf">✓ Managed — no infra</div>
+          <div class="vf">✓ RBAC + VNet support</div>
+          <div class="vf">✓ Scales to billions of docs</div>
+        </div>
+        <div class="vdb-when">Best for: Enterprise apps, Azure-first teams</div>
+        <div class="vdb-cost">💰 ~$250/mo for 1M docs</div>
+      </div>
+      <div class="vdb-card" style="--ac:var(--purple)">
+        <div class="vdb-icon">⚡</div>
+        <div class="vdb-name">Qdrant</div>
+        <div class="vdb-tag dev">Dev Favorite</div>
+        <div class="vdb-features">
+          <div class="vf">✓ Open source (self-host or cloud)</div>
+          <div class="vf">✓ Extremely fast</div>
+          <div class="vf">✓ Docker: one command</div>
+          <div class="vf">✓ SK integration built-in</div>
+          <div class="vf">✓ Rich filtering support</div>
+        </div>
+        <div class="vdb-when">Best for: Startups, self-hosted, dev/test</div>
+        <div class="vdb-cost">💰 Free self-hosted / $25+ cloud</div>
+      </div>
+      <div class="vdb-card" style="--ac:var(--green)">
+        <div class="vdb-icon">🌲</div>
+        <div class="vdb-name">Pinecone</div>
+        <div class="vdb-tag managed">Fully Managed</div>
+        <div class="vdb-features">
+          <div class="vf">✓ Zero infra management</div>
+          <div class="vf">✓ Namespace isolation</div>
+          <div class="vf">✓ Good free tier</div>
+          <div class="vf">✓ Simple SDK</div>
+          <div class="vf">△ No hybrid search</div>
+        </div>
+        <div class="vdb-when">Best for: Quick prototypes, pure vector</div>
+        <div class="vdb-cost">💰 Free tier / $70+ pro</div>
+      </div>
+      <div class="vdb-card" style="--ac:var(--gold)">
+        <div class="vdb-icon">🐘</div>
+        <div class="vdb-name">PostgreSQL + pgvector</div>
+        <div class="vdb-tag existing">Reuse Existing DB</div>
+        <div class="vdb-features">
+          <div class="vf">✓ Already have PostgreSQL?</div>
+          <div class="vf">✓ SQL + vector in one DB</div>
+          <div class="vf">✓ EF Core integration</div>
+          <div class="vf">△ Slower than dedicated VDBs</div>
+          <div class="vf">△ Manual index tuning</div>
+        </div>
+        <div class="vdb-when">Best for: Existing PG apps, &lt;1M docs</div>
+        <div class="vdb-cost">💰 $0 extra if already on PG</div>
+      </div>
+    </div>
+
+    <div class="inline-resources">
+      <div class="ir-header">📺 Watch & Read — Vector Databases</div>
+      <div class="ir-links">
+        <a href="https://learn.microsoft.com/en-us/semantic-kernel/concepts/vector-store-connectors/out-of-the-box-connectors/qdrant-connector" target="_blank" class="ir-link ir-official">📘 Microsoft — SK Qdrant Vector Store Connector Docs</a>
+        <a href="https://learn.microsoft.com/en-us/azure/search/vector-search-overview" target="_blank" class="ir-link ir-official">📘 Microsoft — Azure AI Search Vector Search Overview</a>
+        <a href="https://mehmetozkaya.medium.com/exploring-vector-databases-pinecone-chroma-weaviate-qdrant-milvus-pgvector-and-redis-f0618fe9e92d" target="_blank" class="ir-link ir-article">📄 Medium — Comparing 7 Vector Databases (Comprehensive)</a>
+        <a href="https://www.youtube.com/watch?v=dN0lsF2cvm4" target="_blank" class="ir-link ir-youtube">▶ Pinecone — Vector Databases Explained (56 min Tutorial)</a>
+        <a href="https://forloop.co.uk/blog/using-qdrant-for-embeddings-search-with-csharp" target="_blank" class="ir-link ir-article">📄 ForLoop — Using Qdrant with C# (Complete Code Tutorial)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.2 Chunking Deep Dive -->
+  <div class="mod-section">
+    <h2><span class="sec-num">3.2</span> Chunking — The Most Critical Decision</h2>
+    <p>Bad chunking = bad retrieval = bad answers. This is where most RAG implementations fail.</p>
+    <div class="chunking-diagram">
+      <div class="cd-doc">
+        <div class="cd-doc-title">📄 Original Document (3000 words)</div>
+        <div class="cd-doc-text">
+          "Our company was founded in 2010... [Para 1: History] ... The product has three tiers... [Para 2: Pricing] ... Support is 24/7... [Para 3: Support] ... Refunds within 30 days... [Para 4: Policy] ..."
+        </div>
+      </div>
+      <div class="cd-strategies">
+        <div class="cd-strategy">
+          <div class="cds-name">Strategy 1: Fixed Size (512 tokens)</div>
+          <div class="cds-chunks">
+            <div class="cds-chunk" style="background:rgba(0,212,255,0.1);border-color:rgba(0,212,255,0.3)">Chunk 1<br/><small>Words 1–384<br/>(cuts mid-sentence ❌)</small></div>
+            <div class="cds-chunk" style="background:rgba(0,212,255,0.1);border-color:rgba(0,212,255,0.3)">Chunk 2<br/><small>Words 385–768<br/>(overlap: 50 tokens)</small></div>
+            <div class="cds-chunk" style="background:rgba(0,212,255,0.1);border-color:rgba(0,212,255,0.3)">Chunk 3<br/><small>Words 769–1152</small></div>
+          </div>
+          <div class="cds-verdict ok">✓ Simple. Start here.</div>
+        </div>
+        <div class="cd-strategy">
+          <div class="cds-name">Strategy 2: Semantic (paragraph boundaries)</div>
+          <div class="cds-chunks">
+            <div class="cds-chunk" style="background:rgba(168,85,247,0.1);border-color:rgba(168,85,247,0.3)">Para 1<br/><small>Company History<br/>~200 tokens ✓</small></div>
+            <div class="cds-chunk" style="background:rgba(168,85,247,0.1);border-color:rgba(168,85,247,0.3)">Para 2<br/><small>Product Pricing<br/>~350 tokens ✓</small></div>
+            <div class="cds-chunk" style="background:rgba(168,85,247,0.1);border-color:rgba(168,85,247,0.3)">Para 3+4<br/><small>Support &amp; Policy<br/>~500 tokens ✓</small></div>
+          </div>
+          <div class="cds-verdict better">✓✓ Better. Preserves context.</div>
+        </div>
+        <div class="cd-strategy">
+          <div class="cds-name">Strategy 3: Hierarchical (small + large)</div>
+          <div class="cds-chunks">
+            <div class="cds-chunk" style="background:rgba(34,197,94,0.1);border-color:rgba(34,197,94,0.3)">
+              <small>Parent: Full Section<br/>"Pricing section: 3 tiers..."</small>
+              <div style="display:flex;gap:4px;margin-top:6px">
+                <div style="background:rgba(34,197,94,0.2);border-radius:4px;padding:4px 6px;font-size:10px">Tier 1 details</div>
+                <div style="background:rgba(34,197,94,0.2);border-radius:4px;padding:4px 6px;font-size:10px">Tier 2 details</div>
+                <div style="background:rgba(34,197,94,0.2);border-radius:4px;padding:4px 6px;font-size:10px">Tier 3 details</div>
+              </div>
+            </div>
+          </div>
+          <div class="cds-verdict best">✓✓✓ Best. Search small, send large.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="inline-resources">
+      <div class="ir-header">📺 Watch & Read — Chunking Strategies for RAG</div>
+      <div class="ir-links">
+        <a href="https://www.youtube.com/watch?v=8OJC21T2SL4" target="_blank" class="ir-link ir-youtube">▶ Pinecone — RAG Chunking Strategies Explained (Visual Deep Dive)</a>
+        <a href="https://learn.microsoft.com/en-us/shows/dotnet-conf-focus-on-ai-2024/rag-on-your-data-with-dotnet-ai-and-azure-sql" target="_blank" class="ir-link ir-youtube">▶ dotNET Conf 2024 — RAG on Your Data with .NET (incl. Chunking)</a>
+        <a href="https://devblogs.microsoft.com/dotnet/demystifying-retrieval-augmented-generation-with-dotnet/" target="_blank" class="ir-link ir-official">📘 .NET Blog — Demystifying RAG: Chunking & Ingestion Strategies</a>
+        <a href="https://dev.to/syamaner/a-simple-approach-for-ingesting-documents-using-net-for-a-simple-retrieval-augmented-generation-47e1" target="_blank" class="ir-link ir-article">📄 DEV.to — Document Ingestion & Chunking in .NET</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.3 Embedding Models -->
+  <div class="mod-section">
+    <h2><span class="sec-num">3.3</span> Embedding Models — Which to Use</h2>
+    <div class="embed-comparison">
+      <div class="ec-row ec-header">
+        <div>Model</div><div>Dims</div><div>Speed</div><div>Quality</div><div>Cost</div><div>Best For</div>
+      </div>
+      <div class="ec-row">
+        <div><strong style="color:var(--cyan)">text-embedding-3-large</strong></div>
+        <div>3072</div>
+        <div>⭐⭐⭐</div>
+        <div>⭐⭐⭐⭐⭐</div>
+        <div>$0.13/1M</div>
+        <div>Production RAG</div>
+      </div>
+      <div class="ec-row">
+        <div><strong style="color:var(--green)">text-embedding-3-small</strong></div>
+        <div>1536</div>
+        <div>⭐⭐⭐⭐</div>
+        <div>⭐⭐⭐⭐</div>
+        <div>$0.02/1M</div>
+        <div>High volume, cost-sensitive</div>
+      </div>
+      <div class="ec-row">
+        <div><strong style="color:var(--purple)">e5-large-v2 (local)</strong></div>
+        <div>1024</div>
+        <div>⭐⭐⭐⭐⭐</div>
+        <div>⭐⭐⭐⭐</div>
+        <div>$0 (GPU needed)</div>
+        <div>Private data, no API</div>
+      </div>
+      <div class="ec-row">
+        <div><strong style="color:var(--gold)">nomic-embed-text (Ollama)</strong></div>
+        <div>768</div>
+        <div>⭐⭐⭐⭐</div>
+        <div>⭐⭐⭐</div>
+        <div>$0 (CPU ok)</div>
+        <div>Local dev, offline apps</div>
+      </div>
+    </div>
+    <div class="info-box" style="margin-top:16px">
+      <div class="ib-icon">⚠️</div>
+      <div><strong>Critical Rule:</strong> You MUST use the same embedding model for ingestion AND retrieval. Mix them and similarity scores become meaningless. Never switch models after ingesting data without re-embedding everything.</div>
+    </div>
+
+    <div class="inline-resources">
+      <div class="ir-header">📺 Watch & Read — Embedding Models</div>
+      <div class="ir-links">
+        <a href="https://www.youtube.com/watch?v=eMlx5fFNoYc" target="_blank" class="ir-link ir-youtube">▶ 3Blue1Brown — Attention in Transformers (How Embeddings Work)</a>
+        <a href="https://www.youtube.com/watch?v=dN0lsF2cvm4" target="_blank" class="ir-link ir-youtube">▶ Pinecone — Vector Databases & Embeddings Explained (56 min)</a>
+        <a href="https://jalammar.github.io/illustrated-word2vec/" target="_blank" class="ir-link ir-article">📄 Jay Alammar — The Illustrated Word2Vec (Embedding Intuition)</a>
+        <a href="https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/models" target="_blank" class="ir-link ir-official">📘 Microsoft — Azure OpenAI Embedding Models Reference</a>
+        <a href="https://platform.openai.com/docs/guides/embeddings" target="_blank" class="ir-link ir-official">📘 OpenAI — Embeddings Guide (text-embedding-3-large)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.4 Advanced: HyDE, MMR -->
+  <div class="mod-section">
+    <h2><span class="sec-num">3.4</span> Advanced Retrieval Techniques</h2>
+    <div class="three-col">
+      <div class="info-card">
+        <div class="ic-icon">🔮</div>
+        <div class="ic-title">HyDE (Hypothetical Document)</div>
+        <div class="ic-desc">Generate a hypothetical answer first, embed THAT, then search. The answer-shaped embedding finds better matches than the question-shaped one.</div>
+        <div class="ic-verdict best">+15–25% retrieval quality</div>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">🌈</div>
+        <div class="ic-title">MMR (Max Marginal Relevance)</div>
+        <div class="ic-desc">Retrieve N chunks but select the K most diverse ones. Prevents sending 5 nearly-identical chunks that waste context.</div>
+        <div class="ic-verdict better">Better context diversity</div>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">🔄</div>
+        <div class="ic-title">Query Rewriting</div>
+        <div class="ic-desc">Ask the LLM to rewrite the user's question into 3 different phrasings. Run all 3 searches, deduplicate results. Catches more relevant chunks.</div>
+        <div class="ic-verdict better">Handles ambiguous queries</div>
+      </div>
+    </div>
+
+    <div class="inline-resources">
+      <div class="ir-header">📺 Watch & Read — RAG Implementation</div>
+      <div class="ir-links">
+        <a href="https://devblogs.microsoft.com/dotnet/demystifying-retrieval-augmented-generation-with-dotnet/" target="_blank" class="ir-link ir-official">📘 .NET Blog — Demystifying RAG with .NET (Official Microsoft)</a>
+        <a href="https://learn.microsoft.com/en-us/azure/app-service/tutorial-ai-openai-search-dotnet" target="_blank" class="ir-link ir-official">📘 Microsoft — RAG App with Azure OpenAI & AI Search Tutorial</a>
+        <a href="https://learn.microsoft.com/en-us/shows/dotnet-conf-focus-on-ai-2024/rag-on-your-data-with-dotnet-ai-and-azure-sql" target="_blank" class="ir-link ir-youtube">▶ dotNET Conf 2024 — RAG on Your Data with .NET & Azure SQL</a>
+        <a href="https://medium.com/asp-dotnet/how-to-implement-retrieval-augmented-generation-rag-in-net-using-openai-api-1f3f1f41e128" target="_blank" class="ir-link ir-article">📄 Medium — How to Implement RAG in .NET (Full Code)</a>
+        <a href="https://www.reddit.com/r/LearnRAG/" target="_blank" class="ir-link ir-reddit">🔴 Reddit r/LearnRAG — Community & Learning Resources</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.5 Project -->
+  <div class="mod-section project-section">
+    <h2><span class="sec-num">3.5</span> 🔨 Month 3 Project: Company KB Chatbot</h2>
+    <div class="project-breakdown">
+      <div class="pb-phase">
+        <div class="pbp-week">Week 1</div>
+        <div class="pbp-title">Ingestion Pipeline</div>
+        <div class="pbp-tasks">
+          <div class="pbp-task">✓ PDF + Word doc parsing</div>
+          <div class="pbp-task">✓ Semantic chunking</div>
+          <div class="pbp-task">✓ Azure AI Search setup</div>
+          <div class="pbp-task">✓ Batch embedding + upsert</div>
+        </div>
+      </div>
+      <div class="pb-arrow">→</div>
+      <div class="pb-phase">
+        <div class="pbp-week">Week 2–3</div>
+        <div class="pbp-title">Retrieval + Generation</div>
+        <div class="pbp-tasks">
+          <div class="pbp-task">✓ Hybrid search (vector + BM25)</div>
+          <div class="pbp-task">✓ Source citations in answers</div>
+          <div class="pbp-task">✓ "I don't know" fallback</div>
+          <div class="pbp-task">✓ Streaming ASP.NET endpoint</div>
+        </div>
+      </div>
+      <div class="pb-arrow">→</div>
+      <div class="pb-phase">
+        <div class="pbp-week">Week 4</div>
+        <div class="pbp-title">Production Polish</div>
+        <div class="pbp-tasks">
+          <div class="pbp-task">✓ Admin UI to upload docs</div>
+          <div class="pbp-task">✓ User feedback (👍👎)</div>
+          <div class="pbp-task">✓ Answer quality logging</div>
+          <div class="pbp-task">✓ Deploy to Azure</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="inline-resources">
+      <div class="ir-header">📺 Watch & Read — Build a RAG Chatbot</div>
+      <div class="ir-links">
+        <a href="https://learn.microsoft.com/en-us/shows/dotnet-conf-focus-on-ai-2024/rag-on-your-data-with-dotnet-ai-and-azure-sql" target="_blank" class="ir-link ir-youtube">▶ dotNET Conf 2024 — RAG on Your Data with .NET & Azure SQL</a>
+        <a href="https://learn.microsoft.com/en-us/shows/generative-ai-with-dotnet-for-beginners/" target="_blank" class="ir-link ir-youtube">▶ Microsoft — Generative AI for .NET Beginners (RAG Chatbot Episodes)</a>
+        <a href="https://dev.to/syamaner/a-simple-approach-for-ingesting-documents-using-net-for-a-simple-retrieval-augmented-generation-47e1" target="_blank" class="ir-link ir-article">📄 DEV.to — Document Ingestion for RAG in .NET</a>
+        <a href="https://dometrain.com/course/lets-build-it-ai-chatbot-with-rag-in-dotnet-using-your-data/" target="_blank" class="ir-link ir-article">🎓 Dometrain — Build RAG Chatbot in .NET with Pinecone (Course)</a>
+        <a href="https://github.com/qdrant/qdrant-dotnet" target="_blank" class="ir-link ir-official">📘 GitHub — Qdrant .NET SDK (Official)</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="mod-nav-footer">
+    <button class="btn-ghost" onclick="switchPhase('p2')">← Month 2</button>
+    <button class="btn-primary" onclick="switchPhase('p4')">Month 4: AI Agents →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PHASE 4 — AI AGENTS
+═══════════════════════════════════════════════════════════════ -->
+<div class="mod-page" id="phase-p4">
+  <div class="mod-header" style="background:linear-gradient(135deg,rgba(245,158,11,0.06),rgba(239,68,68,0.03))">
+    <div class="mod-badge" style="color:var(--gold);background:rgba(245,158,11,0.1);border-color:rgba(245,158,11,0.3)">Month 4 — Advanced</div>
+    <h1>AI Agents — <span class="gradient-text">Systems That Think &amp; Act</span></h1>
+    <p class="mod-intro">Agents don't just answer — they plan, act, observe, and repeat. This is the most powerful and most misunderstood part of AI development.</p>
+    <div class="phase-meta">
+      <div class="pm-item"><span class="pm-icon">⏱️</span><span>12–15 hrs/week</span></div>
+      <div class="pm-item"><span class="pm-icon">🔨</span><span>Build: Multi-Agent Research System</span></div>
+      <div class="pm-item"><span class="pm-icon">🎯</span><span>Outcome: Design + ship agentic workflows</span></div>
+    </div>
+  </div>
+
+  <!-- 4.1 Agent vs LLM Call -->
+  <div class="mod-section">
+    <h2><span class="sec-num">4.1</span> Agent Anatomy — What Makes it an Agent</h2>
+    <div class="agent-anatomy-diagram">
+      <div class="aad-center">
+        <div class="aad-brain">🤖 Agent</div>
+      </div>
+      <div class="aad-components">
+        <div class="aad-comp" style="--ac:var(--cyan)">
+          <div class="aad-icon">🧠</div>
+          <div class="aad-label">LLM Brain</div>
+          <div class="aad-desc">The reasoning engine. Decides what to do next. Uses ReAct, CoT, or Plan-and-Execute patterns.</div>
+        </div>
+        <div class="aad-comp" style="--ac:var(--purple)">
+          <div class="aad-icon">🧩</div>
+          <div class="aad-label">Tools</div>
+          <div class="aad-desc">Functions the agent can call. WebSearch, WriteFile, ExecuteCode, CallAPI, ReadDB. Any C# method.</div>
+        </div>
+        <div class="aad-comp" style="--ac:var(--green)">
+          <div class="aad-icon">🗄️</div>
+          <div class="aad-label">Memory</div>
+          <div class="aad-desc">Short: in-context history. Long: vector store. Scratch: temp variables between steps.</div>
+        </div>
+        <div class="aad-comp" style="--ac:var(--gold)">
+          <div class="aad-icon">🎯</div>
+          <div class="aad-label">Goal</div>
+          <div class="aad-desc">The task to complete. Agent loops until goal is met or max steps reached. Always set max_iterations.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="inline-resources">
+      <div class="ir-header">📺 Watch & Read — AI Agent Patterns</div>
+      <div class="ir-links">
+        <a href="https://microsoft.github.io/ai-agents-for-beginners/" target="_blank" class="ir-link ir-official">📘 Microsoft — AI Agents for Beginners (12 Free Lessons + C# Code)</a>
+        <a href="https://developer.microsoft.com/en-us/reactor/series/s-1506/" target="_blank" class="ir-link ir-youtube">▶ Microsoft Reactor — AI Agents Hack C# Track (20+ Sessions)</a>
+        <a href="https://dzone.com/articles/agentic-ai-in-dotnet" target="_blank" class="ir-link ir-article">📄 DZone — Building AI Agents With .NET: Practical Guide</a>
+        <a href="https://learn.microsoft.com/en-us/agent-framework/get-started/your-first-agent" target="_blank" class="ir-link ir-official">📘 Microsoft — Your First AI Agent (Official Quickstart)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4.2 Agent Patterns -->
+  <div class="mod-section">
+    <h2><span class="sec-num">4.2</span> Three Agent Patterns You Must Know</h2>
+    <div class="agent-patterns-grid">
+      <div class="apg-card" style="--ac:var(--cyan)">
+        <div class="apg-name">ReAct</div>
+        <div class="apg-subtitle">Reason + Act</div>
+        <div class="apg-flow">
+          <div class="apgf-step">💭 Think: "I need to look this up"</div>
+          <div class="apgf-arrow">↓</div>
+          <div class="apgf-step">⚡ Act: WebSearch("query")</div>
+          <div class="apgf-arrow">↓</div>
+          <div class="apgf-step">👁️ Observe: [results]</div>
+          <div class="apgf-arrow">↓ repeat...</div>
+          <div class="apgf-step done-step">✅ Answer</div>
+        </div>
+        <div class="apg-use">Best for: Research, data gathering, exploration tasks</div>
+      </div>
+      <div class="apg-card" style="--ac:var(--purple)">
+        <div class="apg-name">Plan &amp; Execute</div>
+        <div class="apg-subtitle">Plan all steps first</div>
+        <div class="apg-flow">
+          <div class="apgf-step">📋 Plan: [step1, step2, step3, step4]</div>
+          <div class="apgf-arrow">↓</div>
+          <div class="apgf-step">⚡ Execute step 1</div>
+          <div class="apgf-arrow">↓</div>
+          <div class="apgf-step">⚡ Execute step 2</div>
+          <div class="apgf-arrow">↓</div>
+          <div class="apgf-step">⚡ Execute step 3...</div>
+          <div class="apgf-arrow">↓</div>
+          <div class="apgf-step done-step">✅ Synthesize &amp; return</div>
+        </div>
+        <div class="apg-use">Best for: Report generation, multi-step workflows</div>
+      </div>
+      <div class="apg-card" style="--ac:var(--gold)">
+        <div class="apg-name">Multi-Agent</div>
+        <div class="apg-subtitle">Specialists collaborate</div>
+        <div class="apg-flow">
+          <div class="apgf-step orchestrator-step">🎯 Orchestrator</div>
+          <div class="apgf-arrow">↓ assigns tasks</div>
+          <div style="display:flex;gap:8px">
+            <div class="apgf-step" style="flex:1">🔍 Researcher</div>
+            <div class="apgf-step" style="flex:1">✍️ Writer</div>
+          </div>
+          <div class="apgf-arrow">↓ results</div>
+          <div class="apgf-step">🔍 Critic reviews</div>
+          <div class="apgf-arrow">↓</div>
+          <div class="apgf-step done-step">✅ Final output</div>
+        </div>
+        <div class="apg-use">Best for: Complex creative/analytical tasks</div>
+      </div>
+    </div>
+
+    <div class="inline-resources">
+      <div class="ir-header">📺 Watch & Read — ReAct, Plan & Execute, Multi-Agent</div>
+      <div class="ir-links">
+        <a href="https://microsoft.github.io/ai-agents-for-beginners/" target="_blank" class="ir-link ir-youtube">▶ Microsoft — AI Agents for Beginners: All Patterns (Free Course)</a>
+        <a href="https://developer.microsoft.com/en-us/reactor/series/s-1506/" target="_blank" class="ir-link ir-youtube">▶ Microsoft Reactor — AI Agents Hack C# Track (ReAct & Multi-Agent)</a>
+        <a href="https://learn.microsoft.com/en-us/semantic-kernel/frameworks/agent/agent-architecture" target="_blank" class="ir-link ir-official">📘 Microsoft — SK Agent Architecture: Patterns & Orchestration</a>
+        <a href="https://dzone.com/articles/agentic-ai-in-dotnet" target="_blank" class="ir-link ir-article">📄 DZone — Agentic AI in .NET: ReAct & Planning Patterns</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4.3 Tool Design -->
+  <div class="mod-section">
+    <h2><span class="sec-num">4.3</span> Tool Design — The Critical Skill</h2>
+    <p>The quality of your agent depends 80% on how well you design your tools. Bad tool descriptions = agent choosing the wrong tool = failure.</p>
+    <div class="two-col">
+      <div>
+        <div class="tool-rules">
+          <div class="tr-item">
+            <div class="tr-num">01</div>
+            <div><strong>Names must be self-explanatory</strong><br/><code>SearchWeb</code> not <code>DoSearch</code></div>
+          </div>
+          <div class="tr-item">
+            <div class="tr-num">02</div>
+            <div><strong>Descriptions must say WHEN to use it</strong><br/>"Use this to find current events after 2024, NOT for historical facts"</div>
+          </div>
+          <div class="tr-item">
+            <div class="tr-num">03</div>
+            <div><strong>Parameters must be explicit</strong><br/>Describe units, formats, constraints for every parameter</div>
+          </div>
+          <div class="tr-item">
+            <div class="tr-num">04</div>
+            <div><strong>Return useful context</strong><br/>Return enough for the agent to reason about the result</div>
+          </div>
+          <div class="tr-item">
+            <div class="tr-num">05</div>
+            <div><strong>Always handle errors gracefully</strong><br/>Return descriptive error strings — don't throw exceptions</div>
+          </div>
+        </div>
+      </div>
+      <div class="full-code-block">
+        <div class="code-header"><span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span><span class="code-filename">GoodToolDesign.cs</span></div>
+        <pre class="code-block"><code><span class="kw">public class</span> <span class="type">WebSearchPlugin</span>
+{
+    [<span class="type">KernelFunction</span>]
+    [<span class="type">Description</span>(<span class="str">"""
+        Search the web for current information.
+        Use this when you need facts that may have changed
+        after your training cutoff, or to find specific URLs,
+        prices, news, or real-time data.
+        Do NOT use for general knowledge questions.
+        """</span>)]
+    <span class="kw">public async</span> Task&lt;<span class="kw">string</span>&gt; SearchAsync(
+        [<span class="type">Description</span>(<span class="str">"The search query. Be specific. Include year if time-sensitive."</span>)]
+        <span class="kw">string</span> query,
+
+        [<span class="type">Description</span>(<span class="str">"Number of results to return. Default 5. Max 10."</span>)]
+        <span class="kw">int</span> maxResults = <span class="num">5</span>)
+    {
+        <span class="kw">try</span>
+        {
+            <span class="kw">var</span> results = <span class="kw">await</span> _searchService.SearchAsync(query, maxResults);
+            <span class="cm">// Return rich context — not just a list</span>
+            <span class="kw">return</span> <span class="type">JsonSerializer</span>.Serialize(<span class="kw">new</span> {
+                query,
+                results = results.Select(r => <span class="kw">new</span> {
+                    r.Title, r.Url, r.Snippet,
+                    r.PublishedDate
+                })
+            });
+        }
+        <span class="kw">catch</span> (<span class="type">Exception</span> ex)
+        {
+            <span class="cm">// Return error as string — don't crash the agent</span>
+            <span class="kw">return</span> $<span class="str">"Search failed: {ex.Message}. Try a different query."</span>;
+        }
+    }
+}</code></pre>
+      </div>
+    </div>
+
+    <div class="inline-resources">
+      <div class="ir-header">📺 Watch & Read — Tool & Function Design for Agents</div>
+      <div class="ir-links">
+        <a href="https://learn.microsoft.com/en-us/shows/on-dotnet/on-dotnet-live-openai-assistants-orchestrated-with-microsoft-semantic-kernel-agents" target="_blank" class="ir-link ir-youtube">▶ On .NET Live — Function Calling & Tools with SK Agents</a>
+        <a href="https://www.youtube.com/watch?v=5JgQxNOpwS8" target="_blank" class="ir-link ir-youtube">▶ Nick Chapsas — Building Plugins & Tools with Semantic Kernel</a>
+        <a href="https://learn.microsoft.com/en-us/semantic-kernel/concepts/plugins/" target="_blank" class="ir-link ir-official">📘 Microsoft Learn — SK Plugins: Building Tools for Agents</a>
+        <a href="https://platform.openai.com/docs/guides/function-calling" target="_blank" class="ir-link ir-official">📘 OpenAI — Function Calling Guide (Tool Design Principles)</a>
+        <a href="https://dev.to/sebastiandevelops/building-production-ready-ai-agents-with-semantic-kernel-and-clean-net-architecture-4oeg" target="_blank" class="ir-link ir-article">📄 DEV.to — Production Tool Design: Clean Architecture for Agents</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4.4 Project -->
+  <div class="mod-section project-section">
+    <h2><span class="sec-num">4.4</span> 🔨 Month 4 Project: Multi-Agent Research System</h2>
+    <div class="project-breakdown">
+      <div class="pb-phase">
+        <div class="pbp-week">Week 1–2</div>
+        <div class="pbp-title">Single Agent + Tools</div>
+        <div class="pbp-tasks">
+          <div class="pbp-task">✓ WebSearchPlugin (Bing/Serper API)</div>
+          <div class="pbp-task">✓ BrowserPlugin (fetch page content)</div>
+          <div class="pbp-task">✓ FilePlugin (save markdown)</div>
+          <div class="pbp-task">✓ ReAct agent loop with SK</div>
+        </div>
+      </div>
+      <div class="pb-arrow">→</div>
+      <div class="pb-phase">
+        <div class="pbp-week">Week 3</div>
+        <div class="pbp-title">Multi-Agent Setup</div>
+        <div class="pbp-tasks">
+          <div class="pbp-task">✓ Researcher + Writer + Critic</div>
+          <div class="pbp-task">✓ AgentGroupChat coordination</div>
+          <div class="pbp-task">✓ Termination strategy</div>
+          <div class="pbp-task">✓ Streaming the agent's thoughts</div>
+        </div>
+      </div>
+      <div class="pb-arrow">→</div>
+      <div class="pb-phase">
+        <div class="pbp-week">Week 4</div>
+        <div class="pbp-title">UI + Safety</div>
+        <div class="pbp-tasks">
+          <div class="pbp-task">✓ Web UI to submit research topics</div>
+          <div class="pbp-task">✓ Live "agent thinking" log</div>
+          <div class="pbp-task">✓ Max iterations + timeout guard</div>
+          <div class="pbp-task">✓ Export to PDF report</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="inline-resources">
+      <div class="ir-header">📺 Watch & Read — Production AI Agents</div>
+      <div class="ir-links">
+        <a href="https://dev.to/sebastiandevelops/building-production-ready-ai-agents-with-semantic-kernel-and-clean-net-architecture-4oeg" target="_blank" class="ir-link ir-article">📄 DEV.to — Production-Ready Agents + Clean Architecture</a>
+        <a href="https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/" target="_blank" class="ir-link ir-youtube">▶ Microsoft — Generative AI for Beginners (Agents Lessons)</a>
+        <a href="https://www.reddit.com/r/artificial/" target="_blank" class="ir-link ir-reddit">🔴 Reddit r/artificial — AI Agent Discussions (1.5M members)</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="mod-nav-footer">
+    <button class="btn-ghost" onclick="switchPhase('p3')">← Month 3</button>
+    <button class="btn-primary" onclick="switchPhase('p5')">Month 5: Azure AI →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PHASE 5 — AZURE AI & MLOPS
+═══════════════════════════════════════════════════════════════ -->
+<div class="mod-page" id="phase-p5">
+  <div class="mod-header" style="background:linear-gradient(135deg,rgba(59,130,246,0.06),rgba(0,212,255,0.03))">
+    <div class="mod-badge" style="color:var(--blue);background:rgba(59,130,246,0.1);border-color:rgba(59,130,246,0.3)">Month 5 — Advanced</div>
+    <h1>Azure AI Platform <span class="gradient-text">&amp; MLOps</span></h1>
+    <p class="mod-intro">Deploy AI at enterprise scale. Monitor quality. Automate evaluation. This is where your Azure background pays off massively.</p>
+    <div class="phase-meta">
+      <div class="pm-item"><span class="pm-icon">⏱️</span><span>12–15 hrs/week</span></div>
+      <div class="pm-item"><span class="pm-icon">🔨</span><span>Build: Production AI API with full observability</span></div>
+      <div class="pm-item"><span class="pm-icon">🎯</span><span>Outcome: Ship &amp; monitor AI in production</span></div>
+    </div>
+  </div>
+
+  <!-- 5.1 Azure AI Foundry -->
+  <div class="mod-section">
+    <h2><span class="sec-num">5.1</span> Azure AI Foundry — Your Mission Control</h2>
+    <div class="foundry-diagram">
+      <div class="fd-center">
+        <div class="fd-title">⚙️ Azure AI Foundry</div>
+        <div class="fd-sub">portal.azure.com → AI Foundry</div>
+      </div>
+      <div class="fd-features">
+        <div class="fd-feat" style="--ac:var(--cyan)">
+          <div class="fdf-icon">🧠</div>
+          <div class="fdf-title">Model Catalog</div>
+          <div class="fdf-desc">Deploy GPT-4o, Llama, Mistral, Phi-4. Compare models side-by-side. Fine-tune on your data.</div>
+        </div>
+        <div class="fd-feat" style="--ac:var(--purple)">
+          <div class="fdf-icon">📝</div>
+          <div class="fdf-title">Prompt Flow</div>
+          <div class="fdf-desc">Visual DAG for AI pipelines. Test, version, and deploy prompts with CI/CD. Track prompt changes like code.</div>
+        </div>
+        <div class="fd-feat" style="--ac:var(--green)">
+          <div class="fdf-icon">📊</div>
+          <div class="fdf-title">Evaluation</div>
+          <div class="fdf-desc">Auto-grade: groundedness, relevance, coherence, fluency. Compare model versions. Catch regressions before prod.</div>
+        </div>
+        <div class="fd-feat" style="--ac:var(--gold)">
+          <div class="fdf-icon">🛡️</div>
+          <div class="fdf-title">Content Safety</div>
+          <div class="fdf-desc">Filter: hate, violence, sexual, self-harm. Jailbreak detection. Required for public-facing apps. One API call.</div>
+        </div>
+        <div class="fd-feat" style="--ac:var(--red)">
+          <div class="fdf-icon">📈</div>
+          <div class="fdf-title">Monitoring</div>
+          <div class="fdf-desc">Token usage, latency, error rates, cost per call. Set budget alerts. Trace every LLM call end-to-end.</div>
+        </div>
+        <div class="fd-feat" style="--ac:var(--blue)">
+          <div class="fdf-icon">🔐</div>
+          <div class="fdf-title">Enterprise Security</div>
+          <div class="fdf-desc">RBAC, VNet, Private Endpoints, Managed Identity. Your data never trains OpenAI's models.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="inline-resources">
+      <div class="ir-header">📺 Watch & Read — Azure AI Foundry</div>
+      <div class="ir-links">
+        <a href="https://learn.microsoft.com/en-us/azure/ai-foundry/" target="_blank" class="ir-link ir-official">📘 Microsoft Learn — Azure AI Foundry Complete Documentation</a>
+        <a href="https://ai.azure.com/" target="_blank" class="ir-link ir-interactive">🌐 Azure AI Foundry Portal — ai.azure.com</a>
+        <a href="https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-ai-studio/" target="_blank" class="ir-link ir-youtube">▶ Microsoft Training — Introduction to Azure AI Foundry</a>
+        <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/getting-started/" target="_blank" class="ir-link ir-official">🔨 Microsoft — Build First Agent: Azure AI Workshop (Hands-on)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5.2 AI Quality Metrics -->
+  <div class="mod-section">
+    <h2><span class="sec-num">5.2</span> Evaluating AI Quality — What to Measure</h2>
+    <div class="metrics-grid">
+      <div class="metric-card" style="--mc:var(--cyan)">
+        <div class="mc-name">Groundedness</div>
+        <div class="mc-desc">Is the answer supported by the retrieved context? Measures hallucination rate. Target: &gt;90%</div>
+        <div class="mc-score">
+          <div class="mcs-bar"><div class="mcs-fill" style="width:92%"></div></div>
+          <span>92%</span>
+        </div>
+      </div>
+      <div class="metric-card" style="--mc:var(--purple)">
+        <div class="mc-name">Relevance</div>
+        <div class="mc-desc">Does the answer actually address the question asked? Target: &gt;85%</div>
+        <div class="mc-score">
+          <div class="mcs-bar"><div class="mcs-fill" style="width:87%"></div></div>
+          <span>87%</span>
+        </div>
+      </div>
+      <div class="metric-card" style="--mc:var(--green)">
+        <div class="mc-name">Coherence</div>
+        <div class="mc-desc">Is the response logically structured and easy to follow? Target: &gt;88%</div>
+        <div class="mc-score">
+          <div class="mcs-bar"><div class="mcs-fill" style="width:91%"></div></div>
+          <span>91%</span>
+        </div>
+      </div>
+      <div class="metric-card" style="--mc:var(--gold)">
+        <div class="mc-name">Latency P95</div>
+        <div class="mc-desc">95th percentile response time. Stream to hide latency. Target: &lt;3s to first token.</div>
+        <div class="mc-score">
+          <div class="mcs-bar"><div class="mcs-fill" style="width:75%;background:var(--gold)"></div></div>
+          <span>1.8s</span>
+        </div>
+      </div>
+      <div class="metric-card" style="--mc:var(--red)">
+        <div class="mc-name">Safety Pass Rate</div>
+        <div class="mc-desc">% of outputs that pass content safety filters. Must be 100% for public apps.</div>
+        <div class="mc-score">
+          <div class="mcs-bar"><div class="mcs-fill" style="width:100%;background:var(--green)"></div></div>
+          <span>100%</span>
+        </div>
+      </div>
+      <div class="metric-card" style="--mc:var(--blue)">
+        <div class="mc-name">Cost per Query</div>
+        <div class="mc-desc">Avg token cost per user interaction. Track to forecast billing. Optimize if &gt;$0.01/query.</div>
+        <div class="mc-score">
+          <div class="mcs-bar"><div class="mcs-fill" style="width:30%;background:var(--blue)"></div></div>
+          <span>$0.003</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="inline-resources">
+      <div class="ir-header">📺 Watch & Read — AI Quality Evaluation & Metrics</div>
+      <div class="ir-links">
+        <a href="https://learn.microsoft.com/en-us/shows/dotnet-conf-focus-on-ai-2024/" target="_blank" class="ir-link ir-youtube">▶ dotNET Conf Focus on AI 2024 — AI Quality & Safety Sessions</a>
+        <a href="https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-ai-studio/" target="_blank" class="ir-link ir-youtube">▶ Microsoft Training — Evaluate AI Apps with Azure AI Foundry</a>
+        <a href="https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/evaluate-generative-ai-app" target="_blank" class="ir-link ir-official">📘 Microsoft — How to Evaluate Generative AI Apps (Azure AI Foundry)</a>
+        <a href="https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/red-teaming" target="_blank" class="ir-link ir-official">📘 Microsoft — AI Red Teaming & Safety Evaluation</a>
+        <a href="https://medium.com/@paulotorres/advanced-ai-solutions-with-net-core-02fd541c3a0a" target="_blank" class="ir-link ir-article">📄 Medium — Measuring AI Quality in Production .NET APIs</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5.3 CI/CD for AI -->
+  <div class="mod-section">
+    <h2><span class="sec-num">5.3</span> CI/CD for AI — Treat Prompts Like Code</h2>
+    <div class="cicd-pipeline">
+      <div class="cp-step" style="--c:var(--cyan)">
+        <div class="cps-icon">📝</div>
+        <div class="cps-title">PR with Prompt Change</div>
+        <div class="cps-desc">Developer changes system prompt or RAG chunking strategy</div>
+      </div>
+      <div class="cp-arrow">→</div>
+      <div class="cp-step" style="--c:var(--purple)">
+        <div class="cps-icon">🧪</div>
+        <div class="cps-title">Auto Evaluation</div>
+        <div class="cps-desc">GitHub Action runs 200 test Q&amp;A pairs. Scores groundedness, relevance, coherence.</div>
+      </div>
+      <div class="cp-arrow">→</div>
+      <div class="cp-step" style="--c:var(--gold)">
+        <div class="cps-icon">📊</div>
+        <div class="cps-title">Quality Gate</div>
+        <div class="cps-desc">PR blocked if groundedness &lt; 85% or latency regression &gt; 20%</div>
+      </div>
+      <div class="cp-arrow">→</div>
+      <div class="cp-step" style="--c:var(--green)">
+        <div class="cps-icon">🚀</div>
+        <div class="cps-title">Deploy</div>
+        <div class="cps-desc">Blue/green deploy to Azure. Canary 10% → 50% → 100% over 1 hour.</div>
+      </div>
+    </div>
+
+    <div class="inline-resources">
+      <div class="ir-header">📺 Watch & Read — Azure AI Production & MLOps</div>
+      <div class="ir-links">
+        <a href="https://learn.microsoft.com/en-us/shows/dotnet-conf-focus-on-ai-2024/" target="_blank" class="ir-link ir-youtube">▶ dotNET Conf Focus on AI 2024 — CI/CD & Prompt Versioning for .NET AI</a>
+        <a href="https://www.youtube.com/watch?v=WZT7cGsEAbE" target="_blank" class="ir-link ir-youtube">▶ Microsoft Azure — Azure AI Foundry: Deploy & Monitor AI Models</a>
+        <a href="https://learn.microsoft.com/en-us/dotnet/ai/microsoft-extensions-ai" target="_blank" class="ir-link ir-official">📘 Microsoft — Microsoft.Extensions.AI Official Docs</a>
+        <a href="https://devblogs.microsoft.com/dotnet/introducing-microsoft-extensions-ai-preview/" target="_blank" class="ir-link ir-official">📘 .NET Blog — Introducing Microsoft.Extensions.AI Preview</a>
+        <a href="https://devblogs.microsoft.com/dotnet/dotnet-ai-essentials-the-core-building-blocks-explained/" target="_blank" class="ir-link ir-article">📄 .NET Blog — .NET AI Essentials: Core Building Blocks</a>
+        <a href="https://www.reddit.com/r/dotnet/" target="_blank" class="ir-link ir-reddit">🔴 Reddit r/dotnet — Azure AI Integration Discussions</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5.4 Project -->
+  <div class="mod-section project-section">
+    <h2><span class="sec-num">5.4</span> 🔨 Month 5 Project: Production AI API</h2>
+    <div class="project-breakdown">
+      <div class="pb-phase">
+        <div class="pbp-week">Week 1–2</div>
+        <div class="pbp-title">Production Hardening</div>
+        <div class="pbp-tasks">
+          <div class="pbp-task">✓ Retry + exponential backoff</div>
+          <div class="pbp-task">✓ Rate limiting per user</div>
+          <div class="pbp-task">✓ Content safety filter</div>
+          <div class="pbp-task">✓ OpenTelemetry tracing</div>
+        </div>
+      </div>
+      <div class="pb-arrow">→</div>
+      <div class="pb-phase">
+        <div class="pbp-week">Week 3</div>
+        <div class="pbp-title">Evaluation Pipeline</div>
+        <div class="pbp-tasks">
+          <div class="pbp-task">✓ 200-question test dataset</div>
+          <div class="pbp-task">✓ Azure AI Foundry eval</div>
+          <div class="pbp-task">✓ GitHub Action on PR</div>
+          <div class="pbp-task">✓ Quality gate enforcement</div>
+        </div>
+      </div>
+      <div class="pb-arrow">→</div>
+      <div class="pb-phase">
+        <div class="pbp-week">Week 4</div>
+        <div class="pbp-title">Monitoring Dashboard</div>
+        <div class="pbp-tasks">
+          <div class="pbp-task">✓ Azure Monitor dashboard</div>
+          <div class="pbp-task">✓ Cost alert at $50/day</div>
+          <div class="pbp-task">✓ Latency SLO alert</div>
+          <div class="pbp-task">✓ Monthly cost report</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="inline-resources">
+      <div class="ir-header">📺 Watch & Read — Build a Production AI API</div>
+      <div class="ir-links">
+        <a href="https://learn.microsoft.com/en-us/shows/dotnet-conf-focus-on-ai-2024/" target="_blank" class="ir-link ir-youtube">▶ dotNET Conf Focus on AI 2024 — Production AI with .NET (Full Track)</a>
+        <a href="https://learn.microsoft.com/en-us/shows/on-dotnet/on-dotnet-live-openai-assistants-orchestrated-with-microsoft-semantic-kernel-agents" target="_blank" class="ir-link ir-youtube">▶ On .NET Live — Building Production-Ready AI APIs with SK</a>
+        <a href="https://learn.microsoft.com/en-us/dotnet/ai/microsoft-extensions-ai" target="_blank" class="ir-link ir-official">📘 Microsoft — Microsoft.Extensions.AI: Caching, Logging & Telemetry</a>
+        <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/getting-started/" target="_blank" class="ir-link ir-official">🔨 Microsoft — Azure AI Agent Service Workshop (Complete Hands-on)</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="mod-nav-footer">
+    <button class="btn-ghost" onclick="switchPhase('p4')">← Month 4</button>
+    <button class="btn-primary" onclick="switchPhase('p6')">Month 6: Ship It →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PHASE 6 — SHIP AI PRODUCT
+═══════════════════════════════════════════════════════════════ -->
+<div class="mod-page" id="phase-p6">
+  <div class="mod-header" style="background:linear-gradient(135deg,rgba(245,158,11,0.08),rgba(239,68,68,0.05))">
+    <div class="mod-badge" style="color:var(--gold);background:rgba(245,158,11,0.15);border-color:rgba(245,158,11,0.4)">Month 6 — CAPSTONE 🏆</div>
+    <h1>Ship a <span class="gradient-text">Real AI Product</span></h1>
+    <p class="mod-intro">This is where everything comes together. Build, deploy, and launch an AI SaaS product that solves a real problem. This is your portfolio centerpiece.</p>
+    <div class="phase-meta">
+      <div class="pm-item"><span class="pm-icon">⏱️</span><span>15–20 hrs/week</span></div>
+      <div class="pm-item"><span class="pm-icon">🏆</span><span>Ship: Live AI SaaS Product</span></div>
+      <div class="pm-item"><span class="pm-icon">🎯</span><span>Outcome: Public URL, real users, portfolio piece</span></div>
+    </div>
+  </div>
+
+  <!-- 6.1 Full Stack Architecture -->
+  <div class="mod-section">
+    <h2><span class="sec-num">6.1</span> Full-Stack AI App Architecture</h2>
+    <div class="fullstack-arch">
+      <div class="fa-row">
+        <div class="fa-layer" style="--lc:var(--cyan)">
+          <div class="fa-layer-label">Frontend</div>
+          <div class="fa-components">
+            <div class="fa-comp">⚛️ React / Next.js</div>
+            <div class="fa-comp">🔥 Blazor WebAssembly</div>
+            <div class="fa-comp">📱 MAUI (mobile)</div>
+          </div>
+          <div class="fa-notes">Streaming UI · Chat interface · Auth0/Entra · Stripe checkout</div>
+        </div>
+      </div>
+      <div class="fa-arrow-down">↕ HTTPS / SSE / WebSocket</div>
+      <div class="fa-row">
+        <div class="fa-layer" style="--lc:var(--purple)">
+          <div class="fa-layer-label">API Layer</div>
+          <div class="fa-components">
+            <div class="fa-comp">🌐 ASP.NET Core 9</div>
+            <div class="fa-comp">⚙️ Semantic Kernel</div>
+            <div class="fa-comp">🔐 JWT Auth</div>
+          </div>
+          <div class="fa-notes">Rate limiting · Input validation · Content safety · Usage tracking</div>
+        </div>
+      </div>
+      <div class="fa-arrow-down">↕</div>
+      <div class="fa-row three-fa">
+        <div class="fa-layer small-layer" style="--lc:var(--green)">
+          <div class="fa-layer-label">AI Services</div>
+          <div class="fa-components">
+            <div class="fa-comp">🧠 Azure OpenAI</div>
+            <div class="fa-comp">🔍 Azure AI Search</div>
+          </div>
+        </div>
+        <div class="fa-layer small-layer" style="--lc:var(--gold)">
+          <div class="fa-layer-label">Data</div>
+          <div class="fa-components">
+            <div class="fa-comp">🐘 PostgreSQL</div>
+            <div class="fa-comp">⚡ Redis Cache</div>
+          </div>
+        </div>
+        <div class="fa-layer small-layer" style="--lc:var(--blue)">
+          <div class="fa-layer-label">Platform</div>
+          <div class="fa-components">
+            <div class="fa-comp">☁️ Azure Container Apps</div>
+            <div class="fa-comp">📊 App Insights</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="inline-resources">
+      <div class="ir-header">📺 Watch & Read — Production AI APIs</div>
+      <div class="ir-links">
+        <a href="https://learn.microsoft.com/en-us/shows/dotnet-conf-focus-on-ai-2024/" target="_blank" class="ir-link ir-youtube">▶ dotNET Conf Focus on AI 2024 — Full-Stack AI App Architecture</a>
+        <a href="https://www.youtube.com/watch?v=RjRNIhwEnUM" target="_blank" class="ir-link ir-youtube">▶ Nick Chapsas — Building Clean AI APIs in ASP.NET Core</a>
+        <a href="https://www.milanjovanovic.tech/blog/working-with-llms-in-dotnet-using-microsoft-extensions-ai" target="_blank" class="ir-link ir-article">📄 Milan Jovanovic — Working with LLMs in .NET (100K+ YT Creator)</a>
+        <a href="https://learn.microsoft.com/en-us/dotnet/ai/microsoft-extensions-ai" target="_blank" class="ir-link ir-official">📘 Microsoft — Microsoft.Extensions.AI Official Docs</a>
+        <a href="https://medium.com/@paulotorres/advanced-ai-solutions-with-net-core-02fd541c3a0a" target="_blank" class="ir-link ir-article">📄 Medium — Advanced AI Solutions with .NET Core (Senior Guide)</a>
+        <a href="https://devblogs.microsoft.com/dotnet/dotnet-ai-essentials-the-core-building-blocks-explained/" target="_blank" class="ir-link ir-article">📄 .NET Blog — .NET AI Essentials: IChatClient, Middleware & More</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6.2 Streaming -->
+  <div class="mod-section">
+    <h2><span class="sec-num">6.2</span> Real-Time Streaming — Users Hate Waiting</h2>
+    <div class="two-col">
+      <div>
+        <div class="streaming-compare">
+          <div class="sc-item bad">
+            <div class="sc-label">❌ Non-streaming</div>
+            <div class="sc-timeline">
+              <div class="sct-wait">⏳ Waiting 8 seconds...</div>
+              <div class="sct-response">BOOM — full response appears at once</div>
+            </div>
+            <div class="sc-ux">UX: Terrible. Users abandon after 3s.</div>
+          </div>
+          <div class="sc-item good">
+            <div class="sc-label">✅ Streaming (SSE)</div>
+            <div class="sc-timeline">
+              <div class="sct-stream">▌ Here ▌ is ▌ your ▌ answer... (token by token)</div>
+            </div>
+            <div class="sc-ux">UX: Feels instant. Perceived latency ≈ 0.</div>
+          </div>
+        </div>
+      </div>
+      <div class="full-code-block">
+        <div class="code-header"><span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span><span class="code-filename">StreamingEndpoint.cs</span></div>
+        <pre class="code-block"><code><span class="cm">// Server-Sent Events streaming endpoint</span>
+app.MapGet(<span class="str">"/api/chat/stream"</span>, <span class="kw">async</span> (
+    <span class="kw">string</span> message, <span class="type">Kernel</span> kernel,
+    <span class="type">HttpResponse</span> response) =>
+{
+    response.Headers.Append(<span class="str">"Content-Type"</span>, <span class="str">"text/event-stream"</span>);
+    response.Headers.Append(<span class="str">"Cache-Control"</span>, <span class="str">"no-cache"</span>);
+
+    <span class="kw">var</span> chat = kernel.GetRequiredService&lt;<span class="type">IChatCompletionService</span>&gt;();
+    <span class="kw">var</span> history = <span class="kw">new</span> <span class="type">ChatHistory</span>(<span class="str">"You are a helpful assistant."</span>);
+    history.AddUserMessage(message);
+
+    <span class="kw">await foreach</span> (<span class="kw">var</span> chunk <span class="kw">in</span> chat.GetStreamingChatMessageContentsAsync(history))
+    {
+        <span class="kw">var</span> data = JsonSerializer.Serialize(<span class="kw">new</span> { text = chunk.Content });
+        <span class="kw">await</span> response.WriteAsync($<span class="str">"data: {data}\n\n"</span>);
+        <span class="kw">await</span> response.Body.FlushAsync(); <span class="cm">// Critical!</span>
+    }
+
+    <span class="kw">await</span> response.WriteAsync(<span class="str">"data: [DONE]\n\n"</span>);
+});</code></pre>
+      </div>
+    </div>
+
+    <div class="inline-resources">
+      <div class="ir-header">📺 Watch & Read — Streaming AI Responses in .NET</div>
+      <div class="ir-links">
+        <a href="https://www.youtube.com/watch?v=gXMbMDGLJCg" target="_blank" class="ir-link ir-youtube">▶ Nick Chapsas — Server-Sent Events in ASP.NET Core (Full Guide)</a>
+        <a href="https://learn.microsoft.com/en-us/shows/dotnet-conf-focus-on-ai-2024/" target="_blank" class="ir-link ir-youtube">▶ dotNET Conf 2024 — Real-Time AI Streaming with .NET & SSE</a>
+        <a href="https://learn.microsoft.com/en-us/dotnet/core/extensions/ai-streaming" target="_blank" class="ir-link ir-official">📘 Microsoft Learn — Streaming AI Responses in .NET</a>
+        <a href="https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events" target="_blank" class="ir-link ir-official">📘 MDN — Server-Sent Events: Complete Reference</a>
+        <a href="https://www.milanjovanovic.tech/blog/working-with-llms-in-dotnet-using-microsoft-extensions-ai" target="_blank" class="ir-link ir-article">📄 Milan Jovanovic — Streaming LLM Responses in .NET (IAsyncEnumerable)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6.3 Billing -->
+  <div class="mod-section">
+    <h2><span class="sec-num">6.3</span> Usage Tracking &amp; Billing</h2>
+    <div class="billing-flow">
+      <div class="bf-step" style="--c:var(--cyan)">
+        <div class="bfs-icon">📊</div>
+        <div class="bfs-title">Track Every Call</div>
+        <div class="bfs-desc">Log: userId, tokens in, tokens out, model, latency, cost. Store in PostgreSQL.</div>
+      </div>
+      <div class="bf-arrow">→</div>
+      <div class="bf-step" style="--c:var(--purple)">
+        <div class="bfs-icon">💳</div>
+        <div class="bfs-title">Stripe Integration</div>
+        <div class="bfs-desc">Charge per 1000 queries OR monthly subscription. Stripe Metered Billing for pay-as-you-go.</div>
+      </div>
+      <div class="bf-arrow">→</div>
+      <div class="bf-step" style="--c:var(--gold)">
+        <div class="bfs-icon">🚦</div>
+        <div class="bfs-title">Rate Limiting</div>
+        <div class="bfs-desc">Free tier: 50 queries/day. Pro: unlimited. Block at limit — return 429 with upgrade CTA.</div>
+      </div>
+      <div class="bf-arrow">→</div>
+      <div class="bf-step" style="--c:var(--green)">
+        <div class="bfs-icon">📈</div>
+        <div class="bfs-title">Usage Dashboard</div>
+        <div class="bfs-desc">Show users their usage. Drive upgrade. "You've used 48/50 free queries this month."</div>
+      </div>
+    </div>
+
+    <div class="inline-resources">
+      <div class="ir-header">📺 Watch & Read — Cost Control & Rate Limiting</div>
+      <div class="ir-links">
+        <a href="https://www.youtube.com/watch?v=gXMbMDGLJCg" target="_blank" class="ir-link ir-youtube">▶ Nick Chapsas — Rate Limiting in ASP.NET Core (Complete Guide)</a>
+        <a href="https://learn.microsoft.com/en-us/shows/dotnet-conf-focus-on-ai-2024/" target="_blank" class="ir-link ir-youtube">▶ dotNET Conf 2024 — AI Cost Tracking & Metered Billing Patterns</a>
+        <a href="https://learn.microsoft.com/en-us/aspnet/core/performance/rate-limit" target="_blank" class="ir-link ir-official">📘 Microsoft — Rate Limiting in ASP.NET Core (.NET 7+ built-in)</a>
+        <a href="https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/quota" target="_blank" class="ir-link ir-official">📘 Microsoft — Azure OpenAI Quota & Limits Management</a>
+        <a href="https://medium.com/@paulotorres/advanced-ai-solutions-with-net-core-02fd541c3a0a" target="_blank" class="ir-link ir-article">📄 Medium — Rate Limiting, Caching & Cost Optimization in .NET AI</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6.4 The 4-Week Sprint -->
+  <div class="mod-section project-section">
+    <h2><span class="sec-num">6.4</span> 🏆 Month 6: The Launch Sprint</h2>
+    <div class="launch-sprint">
+      <div class="ls-week">
+        <div class="lsw-num">Week 1</div>
+        <div class="lsw-title">Core AI Feature</div>
+        <div class="lsw-items">
+          <div>✓ Choose your niche (code reviewer, doc analyzer, AI tutor)</div>
+          <div>✓ Ship the core AI loop (RAG + SK + streaming)</div>
+          <div>✓ Basic auth (Auth0)</div>
+          <div>✓ Landing page</div>
+        </div>
+      </div>
+      <div class="ls-week">
+        <div class="lsw-num">Week 2</div>
+        <div class="lsw-title">Make it Shippable</div>
+        <div class="lsw-items">
+          <div>✓ Stripe subscription (free + pro)</div>
+          <div>✓ Usage limits + rate limiting</div>
+          <div>✓ Email onboarding sequence</div>
+          <div>✓ Error handling + content safety</div>
+        </div>
+      </div>
+      <div class="ls-week">
+        <div class="lsw-num">Week 3</div>
+        <div class="lsw-title">Deploy &amp; Monitor</div>
+        <div class="lsw-items">
+          <div>✓ Docker + Azure Container Apps</div>
+          <div>✓ Custom domain + SSL</div>
+          <div>✓ App Insights dashboard</div>
+          <div>✓ Cost alert at $20/day</div>
+        </div>
+      </div>
+      <div class="ls-week ls-week-gold">
+        <div class="lsw-num">Week 4</div>
+        <div class="lsw-title">🚀 Launch!</div>
+        <div class="lsw-items">
+          <div>✓ Post on Product Hunt</div>
+          <div>✓ Tweet + LinkedIn post</div>
+          <div>✓ r/dotnet showcase</div>
+          <div>✓ Add to portfolio + GitHub README</div>
+        </div>
+      </div>
+    </div>
+    <div class="info-box" style="margin-top:24px">
+      <div class="ib-icon">🏆</div>
+      <div>
+        <strong>You now have:</strong> A live AI SaaS product with real users. A GitHub repo with 6 projects. Azure AI Engineer cert prep done. A portfolio that gets you interviews at any company building AI with .NET.
+        <br/><br/>
+        <strong>What comes next:</strong> Keep shipping. Build v2. Get your first paying customer. The 6 months were the beginning — not the end.
+      </div>
+    </div>
+
+    <div class="inline-resources">
+      <div class="ir-header">📺 Watch & Read — Ship Your AI Product</div>
+      <div class="ir-links">
+        <a href="https://learn.microsoft.com/en-us/shows/dotnet-conf-focus-on-ai-2024/" target="_blank" class="ir-link ir-youtube">▶ dotNET Conf Focus on AI 2024 — Shipping AI Products with .NET (Talks)</a>
+        <a href="https://learn.microsoft.com/en-us/shows/lets-learn-dotnet/lets-learn-dotnet-semantic-kernel" target="_blank" class="ir-link ir-youtube">▶ Microsoft — Let's Learn .NET: From Build to Deploy (SK Series)</a>
+        <a href="https://github.com/Azure-Samples/openai-dotnet-samples" target="_blank" class="ir-link ir-official">📘 GitHub — Azure OpenAI Official .NET Production Samples</a>
+        <a href="https://learn.microsoft.com/en-us/azure/ai-services/openai/" target="_blank" class="ir-link ir-official">📘 Azure OpenAI Documentation Hub (Complete Reference)</a>
+        <a href="https://devblogs.microsoft.com/dotnet/introducing-microsoft-extensions-ai-preview/" target="_blank" class="ir-link ir-official">📘 Microsoft.Extensions.AI — Logging, Caching, Telemetry Middleware</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="mod-nav-footer">
+    <button class="btn-ghost" onclick="switchPhase('p5')">← Month 5</button>
+    <button class="btn-primary" onclick="window.location.href='modules.html'">Deep Dive: Modules →</button>
+  </div>
+</div>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+<script src="roadmap.js"></script>
+</body>
+</html>
